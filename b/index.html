@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://missed-call-production-1689.up.railway.app http://localhost:3000; font-src 'self'; connect-src 'self' https://missed-call-production-1689.up.railway.app http://localhost:3000; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>Atsūtiet bildi</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+  :root{--ink:#06070B; --card:#10121A; --line:#23263A; --paper:#F3F1EA; --dim:#A3A8BB; --blue:#6E88FF; --ok:#3ECF8E; --bad:#FF8A80}
+  *{box-sizing:border-box}
+  body{margin:0; min-height:100vh; background:var(--ink); color:var(--paper); font:400 17px/1.55 'Archivo', system-ui, sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:32px 16px}
+  main{width:100%; max-width:440px}
+  h1{font-size:1.6rem; line-height:1.15; margin:0 0 8px}
+  p{color:var(--dim); margin:0 0 20px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px}
+  label.pick{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:180px; border:2px dashed var(--line); border-radius:14px; cursor:pointer; text-align:center; color:var(--dim); padding:16px}
+  label.pick b{color:var(--paper); font-size:1.05rem}
+  input[type=file]{position:absolute; width:1px; height:1px; opacity:0}
+  img.prev{display:block; width:100%; border-radius:12px; margin:0 0 14px}
+  button{width:100%; border:0; border-radius:999px; padding:15px; font:600 1rem 'Archivo', sans-serif; background:var(--blue); color:#06070B; cursor:pointer; margin-top:14px}
+  button[disabled]{opacity:.5}
+  .msg{margin-top:14px; font-size:.95rem}
+  .ok{color:var(--ok)} .bad{color:var(--bad)}
+  .foot{margin-top:18px; font-size:.8rem; color:#7C8196}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <!-- upload: /b/?k=TOKEN (link in the missed-call text) -->
+  <section id="up" hidden>
+    <h1>Atsūtiet bildi<span id="forName"></span></h1>
+    <p>Nofotografējiet, kas noticis, un meistars to redzēs, pirms atzvana.</p>
+    <div class="card">
+      <img class="prev" id="prev" alt="" hidden>
+      <label class="pick" id="pick" for="file"><b>Uzņemt vai izvēlēties bildi</b><span>Bilde, kas parāda problēmu</span></label>
+      <input type="file" id="file" accept="image/*">
+      <button type="button" id="send" disabled>Nosūtīt</button>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+    <div class="foot">Bilde tiek nodota tikai uzņēmumam, kuram zvanījāt, un pēc 30 dienām tiek dzēsta. 2FOLD</div>
+  </section>
+
+  <!-- owner view: /b/?v=TOKEN (link in the owner's text) -->
+  <section id="view" hidden>
+    <h1>Zvanītāja bilde</h1>
+    <p>Atsūtīta pēc neatbildēta zvana.</p>
+    <img class="prev" id="shot" alt="Zvanītāja atsūtītā bilde">
+  </section>
+
+  <section id="gone" hidden>
+    <h1>Saite vairs nav derīga</h1>
+    <p>Lūdzu, piezvaniet vēlreiz vai gaidiet atzvanu.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:3000" : "https://missed-call-production-1689.up.railway.app";
+  var q = new URLSearchParams(location.search), k = q.get("k"), v = q.get("v");
+  var $ = function (s) { return document.querySelector(s); };
+  function gone() { $("#gone").hidden = false; }
+
+  if (v && /^[a-z0-9]{8,16}$/.test(v)) {
+    var img = $("#shot");
+    img.onerror = function () { $("#view").hidden = true; gone(); };
+    img.src = API + "/b/img?v=" + v;
+    $("#view").hidden = false;
+    return;
+  }
+  if (!k || !/^[a-z0-9]{6,12}$/.test(k)) return gone();
+
+  fetch(API + "/b/info?k=" + k).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.ok) return gone();
+    if (d.name) $("#forName").textContent = ": " + d.name;
+    $("#up").hidden = false;
+  }).catch(gone);
+
+  var blob = null;
+  // Photos from phones are large: shrink to at most 1600 px as JPEG before sending.
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(im.width, im.height));
+        var c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(); }, "image/jpeg", 0.82);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(); };
+      im.src = url;
+    });
+  }
+  $("#file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    $("#msg").textContent = "";
+    shrink(f).then(function (b) {
+      blob = b;
+      var p = $("#prev"); p.src = URL.createObjectURL(b); p.hidden = false;
+      $("#pick").querySelector("b").textContent = "Izvēlēties citu bildi";
+      $("#send").disabled = false;
+    }).catch(function () { $("#msg").className = "msg bad"; $("#msg").textContent = "Šo bildi neizdevās atvērt. Pamēģiniet citu."; });
+  });
+  $("#send").addEventListener("click", function () {
+    if (!blob) return;
+    var btn = this; btn.disabled = true; btn.textContent = "Sūta…";
+    fetch(API + "/b/up?k=" + k, { method: "POST", headers: { "content-type": "image/jpeg" }, body: blob })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.ok) { $("#msg").className = "msg ok"; $("#msg").textContent = "Paldies! Bilde nosūtīta, meistars to redzēs."; btn.textContent = "Nosūtīts"; blob = null; }
+        else { $("#msg").className = "msg bad"; $("#msg").textContent = d && d.why === "link" ? "Saite vairs nav derīga." : "Neizdevās nosūtīt. Pamēģiniet vēlreiz."; btn.disabled = false; btn.textContent = "Nosūtīt"; }
+      })
+      .catch(function () { $("#msg").className = "msg bad"; $("#msg").textContent = "Nav savienojuma. Pamēģiniet vēlreiz."; btn.disabled = false; btn.textContent = "Nosūtīt"; });
+  });
+})();
+</script>
+</body>
+</html>

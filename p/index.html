@@ -55,6 +55,10 @@
   .btn.ghost{border-color:var(--line-2); color:var(--paper); background:transparent}
   .btn.ghost:hover{border-color:var(--paper)}
   .btn svg{width:18px; height:18px}
+  .listen{margin:16px 0 0}
+  .listen .btn{padding:11px 20px; font-size:.95rem}
+  .listen .btn.on{border-color:var(--blue); color:var(--blue)}
+  .listen small{display:block; margin-top:8px; color:var(--muted, #9aa0b4); font-size:.82rem}
 
   /* hero */
   .hero{position:relative; padding:64px 0 56px}
@@ -277,6 +281,11 @@
           <a class="btn main" href="#offer"><span>Jā, gribu bezmaksas nedēļu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="#how">Kā tas strādā</a>
         </div>
+        <div class="listen" id="listen" hidden>
+          <button class="btn ghost" type="button" id="listenBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="listenIcon" d="M8 5v14l11-7z"/></svg><span id="listenTxt">Noklausieties savu asistentu</span></button>
+          <small>Tā atbildētu zvanītājam, kad jūs nevarat pacelt.</small>
+          <audio id="listenAudio" preload="none"></audio>
+        </div>
         <ul class="facts">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Numurs paliek tas pats</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Atbild latviski, dienu un nakti</li>
@@ -380,8 +389,9 @@
           <div class="price"><div class="pn">Īsziņa par neatbildētu zvanu</div><div class="pv"><b>39 €</b><s>60 €</s><span>/ mēnesī</span></div><p>Vienkāršāk: zvanītājs uzreiz saņem īsziņu, ka atzvanīsiet. Bez MI balss.</p></div>
         </div>
         <ul class="perks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Uzstādīšana bez maksas</b> (parasti 250–450 €)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Uzstādām mēs, bez maksas</b>, līdz nākamajai dienai</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Pirmā nedēļa bez maksas</b> un bez saistībām</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Naudas atdošanas garantija:</b> ja pirmajā mēnesī nenoķeram nevienu zvanu, ko būtu palaiduši garām, naudu atdodam</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Cena nemainās</b>, kamēr esat klients</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>Bez ilgtermiņa līguma</b>, cenas ar PVN</span></li>
         </ul>
@@ -419,7 +429,7 @@
     <div class="wrap">
       <div class="rv" id="finalBox">
         <h2 class="sec-h">Gatavi pamēģināt, <span class="key" data-name-q>?</span></h2>
-        <p class="sec-p">Uzstādām dažu dienu laikā. Pirmā nedēļa bez maksas, un dibinātāju cena paliek uz visu laiku.</p>
+        <p class="sec-p">Visu uzstādām mēs līdz nākamajai dienai. Pirmā nedēļa bez maksas, dibinātāju cena paliek uz visu laiku, un, ja pirmajā mēnesī nenoķeram nevienu zvanu, naudu atdodam.</p>
         <div class="cta-row" id="yesRow2"><button class="btn main" type="button" data-yes><span>Jā, gribu bezmaksas nedēļu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <div class="thanks" id="thanks2" role="status"><h3>Paldies! Sazināšos ar jums šodien vai rīt.</h3><p><a data-form href="/sakt/">Aizpildiet 2 minūšu formu</a>, lai sāktu ātrāk. Vai zvaniet <a href="tel:+37120921114">+371 2092 1114</a>, vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p></div>
         <div class="me"><div class="ph">Ņ</div><p><b>Ņikita, 2FOLD dibinātājs.</b> Visu uzstādu un uzturu pats. Ja kaut kas nav skaidrs, zvaniet: <a href="tel:+37120921114">+371 2092 1114</a>.</p></div>
@@ -500,6 +510,34 @@
       $("[data-name-q]").previousSibling.textContent = "Gatavi pamēģināt";
     }
     setCalc(t.calls, t.value);
+  }
+
+  // ---- "Noklausieties savu asistentu": George greeting in the lead's own business
+  // name (balss/<code>.mp3, made by make-greetings.mjs), else the trade's general one.
+  // The button only shows when a file exists. Listening is reported as "demo".
+  function voice() {
+    var box = $("#listen"), au = $("#listenAudio"), btn = $("#listenBtn");
+    if (!box || !lead || !window.fetch) return;
+    var tries = ["balss/" + code + ".mp3", "balss/" + lead.trade + ".mp3"];
+    (function next(i) {
+      if (i >= tries.length) return;
+      fetch(tries[i], { method: "HEAD" }).then(function (r) {
+        if (!r.ok) return next(i + 1);
+        au.src = tries[i]; box.hidden = false;
+      }).catch(function () { next(i + 1); });
+    })(0);
+    var icon = $("#listenIcon"), txt = $("#listenTxt");
+    function state(on) {
+      btn.classList.toggle("on", on);
+      icon.setAttribute("d", on ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+      txt.textContent = on ? "Pauze" : "Noklausieties savu asistentu";
+    }
+    btn.addEventListener("click", function () {
+      if (au.paused) { au.play(); once("demo"); } else au.pause();
+    });
+    au.addEventListener("play", function () { state(true); });
+    au.addEventListener("pause", function () { state(false); });
+    au.addEventListener("ended", function () { state(false); });
   }
 
   // ---- calculator
@@ -599,7 +637,7 @@
     var stop = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
     fetch(API + "/p/lead?k=" + encodeURIComponent(code), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { clearTimeout(stop); if (d && d.ok) { lead = d; apply(); armOpen(); } else apply(); })
+      .then(function (d) { clearTimeout(stop); if (d && d.ok) { lead = d; apply(); armOpen(); voice(); } else apply(); })
       .catch(function () { apply(); });
   } else apply();
 })();
