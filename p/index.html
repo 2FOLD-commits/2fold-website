@@ -394,7 +394,7 @@
           <button class="btn main" type="button" data-yes><span>Jā, gribu bezmaksas nedēļu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="btn ghost" href="tel:+37120921114">Zvanīt Ņikitam</a>
         </div>
-        <div class="thanks" id="thanks1" role="status"><h3>Paldies! Sazināšos ar jums šodien vai rīt.</h3><p>Ja gribat ātrāk, zvaniet <a href="tel:+37120921114">+371 2092 1114</a> vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p></div>
+        <div class="thanks" id="thanks1" role="status"><h3>Paldies! Sazināšos ar jums šodien vai rīt.</h3><p><a data-form href="/sakt/">Aizpildiet 2 minūšu formu</a>, lai sāktu ātrāk. Vai zvaniet <a href="tel:+37120921114">+371 2092 1114</a>, vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p></div>
       </div>
     </div>
   </section>
@@ -421,7 +421,7 @@
         <h2 class="sec-h">Gatavi pamēģināt, <span class="key" data-name-q>?</span></h2>
         <p class="sec-p">Uzstādām dažu dienu laikā. Pirmā nedēļa bez maksas, un dibinātāju cena paliek uz visu laiku.</p>
         <div class="cta-row" id="yesRow2"><button class="btn main" type="button" data-yes><span>Jā, gribu bezmaksas nedēļu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-        <div class="thanks" id="thanks2" role="status"><h3>Paldies! Sazināšos ar jums šodien vai rīt.</h3><p>Ja gribat ātrāk, zvaniet <a href="tel:+37120921114">+371 2092 1114</a> vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p></div>
+        <div class="thanks" id="thanks2" role="status"><h3>Paldies! Sazināšos ar jums šodien vai rīt.</h3><p><a data-form href="/sakt/">Aizpildiet 2 minūšu formu</a>, lai sāktu ātrāk. Vai zvaniet <a href="tel:+37120921114">+371 2092 1114</a>, vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p></div>
         <div class="me"><div class="ph">Ņ</div><p><b>Ņikita, 2FOLD dibinātājs.</b> Visu uzstādu un uzturu pats. Ja kaut kas nav skaidrs, zvaniet: <a href="tel:+37120921114">+371 2092 1114</a>.</p></div>
       </div>
     </div>
@@ -575,15 +575,18 @@
     $$(".rv").forEach(function (n) { io.observe(n); });
   } else $$(".rv").forEach(function (n) { n.classList.add("in"); });
 
-  // ---- "Jā": tell the server (the owner gets a text) and say thanks
+  // ---- "Jā": tell the server (the owner gets a text), then open the
+  // "Sākt darbu" form (/sakt/), with the code so the business name is filled in.
+  // The thanks box stays as a fallback for someone who comes back.
   $$("[data-yes]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (lead) send("yes");
-      else { location.href = "mailto:info@2folddigital.com?subject=" + encodeURIComponent("Jā, gribu bezmaksas nedēļu") + "&body=" + encodeURIComponent("Labdien! Gribu pamēģināt 2FOLD bezmaksas nedēļu.\n\nUzņēmums:\nTālrunis:\n"); }
       ["#yesRow", "#yesRow2"].forEach(function (s) { $(s).style.display = "none"; });
       ["#thanks1", "#thanks2"].forEach(function (s) { $(s).classList.add("on"); });
+      location.href = "/sakt/" + (lead && code ? "?k=" + encodeURIComponent(code) : "");
     });
   });
+  if (code) $$("[data-form]").forEach(function (a) { a.href = "/sakt/?k=" + encodeURIComponent(code); });
 
   // ---- "opened" only after a few seconds on screen (link scanners in mail
   // systems open pages too, but do not stay), "engaged" after scrolling.
