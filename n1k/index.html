@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ņikita — 2FOLD</title>
-<meta name="description" content="Ņikita, 2FOLD dibinātājs. MI asistenti, kas atbild uz zvaniem, kad tu nevari. Saites, demo un kontakti.">
+<meta name="description" content="Ņikita, 2FOLD dibinātājs. MI asistenti, kas atbild uz zvaniem, kad tu nevari. Jautā man, saites un kontakti.">
 <meta name="theme-color" content="#06070B">
 <meta property="og:title" content="ņikita — 2FOLD">
 <meta property="og:description" content="Es būvēju MI asistentus, kas atbild uz zvaniem, kad tu nevari.">
@@ -157,67 +157,51 @@
   .rv{opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease)}
   .rv.on{opacity:1; transform:none}
 
-  /* ── DEMO: hear the assistant, read along, get the SMS ── */
-  .demo{scroll-margin-top:76px; position:relative; width:100%; padding:22px 18px 18px; border-radius:26px; overflow:hidden; isolation:isolate;
-    background:linear-gradient(170deg, rgba(110,136,255,.16), rgba(14,16,23,.86) 52%); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
-  .demo::before{content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; padding:1px;
+  /* ── ASK: "Jautā man", a question box that goes to IG DMs or e-mail ── */
+  .ask{scroll-margin-top:76px; position:relative; width:100%; padding:22px 18px 18px; border-radius:26px; overflow:hidden; isolation:isolate;
+    background:linear-gradient(170deg, rgba(110,136,255,.14), rgba(14,16,23,.86) 52%); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+  .ask::before{content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; padding:1px;
     background:conic-gradient(from var(--a), rgba(110,136,255,.15), rgba(110,136,255,.85), rgba(192,133,82,.5), rgba(110,136,255,.15) 60%);
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
     animation:scan 7s linear infinite}
-  .demo::after{content:""; position:absolute; right:-30%; top:-30%; width:80%; height:80%; z-index:-2; background:radial-gradient(closest-side, rgba(110,136,255,.3), transparent)}
-  .dtop{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .ask::after{content:"?"; position:absolute; right:-14px; top:-40px; z-index:-1; font-family:var(--serif); font-style:italic; font-size:210px; line-height:1;
+    color:transparent; -webkit-text-stroke:1px rgba(175,192,255,.16); pointer-events:none}
+  .atop{display:flex; align-items:center; justify-content:space-between; gap:10px}
   .pill{display:inline-flex; align-items:center; gap:7px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft);
     border:1px solid rgba(110,136,255,.35); border-radius:999px; padding:6px 10px; background:rgba(110,136,255,.08)}
-  .pill i{width:6px; height:6px; border-radius:50%; background:#FF5A5F; box-shadow:0 0 8px #FF5A5F}
-  .demo.playing .pill i{animation:blinkd 1s steps(2) infinite}
-  @keyframes blinkd{50%{opacity:.2}}
-  .dtop small{font-size:11.5px; color:var(--faint); font-variant-numeric:tabular-nums}
-  .demo .h2{margin-top:16px}
-  .demo .ctx{margin-top:10px; font-size:14px; line-height:1.5; color:var(--dim)}
-  .player{display:flex; align-items:center; gap:14px; margin-top:18px; padding:12px 14px 12px 12px; border-radius:20px; background:rgba(6,7,11,.55); border:1px solid var(--line)}
-  .play{position:relative; flex:none; width:58px; height:58px; border-radius:50%; border:0; cursor:pointer; background:var(--paper); color:var(--ink);
-    display:grid; place-items:center; box-shadow:0 10px 30px -8px rgba(243,241,234,.5); transition:transform .2s var(--ease)}
-  .play:active{transform:scale(.93)}
-  .play:focus-visible{outline:2px solid var(--blue); outline-offset:3px}
-  .play svg.ic{width:20px; height:20px}
-  .play .i-pause{display:none}
-  .demo.playing .play .i-play{display:none}
-  .demo.playing .play .i-pause{display:block}
-  .play svg.ring{position:absolute; inset:-5px; width:68px; height:68px; transform:rotate(-90deg); pointer-events:none}
-  .play svg.ring circle{fill:none; stroke:var(--blue); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:201; stroke-dashoffset:201}
-  .play .halo{position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 0 rgba(243,241,234,.45); animation:halo 2.4s infinite}
-  .demo.playing .play .halo,.demo.done .play .halo{animation:none}
-  @keyframes halo{0%{box-shadow:0 0 0 0 rgba(243,241,234,.45)}70%{box-shadow:0 0 0 16px rgba(243,241,234,0)}100%{box-shadow:0 0 0 0 rgba(243,241,234,0)}}
-  .viz{flex:1; min-width:0; height:40px; display:flex; align-items:center; gap:2px; cursor:pointer}
-  .viz i{flex:1; min-width:2px; border-radius:2px; background:rgba(243,241,234,.18); height:calc(var(--h) * 1%); transition:background .2s, transform .15s}
-  .viz i.on{background:linear-gradient(var(--soft), var(--blue))}
-  .viz i.hd{transform:scaleY(1.35)}
-  .ptime{flex:none; font-size:11.5px; color:var(--faint); font-variant-numeric:tabular-nums; min-width:30px; text-align:right}
-  .script{margin-top:16px; font-size:17px; line-height:1.5; letter-spacing:-.01em; color:var(--faint); min-height:3em}
-  .script span{transition:color .25s}
-  .script span.sp{color:var(--paper)}
-  .script span.cur{color:var(--soft)}
-  .script .lv{display:none; margin-left:6px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); border:1px solid var(--line); border-radius:6px; padding:2px 5px; vertical-align:2px}
-  html[lang=en] .script .lv{display:inline-block}
-  .after{margin-top:18px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); display:flex; align-items:center; gap:10px}
-  .after::after{content:""; flex:1; height:1px; background:var(--line)}
-  .sms{position:relative; margin-top:12px; display:flex; gap:12px; padding:13px 14px; border-radius:20px;
-    background:rgba(243,241,234,.09); border:1px solid var(--line2); -webkit-backdrop-filter:blur(20px) saturate(1.5); backdrop-filter:blur(20px) saturate(1.5);
-    opacity:.38; filter:blur(1.5px) saturate(.4); transform:translateY(6px) scale(.98); transition:opacity .6s var(--ease), filter .6s var(--ease), transform .7s var(--ease)}
-  .demo.done .sms{opacity:1; filter:none; transform:none; animation:land .7s var(--ease)}
-  @keyframes land{0%{transform:translateY(-14px) scale(.96)}60%{transform:translateY(2px) scale(1.01)}100%{transform:none}}
-  .sms .app{flex:none; width:38px; height:38px; border-radius:10px; background:#0A0B10; border:1px solid var(--line2); display:grid; place-items:center}
-  .sms .app svg{width:24px; height:24px}
-  .sms .bd{flex:1; min-width:0}
-  .sms .hd{display:flex; align-items:baseline; gap:8px; font-size:12.5px; color:var(--dim)}
-  .sms .hd b{color:var(--paper); font-weight:600; font-size:13.5px}
-  .sms .hd span{margin-left:auto; font-size:11.5px; color:var(--faint)}
-  .sms p{margin-top:3px; font-size:14px; line-height:1.42; color:var(--paper)}
-  .sms .stk{position:absolute; right:12px; bottom:-10px; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:#2A1A0C;
-    background:var(--esp2); border-radius:6px; padding:4px 7px; transform:rotate(-4deg); box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
-  .demo .fine{margin-top:22px; display:flex; flex-wrap:wrap; gap:6px}
-  .demo .fine > span{font-size:11.5px; color:var(--dim); border:1px solid var(--line); border-radius:999px; padding:6px 10px; background:rgba(6,7,11,.35)}
-  .demo .fine > span b{color:var(--green); font-weight:500; margin-right:4px}
+  .pill i{width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green)}
+  .atop small{font-size:11.5px; color:var(--faint)}
+  .ask .h2{margin-top:16px}
+  .ask .ctx{margin-top:10px; font-size:14px; line-height:1.5; color:var(--dim)}
+  .qbox{position:relative; margin-top:18px; border-radius:20px; background:rgba(6,7,11,.6); border:1px solid var(--line2); transition:border-color .3s, box-shadow .3s}
+  .qbox:focus-within{border-color:rgba(110,136,255,.7); box-shadow:0 0 0 4px rgba(110,136,255,.14)}
+  .qbox textarea{display:block; width:100%; min-height:104px; resize:none; border:0; outline:0; background:transparent; color:var(--paper);
+    font:500 16px/1.45 'Archivo',system-ui,sans-serif; letter-spacing:-.01em; padding:16px 16px 34px}
+  .qbox textarea::placeholder{color:var(--faint)}
+  .qbox .cnt{position:absolute; right:14px; bottom:10px; font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums}
+  .qbox .typed{position:absolute; left:16px; top:16px; right:16px; pointer-events:none; font:500 16px/1.45 'Archivo',system-ui,sans-serif; color:var(--faint)}
+  .qbox .typed i{display:inline-block; width:2px; height:17px; margin-left:2px; vertical-align:-3px; background:var(--blue); animation:blinkd 1s steps(2) infinite}
+  .qbox.has .typed{display:none}
+  @keyframes blinkd{50%{opacity:0}}
+  .qchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .qchips button{font:inherit; font-size:12px; color:var(--dim); cursor:pointer; border:1px solid var(--line); background:rgba(6,7,11,.35); border-radius:999px; padding:7px 11px;
+    transition:color .2s, border-color .2s, transform .2s var(--ease)}
+  .qchips button:hover{color:var(--paper); border-color:rgba(110,136,255,.55)}
+  .qchips button:active{transform:scale(.96)}
+  .qsend{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px}
+  .qsend button{display:flex; align-items:center; justify-content:center; gap:8px; height:50px; border-radius:14px; cursor:pointer;
+    font:600 14.5px/1 'Archivo',system-ui,sans-serif; transition:transform .2s var(--ease), opacity .3s, box-shadow .3s}
+  .qsend button:active{transform:scale(.97)}
+  .qsend button:disabled{opacity:.4; cursor:default; transform:none}
+  .qsend svg{width:17px; height:17px; flex:none}
+  .qig{color:#fff; border:0; background:linear-gradient(120deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4); box-shadow:0 12px 28px -12px rgba(221,42,123,.8)}
+  .qmail{color:var(--paper); background:rgba(243,241,234,.06); border:1px solid var(--line2)}
+  .ask .fine{margin-top:12px; font-size:11.5px; line-height:1.45; color:var(--faint)}
+  .ask .fine b{color:var(--dim); font-weight:500}
+  .toast2{position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); z-index:60; transform:translate(-50%,20px); max-width:calc(100% - 32px); text-align:center;
+    background:var(--paper); color:var(--ink); font-size:13px; font-weight:500; padding:10px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .3s, transform .4s var(--ease)}
+  .toast2.on{opacity:1; transform:translate(-50%,0)}
 
   /* ── link cards ── */
   .links{width:100%; display:grid; grid-template-columns:1fr 1fr; gap:12px; perspective:900px}
@@ -271,7 +255,7 @@
   @keyframes f1{50%{transform:translate(0,-6px)}}
   .link:hover .stack .l1{animation:none; transform:translate(0,-10px)}
   .link:hover .stack .l3{transform:translate(0,12px)}
-  /* live demo feed */
+  /* live feed on the 2FOLD card */
   .feed{display:flex; align-items:center; gap:7px; margin-top:8px; font-size:11.5px; color:var(--dim); min-width:0}
   .feed .fd{flex:none; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green)}
   .feed em{font-style:normal; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:opacity .3s, transform .3s}
@@ -487,7 +471,7 @@
 
     <div class="ctas in" style="--d:6">
       <a class="btn pri" href="https://2folddigital.com/#consult"><span data-en="Free consultation">Bezmaksas konsultācija</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn ghost" href="#demo" id="heroPlay"><span class="pl" aria-hidden="true"><svg viewBox="0 0 10 12" fill="#06070B"><path d="M0 0l10 6-10 6z"/></svg></span><span data-en="Hear the demo">Dzirdi demo</span></a>
+      <a class="btn ghost" href="#ask" id="heroAsk"><span class="pl" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="#06070B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 4.4a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4"/><path d="M6 9.6v.1"/></svg></span><span data-en="Ask me">Jautā man</span></a>
     </div>
 
     <div class="socials in" style="--d:7">
@@ -499,45 +483,28 @@
   </header>
 
   <main>
-    <!-- ── DEMO ── -->
-    <div class="sec rv"><b>01</b><span data-en="demo">demo</span></div>
-    <section class="demo rv" id="demo" aria-label="Demo">
-      <div class="dtop">
-        <span class="pill"><i></i><span data-en="the assistant's voice">asistenta balss</span></span>
-        <small data-en="car service · 14:02">autoserviss · 14:02</small>
+    <!-- ── ASK ME ── -->
+    <div class="sec rv"><b>01</b><span data-en="ask me">jautā man</span></div>
+    <section class="ask rv" id="ask" aria-label="Jautā man" data-en-label="Ask me">
+      <div class="atop">
+        <span class="pill"><i></i><span data-en="I answer myself">atbildu pats</span></span>
+        <small data-en="no question is dumb">nav muļķīgu jautājumu</small>
       </div>
-      <h2 class="h2" data-en="Hear how it &lt;em&gt;sounds.&lt;/em&gt;">Dzirdi, kā tas <em>skan.</em></h2>
-      <p class="ctx" data-en="A customer calls a car service. The mechanic is under a car and can't pick up. The assistant answers:">Klients zvana uz autoservisu. Meistars ir zem mašīnas un nevar pacelt. Atbild asistents:</p>
+      <h2 class="h2" data-en="Ask me &lt;em&gt;anything.&lt;/em&gt;">Jautā man <em>jebko.</em></h2>
+      <p class="ctx" data-en="Business, AI, school, starting from zero. Write it here and send it the way you like.">Par biznesu, MI, skolu, sākšanu no nulles. Uzraksti šeit un aizsūti, kā tev ērtāk.</p>
 
-      <div class="player">
-        <button class="play" id="play" type="button" aria-label="Atskaņot demo" data-en-label="Play the demo">
-          <span class="halo" aria-hidden="true"></span>
-          <svg class="ring" viewBox="0 0 68 68" aria-hidden="true"><circle id="ringC" cx="34" cy="34" r="32"/></svg>
-          <svg class="ic i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"/></svg>
-          <svg class="ic i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.2"/></svg>
-        </button>
-        <div class="viz" id="viz" aria-hidden="true"></div>
-        <span class="ptime" id="ptime">0:00</span>
+      <div class="qbox" id="qbox">
+        <textarea id="q" maxlength="400" rows="3" aria-label="Tavs jautājums" data-en-label="Your question"></textarea>
+        <span class="typed" id="typed" aria-hidden="true"></span>
+        <span class="cnt" id="qcnt">0 / 400</span>
       </div>
-      <audio id="au" src="demo.mp3" preload="metadata"></audio>
+      <div class="qchips" id="qchips"></div>
 
-      <p class="script" id="script" aria-live="off"></p>
-
-      <div class="after" data-en="you get a text right after the call">pēc zvana tev atnāk īsziņa</div>
-      <div class="sms" id="sms">
-        <span class="app"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30.87 22 L69.13 22 L57.47 33.67 L30.87 33.67 Z" fill="#6E88FF"/><path d="M69.13 22 L69.13 55.83 L57.47 44.17 L57.47 33.67 Z" fill="#4259D9"/><path d="M57.47 44.17 L69.13 55.83 L42.53 55.83 L30.87 44.17 Z" fill="#6E88FF"/><path d="M30.87 44.17 L42.53 55.83 L42.53 66.33 L30.87 78 Z" fill="#4259D9"/><path d="M42.53 66.33 L69.13 66.33 L69.13 78 L30.87 78 Z" fill="#6E88FF"/></svg></span>
-        <div class="bd">
-          <div class="hd"><b>2FOLD</b><span data-en="now">tagad</span></div>
-          <p data-en="New call: Andris, +371&nbsp;2•••&nbsp;••48. Car won't start, needs it today. Please call back.">Jauns zvans: Andris, +371&nbsp;2•••&nbsp;••48. Mašīna neiedarbojas, vajag šodien. Lūdz atzvanīt.</p>
-        </div>
-        <span class="stk" data-en="example">piemērs</span>
+      <div class="qsend">
+        <button type="button" class="qig" id="qIg" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span data-en="Instagram DM">Instagram DM</span></button>
+        <button type="button" class="qmail" id="qMail" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-en="Email">E-pasts</span></button>
       </div>
-
-      <div class="fine">
-        <span><b>✓</b><span data-en="same phone number">tas pats numurs</span></span>
-        <span><b>✓</b><span data-en="set up by the next day">uzstādām līdz nākamajai dienai</span></span>
-        <span><b>✓</b><span data-en="LV · EN · RU">LV · EN · RU</span></span>
-      </div>
+      <p class="fine" data-en="Instagram: the question is copied, just paste it in the chat. &lt;b&gt;The best questions may end up on my TikTok.&lt;/b&gt;">Instagram: jautājums tiek nokopēts, atliek to ielīmēt ziņā. <b>Labākie jautājumi var nonākt manā TikTok.</b></p>
     </section>
 
     <!-- ── LINKS ── -->
@@ -635,12 +602,12 @@ var COMMUNITY_CREATOR_TIKTOK = 'erv1nss';
      (data-en-label for aria-label); text the script writes lives in STR.
      The choice is remembered on this phone; ?lang=en opens English. ── */
   var STR = {
-    lv:{city:'rīga', answered:'atbildēts · 00:01', play:'Atskaņot demo', pause:'Pauze',
+    lv:{city:'rīga', answered:'atbildēts · 00:01',
       moods:['vēl strādāju', 'rīts · plānoju dienu', 'skolā · atbildu vēlāk', 'zvanu uzņēmumiem', 'būvēju 2FOLD'],
       feed:['zvans 14:02 · autoserviss · MI atbildēja', 'zvans 14:07 · frizētava · īsziņa nosūtīta', 'zvans 14:11 · zobārsts · pieraksts izveidots', 'zvans 19:40 · santehniķis · ziņa saglabāta', 'zvans 22:15 · salons · atbildēts naktī'],
       tracks:[['MI atbildētājs autoservisiem', '2FOLD · zvanu automatizācija'], ['jauni 2FOLD profili IG un FB', '2FOLD · zīmols'], ['personīgas lapas katram uzņēmumam', '2FOLD · pārdošana'], ['MI, kas pieraksta klientus kalendārā', '2FOLD · pieraksti'], ['mana link lapa', 'n1k · dizains']],
       btn:'Valoda: latviešu. Pārslēgt uz angļu'},
-    en:{city:'riga', answered:'answered · 00:01', play:'Play the demo', pause:'Pause',
+    en:{city:'riga', answered:'answered · 00:01',
       moods:['still working', 'morning · planning the day', 'at school · will reply later', 'calling businesses', 'building 2FOLD'],
       feed:['call 14:02 · car service · AI answered', 'call 14:07 · hair salon · text sent', 'call 14:11 · dentist · booking made', 'call 19:40 · plumber · message saved', 'call 22:15 · salon · answered at night'],
       tracks:[['AI receptionist for car services', '2FOLD · call automation'], ['new 2FOLD profiles on IG and FB', '2FOLD · brand'], ['a personal page for every business', '2FOLD · sales'], ['AI that books clients into the calendar', '2FOLD · bookings'], ['my link page', 'n1k · design']],
@@ -688,7 +655,7 @@ var COMMUNITY_CREATOR_TIKTOK = 'erv1nss';
     for (var y = gap/2; y < H + gap; y += gap) for (var x = gap/2; x < W + gap; x += gap)
       dots.push({x:x, y:y, s:Math.random()});
   }
-  var voice = 0;   // 0..1 while the demo plays: the whole field breathes with the voice
+  var voice = 0;
   function frame(now){
     var t = (now - t0) / 1000;
     px += (tx - px) * 0.08; py += (ty - py) * 0.08;
@@ -762,7 +729,7 @@ var COMMUNITY_CREATOR_TIKTOK = 'erv1nss';
   }, 2800);
 
   /* ── a tiny tap feel on phones that support it ── */
-  document.querySelectorAll('.link, .soc, .btn, .play').forEach(function(el){
+  document.querySelectorAll('.link, .soc, .btn, .qsend button').forEach(function(el){
     el.addEventListener('pointerdown', function(e){ if (e.pointerType === 'touch' && navigator.vibrate) navigator.vibrate(8); });
   });
 
@@ -789,67 +756,64 @@ var COMMUNITY_CREATOR_TIKTOK = 'erv1nss';
   }
   tick(); setInterval(tick, 20000);
 
-  /* ── DEMO: real greeting audio, read-along words, then the owner's SMS lands ──
-     demo.mp3 is the general car-service greeting (same file as p/balss/auto.mp3). */
-  var LINE = 'Labdien, autoserviss. Meistars šobrīd strādā pie auto un nevar pacelt, tāpēc atbildu es, virtuālais asistents. Pastāstiet, kas noticis ar mašīnu, un meistars atzvanīs, tiklīdz būs brīvs.';
-  var demo = document.getElementById('demo'), au = document.getElementById('au'), playBtn = document.getElementById('play');
-  var viz = document.getElementById('viz'), ptime = document.getElementById('ptime'), ringC = document.getElementById('ringC');
-  var script = document.getElementById('script');
-  var words = LINE.split(' '), wEls = [], wAt = [], bars = [];
-  words.forEach(function(w, i){ var s = document.createElement('span'); s.textContent = w; script.appendChild(s); if (i < words.length - 1) script.appendChild(document.createTextNode(' ')); wEls.push(s); });
-  var lvTag = document.createElement('span'); lvTag.className = 'lv'; lvTag.textContent = 'latviski'; script.appendChild(lvTag);
-  // a voice-note style waveform: fixed shape, fills in as it plays
-  var NB = window.innerWidth < 380 ? 30 : 38, seed = 7;
-  function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  for (var vb = 0; vb < NB; vb++){
-    var env = Math.sin(Math.PI * (vb + .5) / NB) * .55 + .35;
-    var bi = document.createElement('i'); bi.style.setProperty('--h', Math.round(18 + 82 * env * (.45 + rnd() * .55))); viz.appendChild(bi); bars.push(bi);
+  /* ── ASK: typed placeholder, example chips, send to IG (copied) or e-mail ── */
+  var IG_USER = 'n.kuzminskis', ASK_MAIL = 'info@2folddigital.com';
+  var QS = {
+    lv:['Kā tu sāki 2FOLD?', 'Kā apvienot skolu un biznesu?', 'Ar ko sākt, ja gribu būvēt ar MI?', 'Kas tevi motivē?', 'Kādus rīkus tu izmanto katru dienu?'],
+    en:['How did you start 2FOLD?', 'How do you mix school and business?', 'Where do I start if I want to build with AI?', 'What keeps you motivated?', 'Which tools do you use every day?']
+  };
+  var qIn = document.getElementById('q'), qbox = document.getElementById('qbox'), typed = document.getElementById('typed'), qcnt = document.getElementById('qcnt');
+  var qIg = document.getElementById('qIg'), qMail = document.getElementById('qMail'), qchips = document.getElementById('qchips');
+  var toast2 = document.createElement('div'); toast2.className = 'toast2'; document.body.appendChild(toast2);
+  function say(msg){ toast2.textContent = msg; toast2.classList.add('on'); clearTimeout(toast2._t); toast2._t = setTimeout(function(){ toast2.classList.remove('on'); }, 2600); }
+  function qState(){
+    var n = qIn.value.trim().length;
+    qbox.classList.toggle('has', qIn.value.length > 0);
+    qcnt.textContent = qIn.value.length + ' / 400';
+    qIg.disabled = qMail.disabled = n < 4;
   }
-  function timeWords(dur){   // spread words over the clip by length, with small pauses at commas/full stops
-    var lead = .35, tail = .55, wt = words.map(function(w){ return w.length + 2 + (/[.,]$/.test(w) ? 5 : 0); });
-    var total = wt.reduce(function(a, b){ return a + b; }, 0), acc = 0;
-    wAt = wt.map(function(x){ var t = lead + acc / total * Math.max(1, dur - lead - tail); acc += x; return t; });
+  function chips(){
+    qchips.textContent = '';
+    QS[lang].slice(0, 4).forEach(function(t){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.addEventListener('click', function(){ qIn.value = t; qState(); qIn.focus(); });
+      qchips.appendChild(b);
+    });
   }
-  function mm(x){ x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
-  var raf = 0;
-  function paint(){
-    var d = au.duration || 12, t = au.currentTime, p = Math.min(1, t / d);
-    if (!wAt.length) timeWords(d);
-    var hb = Math.floor(p * NB);
-    bars.forEach(function(b, i){ b.classList.toggle('on', i < hb); b.classList.toggle('hd', !au.paused && Math.abs(i - hb) < 2 && Math.random() > .3); });
-    var cur = -1;
-    wEls.forEach(function(w, i){ var on = t >= wAt[i]; w.classList.toggle('sp', on); if (on) cur = i; });
-    wEls.forEach(function(w, i){ w.classList.toggle('cur', i === cur && !au.paused); });
-    ptime.textContent = mm(au.paused && t === 0 ? d : t);
-    ringC.style.strokeDashoffset = (201 * (1 - p)).toFixed(1);
-    voice += ((au.paused ? 0 : 1) - voice) * .08;
-    if (!au.paused || voice > .02) raf = requestAnimationFrame(paint); else raf = 0;
+  // the placeholder types example questions by itself until someone starts writing
+  var pi = 0, pc = 0, pdir = 1, pwait = 0;
+  function typeTick(){
+    if (!qbox.classList.contains('has')){
+      var t = QS[lang][pi];
+      if (pwait > 0) pwait--;
+      else {
+        pc += pdir;
+        if (pc >= t.length){ pdir = -1; pwait = 34; }
+        if (pc <= 0){ pdir = 1; pi = (pi + 1) % QS[lang].length; pwait = 6; }
+      }
+      typed.innerHTML = '';
+      typed.appendChild(document.createTextNode(t.slice(0, pc)));
+      typed.appendChild(document.createElement('i'));
+    }
   }
-  function go(){ if (!raf) raf = requestAnimationFrame(paint); }
-  au.addEventListener('loadedmetadata', function(){ timeWords(au.duration); ptime.textContent = mm(au.duration); });
-  au.addEventListener('play', function(){ demo.classList.add('playing'); playBtn.setAttribute('aria-label', S().pause); go(); });
-  au.addEventListener('pause', function(){ demo.classList.remove('playing'); playBtn.setAttribute('aria-label', S().play); go(); });
-  au.addEventListener('ended', function(){
-    demo.classList.remove('playing'); demo.classList.add('done');
-    if (navigator.vibrate) navigator.vibrate([12, 60, 12]);
-    var r = document.getElementById('sms').getBoundingClientRect();
-    ripples.push({x:r.left + 30, y:r.top + 30, r:0, a:1});
-    go();
+  if (reduce){ typed.textContent = QS[lang][0]; } else setInterval(typeTick, 55);
+  qIn.addEventListener('input', qState);
+  qIg.addEventListener('click', function(){
+    var v = qIn.value.trim(); if (!v) return;
+    var go = function(){ window.open('https://ig.me/m/' + IG_USER, '_blank', 'noopener'); };
+    var msg = lang === 'en' ? 'Copied ✓ Paste it in the chat' : 'Nokopēts ✓ Ielīmē to ziņā';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(function(){ say(msg); setTimeout(go, 700); }, go);
+    else go();
   });
-  au.addEventListener('error', function(){ script.textContent = LINE; });
-  function toggle(){
-    if (au.paused){ if (au.ended || au.currentTime >= (au.duration || 1) - .05) au.currentTime = 0; demo.classList.remove('done'); var pr = au.play(); if (pr && pr.catch) pr.catch(function(){}); }
-    else au.pause();
-  }
-  playBtn.addEventListener('click', toggle);
-  viz.addEventListener('click', function(e){   // tap the waveform to jump
-    var r = viz.getBoundingClientRect(); if (!au.duration) return;
-    au.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * au.duration; go();
+  qMail.addEventListener('click', function(){
+    var v = qIn.value.trim(); if (!v) return;
+    location.href = 'mailto:' + ASK_MAIL + '?subject=' + encodeURIComponent(lang === 'en' ? 'A question for Ņikita' : 'Jautājums Ņikitam') + '&body=' + encodeURIComponent(v);
   });
-  document.getElementById('heroPlay').addEventListener('click', function(e){
+  chips(); qState();
+  document.getElementById('heroAsk').addEventListener('click', function(e){
     e.preventDefault();
-    demo.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
-    if (au.paused) toggle();
+    document.getElementById('ask').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    setTimeout(function(){ qIn.focus({preventScroll:true}); }, reduce ? 0 : 650);
   });
 
   /* ── reveal on scroll ── */
@@ -873,6 +837,7 @@ var COMMUNITY_CREATOR_TIKTOK = 'erv1nss';
   /* ── "šobrīd būvēju": rotates like a playlist ── */
   var tracks = [204, 168, 236, 192, 145], ti = 0, tStart = performance.now();
   var nowT = document.getElementById('nowT'), nowS = document.getElementById('nowS'), nowA = document.getElementById('nowA'), nowB = document.getElementById('nowB'), nowP = document.getElementById('nowP');
+  function mm(x){ x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
   function setTrack(){ nowT.textContent = S().tracks[ti][0]; nowS.textContent = S().tracks[ti][1]; nowB.textContent = mm(tracks[ti]); }
   setTrack();
   setInterval(function(){
@@ -928,8 +893,7 @@ var COMMUNITY_CREATOR_TIKTOK = 'erv1nss';
     lang = lang === 'lv' ? 'en' : 'lv';
     try { localStorage.setItem('n1k-lang', lang); } catch (e) {}
     applyLang();
-    tick(); setTrack(); feed.textContent = S().feed[fi];
-    playBtn.setAttribute('aria-label', au.paused ? S().play : S().pause);
+    tick(); setTrack(); feed.textContent = S().feed[fi]; chips(); pi = 0; pc = 0; pdir = 1;
   });
 })();
 </script>
