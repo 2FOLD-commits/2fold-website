@@ -2619,6 +2619,276 @@
   </div>
 </section>
 
+<!-- "Dzirdiet paši" (3 Dec 2026): the real assistant voice for four trades.
+     The mp3 files are the general greetings in p/balss/ (make-greetings.mjs),
+     so nothing here costs credits: they are plain files. Plays only on a tap.
+     The transcript lights up word by word (timed by word length, not exact);
+     when the clip ends, the owner's text lands. The text is marked "piemērs". -->
+<style>
+  .hear-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(32px, 5vw, 72px); align-items:center;}
+  .hear .section-title{margin-bottom:22px;}
+  .hear-lead{margin:0 0 26px; max-width:34em; color:var(--paper-dim); font-size:1.05rem; line-height:1.6;}
+  .hear-trades{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px;}
+  .hear-trade{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; cursor:pointer;
+    font-family:var(--sans); font-size:0.95rem; font-weight:600; color:var(--paper-dim); background:rgba(243,241,234,0.03); border:1px solid var(--line);
+    transition:color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);}
+  .hear-trade:hover{color:var(--paper); border-color:rgba(110,136,255,0.5);}
+  .hear-trade:active{transform:scale(0.97);}
+  .hear-trade[aria-selected="true"]{color:var(--ink); background:var(--paper); border-color:var(--paper);}
+  .hear-trade .ht-ico{font-size:1.05rem; line-height:1;}
+  .hear-points{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px 24px; color:var(--paper); font-size:0.95rem;}
+  .hear-points li{display:flex; align-items:center; gap:9px;}
+  .hear-points svg{width:17px; height:17px; color:var(--espresso-soft); flex:none;}
+
+  .hear-stage{position:relative;}
+  .hear-stage::before{content:''; position:absolute; inset:-12% -8%; z-index:-1; pointer-events:none;
+    background:radial-gradient(50% 50% at 60% 40%, rgba(110,136,255,0.18), transparent 70%), radial-gradient(40% 40% at 20% 90%, rgba(192,133,82,0.12), transparent 70%);}
+  .hear-call{position:relative; overflow:hidden; border-radius:28px; padding:26px 26px 40px;
+    background:linear-gradient(165deg, #161A2A, #0D0F17 70%); border:1px solid rgba(212,219,255,0.16);
+    box-shadow:0 40px 90px -40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.06);}
+  .hc-top{display:flex; align-items:center; gap:14px;}
+  .hc-av{position:relative; flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center;
+    font-family:var(--display); font-weight:700; font-size:1.25rem; color:var(--ink); background:linear-gradient(135deg, var(--blue-soft), var(--blue));}
+  .hc-av::after{content:''; position:absolute; inset:-5px; border-radius:50%; border:1.5px solid rgba(110,136,255,0.6); opacity:0;}
+  .hear.ringing .hc-av::after{animation:hcRing 1.4s var(--ease-out) infinite;}
+  @keyframes hcRing{0%{transform:scale(0.9); opacity:0.9;}100%{transform:scale(1.45); opacity:0;}}
+  .hc-who{flex:1; min-width:0;}
+  .hc-name{margin:0; font-family:var(--display); font-weight:700; font-size:1.2rem; color:var(--paper); letter-spacing:-0.01em;}
+  .hc-sub{margin:3px 0 0; display:flex; align-items:center; gap:8px; font-size:0.88rem; color:var(--paper-dim); font-variant-numeric:tabular-nums;}
+  .hc-dot{width:7px; height:7px; border-radius:50%; background:var(--paper-faint);}
+  .hear.playing .hc-dot{background:#3DDC97; box-shadow:0 0 8px #3DDC97;}
+  .hear.ended .hc-dot{background:var(--espresso);}
+  .hc-badge{flex:none; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-soft);
+    padding:6px 10px; border-radius:999px; border:1px solid rgba(110,136,255,0.4); background:rgba(110,136,255,0.1);}
+  .hc-wave{position:relative; margin:22px -26px 0; height:110px;}
+  .hc-wave canvas{display:block; width:100%; height:100%;}
+  .hc-controls{display:flex; align-items:center; gap:16px; margin-top:6px;}
+  .hc-play{position:relative; flex:none; width:64px; height:64px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center;
+    color:var(--ink); background:var(--paper); box-shadow:0 14px 34px -12px rgba(243,241,234,0.6); transition:transform var(--dur-fast) var(--ease-out);}
+  .hc-play:hover{transform:scale(1.04);}
+  .hc-play:active{transform:scale(0.94);}
+  .hc-play:focus-visible{outline:2px solid var(--blue); outline-offset:4px;}
+  .hc-play svg{width:22px; height:22px;}
+  .hc-play .i-pause{display:none;}
+  .hear.playing .hc-play .i-play{display:none;}
+  .hear.playing .hc-play .i-pause{display:block;}
+  .hc-play::before{content:''; position:absolute; inset:0; border-radius:50%; animation:hcHalo 2.4s infinite;}
+  .hear.playing .hc-play::before, .hear.ended .hc-play::before{animation:none;}
+  @keyframes hcHalo{0%{box-shadow:0 0 0 0 rgba(243,241,234,0.45);}70%{box-shadow:0 0 0 16px rgba(243,241,234,0);}100%{box-shadow:0 0 0 0 rgba(243,241,234,0);}}
+  .hc-prog{flex:1; min-width:0;}
+  .hc-bar{position:relative; height:4px; border-radius:4px; background:rgba(243,241,234,0.1); overflow:hidden; cursor:pointer;}
+  .hc-bar i{position:absolute; inset:0 auto 0 0; width:0; border-radius:4px; background:linear-gradient(90deg, var(--blue), var(--blue-soft));}
+  .hc-times{display:flex; justify-content:space-between; margin-top:8px; font-size:0.8rem; color:var(--paper-faint); font-variant-numeric:tabular-nums;}
+  .hc-script{margin:20px 0 0; min-height:4.8em; font-size:1.08rem; line-height:1.55; color:var(--paper-faint);}
+  .hc-script span{transition:color 0.25s;}
+  .hc-script span.sp{color:var(--paper);}
+  .hc-script span.cur{color:var(--blue-soft);}
+  .hc-script .hc-lv{display:none; margin-left:6px; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-faint); border:1px solid var(--line); border-radius:6px; padding:2px 6px; vertical-align:2px;}
+  html[lang="en"] .hc-script .hc-lv{display:inline-block;}
+
+  .hear-sms{position:relative; display:flex; gap:12px; margin:-22px 18px 0 auto; max-width:390px; padding:14px 16px; border-radius:20px; z-index:2;
+    background:rgba(243,241,234,0.92); color:var(--ink); box-shadow:0 26px 60px -24px rgba(0,0,0,0.85);
+    opacity:0.32; filter:blur(1.5px) saturate(0.3); transform:translateY(10px) scale(0.97); transition:opacity 0.5s var(--ease-out), filter 0.5s var(--ease-out), transform 0.6s var(--ease-out);}
+  .hear.ended .hear-sms{opacity:1; filter:none; transform:none;}
+  .hear-sms .hs-app{flex:none; width:38px; height:38px; border-radius:10px; background:#0A0B10; display:grid; place-items:center;}
+  .hear-sms .hs-app svg{width:24px; height:24px;}
+  .hear-sms .hs-body{flex:1; min-width:0;}
+  .hear-sms .hs-head{display:flex; align-items:baseline; gap:8px; font-size:0.82rem; color:#55596A;}
+  .hear-sms .hs-head b{color:var(--ink); font-size:0.92rem;}
+  .hear-sms .hs-head span:last-child{margin-left:auto;}
+  .hear-sms p{margin:3px 0 0; font-size:0.93rem; line-height:1.42; color:var(--ink);}
+  .hear-sms .hs-tag{position:absolute; left:-10px; top:-11px; font-size:0.66rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    color:#2A1A0C; background:var(--espresso-soft); border-radius:6px; padding:4px 7px; transform:rotate(-5deg);}
+  .hear-wait{margin:14px 18px 0 auto; max-width:390px; text-align:right; font-size:0.85rem; color:var(--paper-faint); transition:opacity 0.3s;}
+  .hear.ended .hear-wait{opacity:0;}
+  .hear-fine{margin:22px 0 0; font-size:0.82rem; color:var(--paper-faint);}
+
+  @media (max-width:880px){
+    .hear-grid{grid-template-columns:1fr;}
+    .hear-sms{margin:-18px 10px 0 auto;}
+  }
+  @media (max-width:520px){
+    .hear-call{padding:22px 18px 34px; border-radius:24px;}
+    .hc-wave{margin:18px -18px 0; height:92px;}
+    .hc-badge{display:none;}
+    .hear-trade{padding:9px 13px; font-size:0.9rem;}
+    .hear-sms{margin:-16px 0 0 12px;}
+  }
+  @media (prefers-reduced-motion:reduce){ .hear *{animation:none !important;} }
+</style>
+<section class="hear" id="hear" aria-labelledby="hearTitle">
+  <div class="hear-grid">
+    <div class="hear-copy">
+      <p class="eyebrow" data-lv="Dzirdiet paši" data-en="Hear it yourself">Dzirdiet paši</p>
+      <h2 class="section-title" id="hearTitle"><span data-lv="Jūs esat aizņemts." data-en="You're busy.">Jūs esat aizņemts.</span> <em data-lv="Lūk, ko dzird klients." data-en="Here's what your customer hears.">Lūk, ko dzird klients.</em></h2>
+      <p class="hear-lead" data-lv="Izvēlieties nozari un nospiediet ▶. Tā ir īstā asistenta balss. Kad zvans beidzas, jūs saņemat īsziņu ar vārdu, numuru un iemeslu." data-en="Pick a trade and press ▶. That's the assistant's real voice. When the call ends, you get a text with the name, number and reason.">Izvēlieties nozari un nospiediet ▶. Tā ir īstā asistenta balss. Kad zvans beidzas, jūs saņemat īsziņu ar vārdu, numuru un iemeslu.</p>
+      <div class="hear-trades" role="tablist" aria-label="Nozare">
+        <button type="button" class="hear-trade" role="tab" aria-selected="true" data-t="auto"><span class="ht-ico" aria-hidden="true">🔧</span><span data-lv="Autoserviss" data-en="Car service">Autoserviss</span></button>
+        <button type="button" class="hear-trade" role="tab" aria-selected="false" data-t="roof"><span class="ht-ico" aria-hidden="true">🏠</span><span data-lv="Jumiķis" data-en="Roofer">Jumiķis</span></button>
+        <button type="button" class="hear-trade" role="tab" aria-selected="false" data-t="cake"><span class="ht-ico" aria-hidden="true">🎂</span><span data-lv="Konditoreja" data-en="Bakery">Konditoreja</span></button>
+        <button type="button" class="hear-trade" role="tab" aria-selected="false" data-t="clean"><span class="ht-ico" aria-hidden="true">🧽</span><span data-lv="Uzkopšana" data-en="Cleaning">Uzkopšana</span></button>
+      </div>
+      <ul class="hear-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Numurs paliek tas pats" data-en="Your number stays the same">Numurs paliek tas pats</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Dienu un nakti" data-en="Day and night">Dienu un nakti</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Teksts jūsu vārdiem" data-en="Your own wording">Teksts jūsu vārdiem</span></li>
+      </ul>
+    </div>
+
+    <div class="hear-stage">
+      <div class="hear-call">
+        <div class="hc-top">
+          <span class="hc-av" id="hcAv" aria-hidden="true">A</span>
+          <div class="hc-who">
+            <p class="hc-name" id="hcName">Autoserviss</p>
+            <p class="hc-sub"><span class="hc-dot" aria-hidden="true"></span><span id="hcState">Ienākošs zvans</span><span aria-hidden="true">·</span><span id="hcClock">00:00</span></p>
+          </div>
+          <span class="hc-badge">2FOLD MI</span>
+        </div>
+        <div class="hc-wave" aria-hidden="true"><canvas id="hcCanvas"></canvas></div>
+        <div class="hc-controls">
+          <button type="button" class="hc-play" id="hcPlay" aria-label="Atskaņot">
+            <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13l11-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.2"/></svg>
+          </button>
+          <div class="hc-prog">
+            <div class="hc-bar" id="hcBar"><i id="hcFill"></i></div>
+            <div class="hc-times"><span id="hcNow">0:00</span><span id="hcDur">0:14</span></div>
+          </div>
+        </div>
+        <p class="hc-script" id="hcScript"></p>
+        <audio id="hcAudio" preload="none"></audio>
+      </div>
+      <div class="hear-sms" id="hearSms" aria-live="polite">
+        <span class="hs-tag" data-lv="piemērs" data-en="example">piemērs</span>
+        <span class="hs-app"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30.87 22 L69.13 22 L57.47 33.67 L30.87 33.67 Z" fill="#6E88FF"/><path d="M69.13 22 L69.13 55.83 L57.47 44.17 L57.47 33.67 Z" fill="#4259D9"/><path d="M57.47 44.17 L69.13 55.83 L42.53 55.83 L30.87 44.17 Z" fill="#6E88FF"/><path d="M30.87 44.17 L42.53 55.83 L42.53 66.33 L30.87 78 Z" fill="#4259D9"/><path d="M42.53 66.33 L69.13 66.33 L69.13 78 L30.87 78 Z" fill="#6E88FF"/></svg></span>
+        <div class="hs-body">
+          <div class="hs-head"><b>2FOLD</b><span data-lv="jūsu telefonā" data-en="on your phone">jūsu telefonā</span><span data-lv="tagad" data-en="now">tagad</span></div>
+          <p id="hearSmsText"></p>
+        </div>
+      </div>
+      <p class="hear-wait" data-lv="Īsziņa jums atnāk, kad zvans beidzas ↑" data-en="Your text arrives when the call ends ↑">Īsziņa jums atnāk, kad zvans beidzas ↑</p>
+      <p class="hear-fine" data-lv="Balss ir īsts asistenta ieraksts. Īsziņa un zvanītājs ir piemērs." data-en="The voice is a real recording of the assistant. The text and the caller are an example.">Balss ir īsts asistenta ieraksts. Īsziņa un zvanītājs ir piemērs.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root = document.getElementById('hear'); if (!root) return;
+  var ASIST = ' un nevar pacelt, tāpēc atbildu es, virtuālais asistents. ';
+  var T = {
+    auto:{name:{lv:'Autoserviss', en:'Car service'}, av:'A',
+      line:'Labdien, autoserviss. Meistars šobrīd strādā pie auto' + ASIST + 'Pastāstiet, kas noticis ar mašīnu, un meistars atzvanīs, tiklīdz būs brīvs.',
+      sms:{lv:'Jauns zvans: Andris, +371 2••• ••48. Mašīna neiedarbojas, vajag šodien. Lūdz atzvanīt.', en:'New call: Andris, +371 2••• ••48. Car won\'t start, needs it today. Please call back.'}},
+    roof:{name:{lv:'Jumiķis', en:'Roofer'}, av:'J',
+      line:'Labdien! Meistars šobrīd ir uz jumta' + ASIST + 'Pastāstiet, kas noticis ar jumtu un kur atrodaties, un meistars atzvanīs, tiklīdz būs brīvs.',
+      sms:{lv:'Jauns zvans: Inese, +371 2••• ••15. Pēc sniega tek jumts, Jūrmala. Lūdz atzvanīt.', en:'New call: Inese, +371 2••• ••15. Roof leaking after the snow, Jūrmala. Please call back.'}},
+    cake:{name:{lv:'Konditoreja', en:'Bakery'}, av:'K',
+      line:'Labdien! Konditori šobrīd ir pie darba' + ASIST + 'Pastāstiet, kādu torti vai kūku vēlaties, cik cilvēkiem un uz kuru dienu, un mēs atzvanīsim.',
+      sms:{lv:'Jauns zvans: Laura, +371 2••• ••90. Šokolādes torte 20 cilvēkiem uz sestdienu. Lūdz atzvanīt.', en:'New call: Laura, +371 2••• ••90. Chocolate cake for 20 people for Saturday. Please call back.'}},
+    clean:{name:{lv:'Uzkopšana', en:'Cleaning'}, av:'U',
+      line:'Labdien! Komanda šobrīd ir pie klienta' + ASIST + 'Pastāstiet, kas nepieciešams un kad, un mēs atzvanīsim vēl šodien.',
+      sms:{lv:'Jauns zvans: Mārtiņš, +371 2••• ••07. Biroja uzkopšana piektdien, 120 m². Lūdz atzvanīt.', en:'New call: Mārtiņš, +371 2••• ••07. Office cleaning on Friday, 120 m². Please call back.'}}
+  };
+  var STATE = {lv:{ring:'Ienākošs zvans', on:'Atbild asistents', end:'Īsziņa nosūtīta ✓', play:'Atskaņot', pause:'Pauze', lvTag:'latviski'},
+               en:{ring:'Incoming call', on:'Assistant answering', end:'Text sent ✓', play:'Play', pause:'Pause', lvTag:'in Latvian'}};
+  function L(){ return document.documentElement.lang === 'en' ? 'en' : 'lv'; }
+
+  var au = document.getElementById('hcAudio'), play = document.getElementById('hcPlay');
+  var nameEl = document.getElementById('hcName'), avEl = document.getElementById('hcAv'), stateEl = document.getElementById('hcState'), clockEl = document.getElementById('hcClock');
+  var fill = document.getElementById('hcFill'), bar = document.getElementById('hcBar'), nowEl = document.getElementById('hcNow'), durEl = document.getElementById('hcDur');
+  var script = document.getElementById('hcScript'), smsText = document.getElementById('hearSmsText');
+  var tabs = root.querySelectorAll('.hear-trade');
+  var cur = 'auto', words = [], wEls = [], wAt = [], lvTag;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function mm(x){ x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+  function phase(){ return root.classList.contains('playing') ? 'on' : root.classList.contains('ended') ? 'end' : 'ring'; }
+  function paintText(){
+    var t = T[cur], l = L();
+    nameEl.textContent = t.name[l]; avEl.textContent = t.av;
+    stateEl.textContent = STATE[l][phase()];
+    smsText.textContent = t.sms[l];
+    if (lvTag) lvTag.textContent = STATE[l].lvTag;
+    play.setAttribute('aria-label', au.paused ? STATE[l].play : STATE[l].pause);
+  }
+  function build(){
+    var t = T[cur]; script.textContent = ''; wEls = []; words = t.line.split(' ');
+    words.forEach(function(w, i){ var s = document.createElement('span'); s.textContent = w; script.appendChild(s); if (i < words.length - 1) script.appendChild(document.createTextNode(' ')); wEls.push(s); });
+    lvTag = document.createElement('span'); lvTag.className = 'hc-lv'; script.appendChild(lvTag);
+    wAt = [];
+  }
+  function timeWords(dur){
+    var lead = 0.35, tail = 0.55, wt = words.map(function(w){ return w.length + 2 + (/[.,!]$/.test(w) ? 5 : 0); });
+    var total = wt.reduce(function(a, b){ return a + b; }, 0), acc = 0;
+    wAt = wt.map(function(x){ var at = lead + acc / total * Math.max(1, dur - lead - tail); acc += x; return at; });
+  }
+  function select(k, autoplay){
+    cur = k;
+    tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.t === k ? 'true' : 'false'); });
+    au.pause(); au.src = 'p/balss/' + k + '.mp3'; au.load();
+    root.classList.remove('playing', 'ended'); root.classList.add('ringing');
+    build(); paintText(); fill.style.width = '0%'; nowEl.textContent = '0:00'; clockEl.textContent = '00:00';
+    if (autoplay) start();
+  }
+  function start(){
+    if (au.ended || (au.duration && au.currentTime >= au.duration - 0.05)) au.currentTime = 0;
+    root.classList.remove('ended');
+    var p = au.play(); if (p && p.catch) p.catch(function(){});
+  }
+
+  /* the voice line: three soft sine layers that wake up while the clip plays */
+  var cv = document.getElementById('hcCanvas'), g = cv.getContext && cv.getContext('2d'), W = 0, H = 0, amp = 0.08, raf = 0, t0 = performance.now(), visible = false;
+  function size(){ if (!g) return; var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  function draw(now){
+    var t = (now - t0) / 1000, target = au.paused ? 0.08 : 0.55 + 0.35 * Math.abs(Math.sin(t * 5.3) * Math.sin(t * 2.1 + 1));
+    amp += (target - amp) * 0.12;
+    if (g){
+      g.clearRect(0, 0, W, H);
+      var layers = [['rgba(110,136,255,0.9)', 1, 1.6, 0], ['rgba(212,219,255,0.55)', 0.7, 2.3, 1.7], ['rgba(192,133,82,0.55)', 0.5, 3.1, 3.4]];
+      layers.forEach(function(L){
+        g.beginPath(); g.lineWidth = L[1] === 1 ? 2.2 : 1.5; g.strokeStyle = L[0];
+        for (var x = 0; x <= W; x += 3){
+          var k = x / W, env = Math.pow(Math.sin(Math.PI * k), 2);
+          var y = H / 2 + Math.sin(k * Math.PI * 2 * L[2] + t * (2 + L[2]) + L[3]) * env * amp * L[1] * H * 0.42;
+          if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+      });
+    }
+    var d = au.duration || 0, ct = au.currentTime || 0;
+    if (d){
+      if (!wAt.length) timeWords(d);
+      fill.style.width = (ct / d * 100) + '%'; nowEl.textContent = mm(ct); durEl.textContent = mm(d);
+      clockEl.textContent = '00:' + ('0' + Math.floor(ct)).slice(-2);
+      var c = -1;
+      for (var i = 0; i < wEls.length; i++){ var on = ct >= wAt[i] && (ct > 0 || !au.paused); wEls[i].classList.toggle('sp', on || root.classList.contains('ended')); if (on) c = i; }
+      for (var j = 0; j < wEls.length; j++) wEls[j].classList.toggle('cur', j === c && !au.paused);
+    }
+    if (visible && !reduce) raf = requestAnimationFrame(draw); else raf = 0;
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(draw); }
+
+  au.addEventListener('loadedmetadata', function(){ timeWords(au.duration); durEl.textContent = mm(au.duration); kick(); });
+  au.addEventListener('play', function(){ root.classList.add('playing'); root.classList.remove('ringing', 'ended'); paintText(); kick(); });
+  au.addEventListener('pause', function(){ root.classList.remove('playing'); paintText(); kick(); });
+  au.addEventListener('ended', function(){ root.classList.remove('playing'); root.classList.add('ended'); paintText(); kick(); if (navigator.vibrate) navigator.vibrate([12, 60, 12]); });
+  play.addEventListener('click', function(){ if (!au.getAttribute('src')) select(cur, false); if (au.paused) start(); else au.pause(); });
+  bar.addEventListener('click', function(e){ if (!au.duration) return; var r = bar.getBoundingClientRect(); au.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * au.duration; root.classList.remove('ended'); kick(); });
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ select(b.dataset.t, true); }); });
+
+  // language switch rewrites the [data-lv] text; the script-written text follows the <html lang>
+  new MutationObserver(paintText).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+
+  build(); paintText(); root.classList.add('ringing');
+  au.src = 'p/balss/auto.mp3'; au.preload = 'metadata';
+  size(); window.addEventListener('resize', function(){ size(); kick(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ visible = e.isIntersecting; if (visible) kick(); }); }).observe(cv);
+  else { visible = true; kick(); }
+})();
+</script>
+
+
 <!-- Winter founding-client offer (added 2026-11-18, owner's choice instead of
      a "3-month sale"): the first 5 businesses until 28 Feb 2027 get the AI
      phone answering for 99 € (normally 150) and the missed-call text-back for
