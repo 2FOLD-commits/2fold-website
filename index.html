@@ -2449,6 +2449,289 @@
     header.nav .nav-links #navServices{display:none;}
   }
 </style>
+<!-- ═══ GLASS LAYER (9 Dec 2026) ═══════════════════════════════════════
+     Owner: "pogas un kartītes caurspīdīgas, kā stikls". The page's video
+     backdrop shows through frosted glass: a light gradient, a blur of what
+     is behind, a thin bright rim on top. It comes last, so it wins over the
+     older layers without touching them. Also styles the new hero, the
+     trades strip and the partner card. Delete this block to undo the look. -->
+<style id="glass">
+  :root{
+    --g-bg:linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 42%, rgba(255,255,255,0.055) 100%);
+    --g-bg-strong:linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.08) 100%);
+    --g-tint:rgba(12,14,22,0.42);
+    --g-rim:rgba(255,255,255,0.16);
+    --g-hi:inset 0 1px 0 rgba(255,255,255,0.24), inset 0 0 0 1px rgba(255,255,255,0.04);
+    --g-drop:0 26px 60px -32px rgba(0,0,0,0.8);
+    --g-blur:blur(18px) saturate(160%);
+  }
+
+  /* ── header: a sheet of glass instead of a black bar ── */
+  header.nav, header.nav.nav-scrolled{
+    background:rgba(9,10,16,0.5) !important;
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,0.08);
+  }
+  header.nav .nav-right .nav-cta{
+    background:var(--g-bg) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-hi);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+  header.nav .nav-right .nav-cta:hover{background:rgba(255,255,255,0.92) !important; color:var(--ink);}
+  header.nav .nav-links .nav-ext{display:inline-block; margin:0; padding:8px 0; font-size:0.98rem; font-weight:500; color:#E4E6EE; text-decoration:none;}
+  header.nav .nav-links .nav-ext:hover{color:#fff;}
+  @media (max-width:960px){ header.nav .nav-links .nav-ext{display:none;} }
+
+  /* ── buttons ── */
+  .cta, .submit{
+    background:linear-gradient(180deg, #FFFFFF 0%, #ECEBF2 100%) !important; color:var(--ink) !important;
+    border:1px solid rgba(255,255,255,0.9) !important; border-radius:999px !important;
+    box-shadow:inset 0 1px 0 #fff, inset 0 -2px 6px rgba(110,136,255,0.12), 0 12px 32px -14px rgba(255,255,255,0.45);
+  }
+  .cta:hover, .submit:hover{box-shadow:inset 0 1px 0 #fff, inset 0 -2px 6px rgba(110,136,255,0.18), 0 18px 40px -14px rgba(255,255,255,0.6) !important;}
+  .cta-ghost, .hero .cta-ghost, .founding-actions .cta-ghost{
+    background:var(--g-bg) !important; color:#fff !important;
+    border:1px solid var(--g-rim) !important; border-radius:999px; box-shadow:var(--g-hi), var(--g-drop);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+    transition:background 0.25s var(--ease-out), border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  }
+  .cta-ghost:hover, .hero .cta-ghost:hover{background:var(--g-bg-strong) !important; border-color:rgba(255,255,255,0.32) !important; transform:translateY(-2px);}
+  .hear-trade, .live-pill{
+    background:var(--g-bg) !important; border:1px solid var(--g-rim) !important; box-shadow:var(--g-hi);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+  .hear-trade[aria-selected="true"]{background:rgba(255,255,255,0.92) !important; color:var(--ink) !important; border-color:#fff !important;}
+
+  /* ── cards ── */
+  .service-row, .example-card, .example-card.before, .example-card.after, .footer-contact, .pricing-card,
+  .price-box, .calc-result, .pay-how, .partner-card, .faq-item, .hear-call, .founding-price, .founding-timer div{
+    background:var(--g-bg), var(--g-tint) !important;
+    border:1px solid var(--g-rim) !important;
+    box-shadow:var(--g-hi), var(--g-drop) !important;
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+  .service-row:hover, .pricing-card:hover, .partner-card:hover{border-color:rgba(255,255,255,0.3) !important;}
+  .example-card.after{background:linear-gradient(150deg, rgba(110,136,255,0.22), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.06)), var(--g-tint) !important; border-color:rgba(142,162,255,0.45) !important;}
+  .example-card{border-radius:22px !important;}
+  .founding-card{
+    background:linear-gradient(155deg, rgba(110,136,255,0.2) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.07) 100%), rgba(12,14,22,0.5) !important;
+    border:1px solid rgba(191,216,255,0.24) !important; box-shadow:var(--g-hi), 0 40px 90px -40px rgba(0,0,0,0.85) !important;
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+  .founding-price.best{border-color:rgba(142,162,255,0.6) !important;}
+  .hear-call{border-radius:28px;}
+
+  /* FAQ: a list of glass cards */
+  .faq-list{gap:10px;}
+  .faq-item{border-radius:18px; padding:18px 22px !important;}
+  .faq-item[open]{border-color:rgba(142,162,255,0.45) !important;}
+
+  /* steps: the dark box becomes glass */
+  .how{background:var(--g-bg), var(--g-tint) !important; border:1px solid var(--g-rim); box-shadow:var(--g-hi), var(--g-drop); -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);}
+  .how .steps.is-live > li .num{box-shadow:none;}
+  .how .steps.is-live > li.is-on .num{box-shadow:0 0 30px rgba(110,136,255,0.55);}
+  .how .steps.is-live > li.is-on:last-child .num{box-shadow:0 0 30px rgba(192,133,82,0.5);}
+  .calc{background:var(--g-bg), var(--g-tint) !important; -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);}
+
+  /* ── hero (rebuilt) ── */
+  .hero{min-height:min(calc(100vh - var(--nav-h, 74px)), 860px); min-height:min(calc(100svh - var(--nav-h, 74px)), 860px); padding:clamp(48px, 8vh, 96px) 0 clamp(56px, 9vh, 110px);}
+  .hero-copy{display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-areas:none; column-gap:clamp(32px, 5vw, 80px); align-items:center;}
+  .hero-main{min-width:0;}
+  .hero h1{font-size:clamp(2.6rem, 6.2vw, 6.2rem);}
+  .hero .subhead{max-width:40ch; font-size:clamp(1.08rem, 1.45vw, 1.45rem);}
+  .hero-actions{display:flex; justify-self:auto; justify-content:flex-start; flex-wrap:wrap; gap:12px; margin-top:clamp(26px, 3vw, 38px);}
+  .hero .cta{padding:17px 30px;}
+  .hero .cta-ghost{padding:16px 28px;}
+
+  .hero-pill{
+    display:inline-flex; align-items:center; gap:10px; margin-bottom:clamp(20px, 2.4vw, 30px); padding:9px 16px 9px 13px;
+    border-radius:999px; text-decoration:none; color:#E8EBFF; font-size:0.92rem; font-weight:500;
+    background:var(--g-bg); border:1px solid rgba(142,162,255,0.35); box-shadow:var(--g-hi);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur); transition:border-color 0.25s, transform 0.25s var(--ease-out);
+  }
+  .hero-pill:hover{border-color:rgba(142,162,255,0.7); transform:translateY(-1px);}
+  .hero-pill .hp-dot{width:8px; height:8px; border-radius:50%; background:#3DDC97; box-shadow:0 0 0 4px rgba(61,220,151,0.18); flex:none;}
+  .hero-pill svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+
+  .hero-call{
+    display:inline-flex; align-items:center; gap:14px; margin-top:16px; padding:10px 22px 10px 10px;
+    border-radius:999px; text-decoration:none; color:#fff;
+    background:var(--g-bg), rgba(12,14,22,0.35); border:1px solid var(--g-rim); box-shadow:var(--g-hi), var(--g-drop);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+    transition:transform 0.25s var(--ease-out), border-color 0.25s;
+  }
+  .hero-call:hover{transform:translateY(-2px); border-color:rgba(142,162,255,0.55);}
+  .hero-call .hc-ico{position:relative; flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(140deg, #8EA2FF, #4259D9); box-shadow:inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 22px -8px rgba(110,136,255,0.9);}
+  .hero-call .hc-ico::after{content:''; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid rgba(142,162,255,0.6); animation:gRing 2.2s ease-out infinite;}
+  @keyframes gRing{0%{opacity:0.9; transform:scale(0.9);} 100%{opacity:0; transform:scale(1.35);}}
+  .hero-call .hc-ico svg{width:19px; height:19px; fill:none; stroke:#fff; stroke-width:1.7; stroke-linejoin:round;}
+  .hero-call .hc-txt{display:flex; flex-direction:column; line-height:1.2;}
+  .hero-call small{font-size:0.82rem; color:#C9CCDA;}
+  .hero-call b{font-size:1.12rem; font-weight:700; letter-spacing:0.01em; font-variant-numeric:tabular-nums;}
+
+  .hero-ticks{list-style:none; margin:22px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px 22px; font-size:0.95rem; color:#DADDE8;}
+  .hero-ticks li{display:flex; align-items:center; gap:8px;}
+  .hero-ticks li::before{content:''; width:18px; height:18px; flex:none; border-radius:50%; background:rgba(61,220,151,0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233DDC97' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 8.4l2.8 2.8 5.6-6.4'/%3E%3C/svg%3E") no-repeat center / 10px 10px;}
+
+  /* the glass call card */
+  .hero-visual{position:relative; display:flex; flex-direction:column; gap:14px; padding:8px 0;}
+  .hero-visual::before{content:''; position:absolute; inset:-14% -10%; z-index:-1; pointer-events:none; background:radial-gradient(closest-side, rgba(110,136,255,0.32), transparent 72%); filter:blur(10px);}
+  .hv-card{
+    display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:22px;
+    background:var(--g-bg-strong), rgba(12,14,22,0.38); border:1px solid rgba(255,255,255,0.18);
+    box-shadow:var(--g-hi), 0 30px 60px -30px rgba(0,0,0,0.85);
+    -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%);
+    opacity:0; transform:translateY(16px) scale(0.98);
+    animation:hvIn 9s var(--ease-out) infinite;
+  }
+  .hv-2{margin-left:clamp(0px, 3vw, 40px); animation-delay:0.9s;}
+  .hv-3{margin-left:clamp(0px, 6vw, 80px); animation-delay:1.8s; align-items:flex-start;}
+  @keyframes hvIn{0%{opacity:0; transform:translateY(16px) scale(0.98);} 8%,82%{opacity:1; transform:none;} 92%,100%{opacity:0; transform:translateY(-8px) scale(0.99);}}
+  .hv-ico{flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:rgba(255,255,255,0.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);}
+  .hv-ico svg{width:20px; height:20px; fill:none; stroke:#fff; stroke-width:1.7; stroke-linejoin:round;}
+  .hv-ring{background:rgba(255,107,107,0.16); box-shadow:inset 0 0 0 1px rgba(255,107,107,0.4); animation:hvShake 1.2s ease-in-out infinite;}
+  .hv-ring svg{stroke:#FFB4B0;}
+  @keyframes hvShake{0%,60%,100%{transform:none;} 65%{transform:rotate(-12deg);} 75%{transform:rotate(12deg);} 85%{transform:rotate(-8deg);}}
+  .hv-ai{background:rgba(110,136,255,0.18); box-shadow:inset 0 0 0 1px rgba(142,162,255,0.5);}
+  .hv-ai svg{width:28px; height:28px; stroke:none;}
+  .hv-sms{background:rgba(61,220,151,0.14); box-shadow:inset 0 0 0 1px rgba(61,220,151,0.4);}
+  .hv-sms svg{stroke:#7FF0BE;}
+  .hv-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;}
+  .hv-body b{font-size:1rem; font-weight:700; color:#fff;}
+  .hv-body small{font-size:0.9rem; line-height:1.4; color:#CDD0DE;}
+  .hv-tag{flex:none; font-size:0.75rem; font-weight:600; padding:5px 10px; border-radius:999px;}
+  .hv-tag-red{color:#FFC9C6; background:rgba(255,107,107,0.14); border:1px solid rgba(255,107,107,0.35);}
+  .hv-wave{flex:none; display:flex; align-items:center; gap:3px; height:28px;}
+  .hv-wave i{display:block; width:3px; border-radius:3px; background:linear-gradient(180deg, #A9B8FF, #6E88FF); animation:hvWave 1s ease-in-out infinite;}
+  .hv-wave i:nth-child(1){height:30%; animation-delay:-0.1s;} .hv-wave i:nth-child(2){height:70%; animation-delay:-0.3s;}
+  .hv-wave i:nth-child(3){height:45%; animation-delay:-0.5s;} .hv-wave i:nth-child(4){height:100%; animation-delay:-0.2s;}
+  .hv-wave i:nth-child(5){height:55%; animation-delay:-0.6s;} .hv-wave i:nth-child(6){height:80%; animation-delay:-0.4s;}
+  .hv-wave i:nth-child(7){height:35%; animation-delay:-0.7s;}
+  @keyframes hvWave{0%,100%{transform:scaleY(0.4);} 50%{transform:scaleY(1);}}
+  .hv-note{margin:2px 0 0; align-self:flex-end; font-size:0.78rem; color:var(--paper-faint);}
+
+  /* ── trades strip ── */
+  .trades{max-width:1320px; margin:0 auto; padding:0 32px clamp(20px, 3vw, 40px); display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px;}
+  .trades-k{margin:0; font-size:0.98rem; color:#D6D8E2;}
+  .trades-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px;}
+  .trades-list li{
+    display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px; font-size:0.95rem; color:#fff;
+    background:var(--g-bg), rgba(12,14,22,0.3); border:1px solid var(--g-rim); box-shadow:var(--g-hi);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+
+  /* ── partner card (beside About) ── */
+  .about-pair > .partner-card{max-width:none; margin:0; padding:clamp(26px, 3vw, 38px); border-radius:26px; align-self:start;
+    background:linear-gradient(150deg, rgba(110,136,255,0.2), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.07)), rgba(12,14,22,0.45) !important;}
+  .partner-card .pc-title{margin:0 0 12px; font-family:var(--sans); font-size:clamp(1.5rem, 2.4vw, 2.1rem); font-weight:800; line-height:1.1; letter-spacing:-0.03em; color:#fff;}
+  .partner-card .pc-text{margin:0 0 24px; color:#D2D5E2; line-height:1.55;}
+  .partner-card .pc-link{display:inline-flex; align-items:center; gap:8px; padding:13px 22px; text-decoration:none; font-weight:600;}
+
+  /* ── footer ── */
+  .footer-actions{display:flex; flex-wrap:wrap; align-items:center; gap:14px;}
+  .footer-call{margin-top:0;}
+
+  /* ── pricing page ── */
+  .bundle-inner{
+    background:radial-gradient(ellipse 60% 90% at 88% 0%, rgba(110,136,255,0.22), transparent 70%), var(--g-bg), rgba(12,14,22,0.55) !important;
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur); box-shadow:var(--g-hi);
+  }
+  .bundle-card{background:linear-gradient(115deg, rgba(142,162,255,0.8) 0%, rgba(255,255,255,0.18) 40%, rgba(192,133,82,0.5) 100%) !important;}
+  .pay-btn{
+    border-radius:999px !important; border:1px solid var(--g-rim) !important; color:#fff;
+    background:var(--g-bg), rgba(12,14,22,0.3) !important; box-shadow:var(--g-hi);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+  .pay-btn:hover{background:rgba(255,255,255,0.92) !important; color:var(--ink) !important;}
+  .pricing-founding{background:var(--g-bg), rgba(12,14,22,0.45) !important; -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur); box-shadow:var(--g-hi);}
+
+  /* ── rounder and calmer (9 Dec 2026, late) ─────────────────────────
+     Owner: every button round, cards rounder, and no coloured line
+     running round the cards. The running outline (.card-edge from
+     <script id="card-edges">) is hidden; a hover glow takes its place. */
+  .card-edge{display:none !important;}
+
+  /* every button a pill (the play button stays a circle: 999px on a square) */
+  button:not(.logo3d-hit), .cta, .cta-ghost, .submit, .pay-btn, .nav-cta, .hear-trade, .live-pill, .badge, .founding-badge{border-radius:999px !important;}
+
+  /* cards: one family of radii */
+  .service-link, .service-row, .example-card, .pricing-card, .price-box, .pay-how, .calc-result,
+  .footer-contact, .partner-card, .about-pair > .partner-card{border-radius:28px !important;}
+  .founding-card, .hear-call{border-radius:34px !important;}
+  .faq-item{border-radius:22px !important;}
+  .founding-price, .hear-sms, .demo-call, .pricing-founding{border-radius:22px !important;}
+  .founding-timer div{border-radius:18px !important;}
+  .bundle-card{border-radius:30px !important;} .bundle-inner{border-radius:28.5px !important;}
+  .calc, .how{border-radius:32px !important;}
+  @media (max-width:1140px){
+    .calc, .how{border-radius:28px !important; border:1px solid var(--g-rim) !important; margin-left:16px !important; margin-right:16px !important; width:auto !important;}
+  }
+  .service-tile, .hv-ico{border-radius:16px !important;}
+  .service-tile{background:linear-gradient(145deg, rgba(142,162,255,0.28), rgba(110,136,255,0.08)) !important; border:1px solid rgba(142,162,255,0.35) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,0.2);}
+
+  /* the glow that replaces the running line */
+  .service-row, .example-card, .pricing-card, .footer-contact, .partner-card, .faq-item, .founding-price, .price-box{
+    transition:border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out) !important;
+  }
+  .service-link:hover .service-row, .example-card:hover, .pricing-card:hover, .footer-contact:hover, .partner-card:hover, .faq-item:hover, .founding-price:hover, .price-box:hover{
+    border-color:rgba(160,178,255,0.42) !important;
+    box-shadow:var(--g-hi), 0 30px 70px -30px rgba(110,136,255,0.45) !important;
+  }
+
+  /* small section labels as glass chips with a dot */
+  .eyebrow{
+    display:inline-flex !important; align-items:center; gap:9px; padding:7px 15px 7px 12px; border-radius:999px;
+    font-size:0.86rem !important; font-weight:600; color:#CDD6FF !important;
+    background:var(--g-bg); border:1px solid rgba(142,162,255,0.28); box-shadow:var(--g-hi);
+    -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
+  }
+  .eyebrow::before{content:'' !important; display:block !important; width:6px !important; height:6px !important; margin:0 !important; border-radius:50% !important; background:var(--blue) !important; box-shadow:0 0 8px rgba(110,136,255,0.9);}
+
+  /* FAQ: the plus in a round button */
+  .faq-item summary{align-items:center;}
+  .faq-item summary::after{
+    content:'+' !important; display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+    font-family:var(--sans) !important; font-size:1.25rem !important; color:#fff !important;
+    background:rgba(255,255,255,0.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);
+    transition:transform 0.35s var(--ease-out), background 0.25s !important;
+  }
+  .faq-item[open] summary::after{background:var(--blue); transform:rotate(45deg);}
+
+  /* form fields and the calculator inputs: rounded glass */
+  #view-form input:not([type=checkbox]):not([type=radio]):not([type=hidden]), #view-form select, #view-calc input:not(.calc-range){
+    border-radius:16px !important; border:1px solid var(--g-rim) !important;
+    background:rgba(255,255,255,0.05) !important; box-shadow:var(--g-hi);
+  }
+  #view-form textarea{border-radius:20px !important; border:1px solid var(--g-rim) !important; background:rgba(255,255,255,0.05) !important; box-shadow:var(--g-hi);}
+  #view-form input:focus, #view-form select:focus, #view-form textarea:focus, #view-calc input:focus{
+    border-color:rgba(142,162,255,0.7) !important; box-shadow:0 0 0 4px rgba(110,136,255,0.2) !important; outline:none;
+  }
+  .calc-field .calc-range{border-radius:999px !important; height:8px !important;}
+
+  /* ── smaller screens ── */
+  @media (max-width:1080px){
+    .hero-copy{grid-template-columns:minmax(0, 1fr); row-gap:44px;}
+    .hero-visual{max-width:520px;}
+  }
+  @media (max-width:880px){ .hero{min-height:0;} }
+  @media (max-width:640px){
+    .hero{padding:36px 0 44px;}
+    .hero-pill{font-size:0.82rem;}
+    .hero-actions .cta-wrap, .hero-actions .cta{width:100%;}
+    .hero-actions .cta{justify-content:center;}
+    .hero-actions .cta-ghost{width:100%; text-align:center;}
+    .hero-call{width:100%;}
+    .hv-2, .hv-3{margin-left:0;}
+    .hv-tag{display:none;}
+    .trades{padding:0 16px 24px;}
+    .trades-k{flex-basis:100%;}
+    .trades-list li{padding:8px 13px; font-size:0.88rem;}
+    .faq-item{padding:16px 18px !important;}
+  }
+  /* glass needs the blur; browsers without it get a darker, solid tint */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    :root{--g-tint:rgba(16,18,26,0.9);}
+  }
+</style>
 </head>
 <body>
 
@@ -2553,6 +2836,7 @@
       <a class="nav-link" id="navServices" href="#pricing" data-lv="Cenas" data-en="Pricing">Cenas</a>
       <a class="nav-text" id="navCalc" href="#calculator" data-lv="Kalkulators" data-en="Calculator">Kalkulators</a>
       <a class="nav-anchor" href="#about" data-lv="Par mums" data-en="About">Par mums</a>
+      <a class="nav-ext" href="/partneri/" data-lv="Partneriem" data-en="Partners">Partneriem</a>
     </nav>
     <div class="nav-right">
       <button type="button" class="nav-cta" id="navCtaBtn"><span class="nav-long" data-lv="Pieteikties konsultācijai" data-en="Book a consult">Pieteikties konsultācijai</span><span class="nav-short" data-lv="Pieteikties" data-en="Book">Pieteikties</span></button>
@@ -2564,60 +2848,70 @@
 <!-- LANDING VIEW -->
 <div id="view-landing" class="view active">
 
-<!-- The offer bar under the header (since 2026-10-14). It carries what the
-     hero's three ticks used to say: first week free, set up within a week,
-     no long-term contract. Change it together with the offer. -->
-<div class="promo-bar">
-  <div class="promo-inner">
-    <p class="promo-title"><span data-lv="Pirmā nedēļa" data-en="Your first week is">Pirmā nedēļa</span> <span class="key" data-lv="bez maksas." data-en="free.">bez maksas.</span></p>
-    <div class="promo-side">
-      <p class="promo-text" data-lv="Uzstādām nedēļas laikā. Bez ilgtermiņa līguma, bez kartes datiem." data-en="Set up within a week. No long-term contract, no card needed.">Uzstādām nedēļas laikā. Bez ilgtermiņa līguma, bez kartes datiem.</p>
-      <p class="promo-links"><button type="button" class="promo-link" id="promoConsult" data-lv="Pieteikties konsultācijai" data-en="Book a consult">Pieteikties konsultācijai</button><span class="promo-sep" aria-hidden="true">|</span><a class="promo-link" id="promoHow" href="#how" data-lv="Kā tas notiek?" data-en="How does it work?">Kā tas notiek?</a><span class="promo-sep" id="promoFoundingSep" aria-hidden="true">|</span><a class="promo-link" id="promoFounding" href="#founding" data-lv="Ziemas dibinātāju cena" data-en="Winter founding price">Ziemas dibinātāju cena</a></p>
-    </div>
-  </div>
-</div>
-<script>
-/* Offer bar links: the consult link opens the form exactly like the
-   header's button; "Kā tas notiek?" glides down to the three steps
-   through the smooth-scroll engine when it is running. */
-(function(){
-  var consult = document.getElementById('promoConsult');
-  var how = document.getElementById('promoHow');
-  if (consult) consult.addEventListener('click', function(){
-    var btn = document.getElementById('navCtaBtn');
-    if (btn) btn.click();
-  });
-  var founding = document.getElementById('promoFounding');
-  if (founding) founding.addEventListener('click', function(e){
-    var target = document.getElementById('founding');
-    if (!target) return;
-    e.preventDefault();
-    if (window.twofoldScroll) window.twofoldScroll.to(target);
-    else target.scrollIntoView({behavior: 'smooth', block: 'start'});
-  });
-  if (how) how.addEventListener('click', function(e){
-    var target = document.getElementById('how');
-    if (!target) return;
-    e.preventDefault();
-    if (window.twofoldScroll) window.twofoldScroll.to(target);
-    else target.scrollIntoView({behavior: 'smooth', block: 'start'});
-  });
-})();
-</script>
-
+<!-- The offer bar (promo-bar) was removed on 9 Dec 2026: its three facts now stand as ticks under the hero buttons. -->
+<!-- Hero (rebuilt 9 Dec 2026): text, buttons, the demo number as its own
+     glass button and the three facts that the old offer bar carried, with a
+     glass "call → AI answers → text" card on the right. The card is an
+     illustration (aria-hidden); every fact on it is said in words elsewhere. -->
 <section class="hero">
   <div class="hero-copy">
-    <h1>
-      <span class="line line-problem"><span class="line-in" data-lv="Jūs strādājat." data-en="You work.">Jūs strādājat.</span></span>
-      <span class="line line-solution"><span class="line-in" data-lv="Mēs atbildam." data-en="We answer.">Mēs atbildam.</span></span>
-    </h1>
-    <p class="subhead" data-lv="Katrs zvans saņem atbildi — arī tad, kad esat pie klienta. Neviens klients vairs neaiziet pie konkurenta tikai tāpēc, ka nepacēlāt." data-en="Every call gets an answer — even when you are with a customer. No customer goes to a competitor just because you did not pick up.">Katrs zvans saņem atbildi — arī tad, kad esat pie klienta. Neviens klients vairs neaiziet pie konkurenta tikai tāpēc, ka nepacēlāt.</p>
-    <div class="hero-actions">
-      <span class="cta-wrap"><button type="button" class="cta" id="openContact"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult">Pieteikties bezmaksas konsultācijai</span></button></span>
-      <a class="cta-ghost" id="heroPricing" href="#pricing" data-lv="Skatīt cenas" data-en="See pricing">Skatīt cenas</a>
+    <div class="hero-main">
+      <a class="hero-pill" href="#founding"><span class="hp-dot" aria-hidden="true"></span><span data-lv="Ziemas dibinātāju cena: MI atbildētājs no 99 € mēnesī" data-en="Winter founding price: AI answering from €99 a month">Ziemas dibinātāju cena: MI atbildētājs no 99 € mēnesī</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg></a>
+      <h1>
+        <span class="line line-problem"><span class="line-in" data-lv="Jūs strādājat." data-en="You work.">Jūs strādājat.</span></span>
+        <span class="line line-solution"><span class="line-in" data-lv="Mēs atbildam." data-en="We answer.">Mēs atbildam.</span></span>
+      </h1>
+      <p class="subhead" data-lv="Katrs zvans saņem atbildi, arī tad, kad esat pie klienta. Neviens klients vairs neaiziet pie konkurenta tikai tāpēc, ka nepacēlāt." data-en="Every call gets an answer, even when you are with a customer. No customer goes to a competitor just because you did not pick up.">Katrs zvans saņem atbildi, arī tad, kad esat pie klienta. Neviens klients vairs neaiziet pie konkurenta tikai tāpēc, ka nepacēlāt.</p>
+      <div class="hero-actions">
+        <span class="cta-wrap"><button type="button" class="cta" id="openContact"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult">Pieteikties bezmaksas konsultācijai</span></button></span>
+        <a class="cta-ghost" id="heroPricing" href="#pricing" data-lv="Skatīt cenas" data-en="See pricing">Skatīt cenas</a>
+      </div>
+      <!-- Demo number (9 Dec 2026): the quickest way to be convinced is to call
+           the assistant yourself. Same public demo number as further down. -->
+      <a class="hero-call" href="tel:+37167889202">
+        <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span>
+        <span class="hc-txt"><small data-lv="Piezvaniet MI asistentam paši" data-en="Call the AI assistant yourself">Piezvaniet MI asistentam paši</small><b>+371 6788 9202</b></span>
+      </a>
+      <ul class="hero-ticks">
+        <li data-lv="Pirmā nedēļa bez maksas" data-en="First week free">Pirmā nedēļa bez maksas</li>
+        <li data-lv="Uzstādām nedēļas laikā" data-en="Set up within a week">Uzstādām nedēļas laikā</li>
+        <li data-lv="Bez ilgtermiņa līguma" data-en="No long-term contract">Bez ilgtermiņa līguma</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-card hv-1">
+        <span class="hv-ico hv-ring"><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span>
+        <span class="hv-body"><b data-lv="Ienākošs zvans" data-en="Incoming call">Ienākošs zvans</b><small data-lv="Jūs esat pie klienta · 14:32" data-en="You are with a customer · 14:32">Jūs esat pie klienta · 14:32</small></span>
+        <span class="hv-tag hv-tag-red" data-lv="Nevarat pacelt" data-en="Can't pick up">Nevarat pacelt</span>
+      </div>
+      <div class="hv-card hv-2">
+        <span class="hv-ico hv-ai"><svg viewBox="0 0 100 100"><path d="M30.87 22 L69.13 22 L57.47 33.67 L30.87 33.67 Z" fill="#6E88FF"/><path d="M69.13 22 L69.13 55.83 L57.47 44.17 L57.47 33.67 Z" fill="#4259D9"/><path d="M57.47 44.17 L69.13 55.83 L42.53 55.83 L30.87 44.17 Z" fill="#6E88FF"/><path d="M30.87 44.17 L42.53 55.83 L42.53 66.33 L30.87 78 Z" fill="#4259D9"/><path d="M42.53 66.33 L69.13 66.33 L69.13 78 L30.87 78 Z" fill="#6E88FF"/></svg></span>
+        <span class="hv-body"><b data-lv="MI asistents atbild" data-en="The AI assistant answers">MI asistents atbild</b><small data-lv="Jūsu uzņēmuma vārdā" data-en="In your business's name">Jūsu uzņēmuma vārdā</small></span>
+        <span class="hv-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="hv-card hv-3">
+        <span class="hv-ico hv-sms"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z"/></svg></span>
+        <span class="hv-body"><b data-lv="Īsziņa jums · tagad" data-en="Text to you · now">Īsziņa jums · tagad</b><small data-lv="Laura, +371 2••• ••17. Grib pierakstīties piektdien pēc 17:00. Lūdz atzvanīt." data-en="Laura, +371 2••• ••17. Wants a booking on Friday after 5pm. Please call back.">Laura, +371 2••• ••17. Grib pierakstīties piektdien pēc 17:00. Lūdz atzvanīt.</small></span>
+      </div>
+      <p class="hv-note" data-lv="Piemērs" data-en="Example">Piemērs</p>
     </div>
   </div>
 </section>
+
+<!-- Trades strip (9 Dec 2026): who it is for, right under the hero. It took
+     over the "Visbiežāk noder" list that stood under the service cards. -->
+<div class="trades">
+  <p class="trades-k" data-lv="Der uzņēmumiem, kur telefons zvana visu dienu:" data-en="Made for businesses whose phone rings all day:">Der uzņēmumiem, kur telefons zvana visu dienu:</p>
+  <ul class="trades-list">
+    <li><span aria-hidden="true">🔧</span><span data-lv="Autoservisi" data-en="Car services">Autoservisi</span></li>
+    <li><span aria-hidden="true">✂️</span><span data-lv="Frizētavas" data-en="Hair salons">Frizētavas</span></li>
+    <li><span aria-hidden="true">🦷</span><span data-lv="Zobārstniecības" data-en="Dental clinics">Zobārstniecības</span></li>
+    <li><span aria-hidden="true">💅</span><span data-lv="Skaistumkopšana" data-en="Beauty salons">Skaistumkopšana</span></li>
+    <li><span aria-hidden="true">🚰</span><span data-lv="Santehniķi un meistari" data-en="Plumbers and trades">Santehniķi un meistari</span></li>
+    <li><span aria-hidden="true">🧽</span><span data-lv="Uzkopšana" data-en="Cleaning">Uzkopšana</span></li>
+  </ul>
+</div>
 
 <!-- "Dzirdiet paši" (3 Dec 2026): the real assistant voice for four trades.
      The mp3 files are the general greetings in p/balss/ (make-greetings.mjs),
@@ -3090,14 +3384,6 @@
     </a>
   </div>
   <div class="services-foot">
-    <ul class="services-fit">
-      <li class="k" data-lv="Visbiežāk noder" data-en="Most useful for">Visbiežāk noder</li>
-      <li data-lv="frizētavām" data-en="hair salons">frizētavām</li>
-      <li data-lv="autoservisiem" data-en="car services">autoservisiem</li>
-      <li data-lv="zobārstniecībām" data-en="dental clinics">zobārstniecībām</li>
-      <li data-lv="skaistumkopšanas saloniem" data-en="beauty salons">skaistumkopšanas saloniem</li>
-      <li data-lv="meistariem" data-en="tradespeople">meistariem</li>
-    </ul>
     <p class="services-bundle"><span data-lv="Komplekti maksā mazāk nekā atsevišķi rīki." data-en="Bundles cost less than separate tools.">Komplekti maksā mazāk nekā atsevišķi rīki.</span><a class="text-link" id="servicesPricing" href="#pricing" data-lv="Skatīt cenas →" data-en="See pricing →">Skatīt cenas →</a></p>
   </div>
 </section>
@@ -3126,11 +3412,11 @@
 <section class="example" id="example">
   <p class="eyebrow" data-lv="Kā tas izskatās praksē" data-en="What it looks like in practice">Kā tas izskatās praksē</p>
   <h2 class="section-title"><span data-lv="Tas pats zvans." data-en="Same call.">Tas pats zvans.</span> <em data-lv="Divi pavisam citi iznākumi." data-en="Two very different endings.">Divi pavisam citi iznākumi.</em></h2>
-  <p class="example-label" data-lv="Ilustratīvs piemērs — nav konkrēta klienta stāsts" data-en="Illustrative example — not a specific client's story">Ilustratīvs piemērs — nav konkrēta klienta stāsts</p>
+  <p class="example-label" data-lv="Ilustratīvs piemērs, nav konkrēta klienta stāsts" data-en="Illustrative example, not a specific client's story">Ilustratīvs piemērs, nav konkrēta klienta stāsts</p>
   <div class="example-grid">
     <div class="example-card before">
       <h4 data-lv="Bez 2FOLD" data-en="Without 2FOLD">Bez 2FOLD</h4>
-      <p data-lv="Frizētava strādā ar klientiem visu dienu. Telefons zvana, kamēr meistars griež matus — zvans paliek neatbildēts, un klients vienkārši piezvana konkurentam." data-en="A hair salon is busy with clients all day. The phone rings while the stylist is mid-cut — the call goes unanswered, and the caller just dials a competitor instead.">Frizētava strādā ar klientiem visu dienu. Telefons zvana, kamēr meistars griež matus — zvans paliek neatbildēts, un klients vienkārši piezvana konkurentam.</p>
+      <p data-lv="Frizētava strādā ar klientiem visu dienu. Telefons zvana, kamēr meistars griež matus. Zvans paliek neatbildēts, un klients vienkārši piezvana konkurentam." data-en="A hair salon is busy with clients all day. The phone rings while the stylist is mid-cut. The call goes unanswered, and the caller just dials a competitor instead.">Frizētava strādā ar klientiem visu dienu. Telefons zvana, kamēr meistars griež matus. Zvans paliek neatbildēts, un klients vienkārši piezvana konkurentam.</p>
     </div>
     <!-- The phone plays an endless texting loop through three businesses.
          The thread below is conversation one — the script reads it as its
@@ -3161,23 +3447,23 @@
           <div class="phone-head">
             <span class="phone-avatar">F</span>
             <div>
-              <p class="phone-name" data-lv="Frizētava" data-en="Hair salon">Frizētava</p>
+              <p class="phone-name" data-lv="2FOLD MI · Frizētava" data-en="2FOLD AI · Hair salon">2FOLD MI · Frizētava</p>
               <p class="phone-sub" data-lv="īsziņa" data-en="text message">īsziņa</p>
             </div>
           </div>
           <div class="phone-thread">
             <div class="msg msg-sys">
-              <p class="msg-bubble" data-lv="Zvans netika atbildēts · 14:32" data-en="Call not answered · 14:32">Zvans netika atbildēts · 14:32</p>
+              <p class="msg-bubble" data-lv="Zvans 14:32 · atbildēja MI asistents" data-en="Call 14:32 · answered by the AI assistant">Zvans 14:32 · atbildēja MI asistents</p>
             </div>
             <div class="msg msg-in">
-              <p class="msg-bubble" data-lv="Sveiki! Nevarējām atbildēt uz jūsu zvanu. Frizētava atzvanīs pēc iespējas ātrāk. Uz šo automātisko ziņu nevar atbildēt." data-en="Hi! We couldn't take your call. The salon will call you back as soon as possible. This is an automatic text, replies can't be received.">Sveiki! Nevarējām atbildēt uz jūsu zvanu. Frizētava atzvanīs pēc iespējas ātrāk. Uz šo automātisko ziņu nevar atbildēt.</p>
-              <p class="msg-tag" data-lv="Automātiski · 14:32" data-en="Automatic · 14:32">Automātiski · 14:32</p>
+              <p class="msg-bubble" data-lv="Jauns zvans: Laura, +371 2••• ••17. Grib pierakstīties uz matu griezumu piektdien pēc 17:00. Lūdz atzvanīt." data-en="New call: Laura, +371 2••• ••17. Wants a haircut on Friday after 5pm. Please call back.">Jauns zvans: Laura, +371 2••• ••17. Grib pierakstīties uz matu griezumu piektdien pēc 17:00. Lūdz atzvanīt.</p>
+              <p class="msg-tag" data-lv="2FOLD MI · 14:33" data-en="2FOLD AI · 14:33">2FOLD MI · 14:33</p>
             </div>
             <div class="msg msg-sys">
-              <p class="msg-bubble" data-lv="Frizētava atzvanīja · 14:41" data-en="Salon called back · 14:41">Frizētava atzvanīja · 14:41</p>
+              <p class="msg-bubble" data-lv="Jūs atzvanījāt · 14:41" data-en="You called back · 14:41">Jūs atzvanījāt · 14:41</p>
             </div>
             <div class="msg msg-sys msg-done">
-              <p class="msg-bubble" data-lv="✓ Pieraksts rīt 17:30" data-en="✓ Booked for tomorrow, 5:30pm">✓ Pieraksts rīt 17:30</p>
+              <p class="msg-bubble" data-lv="✓ Pieraksts piektdien 17:30" data-en="✓ Booked for Friday, 5:30pm">✓ Pieraksts piektdien 17:30</p>
             </div>
           </div>
           <div class="phone-compose">
@@ -3190,7 +3476,7 @@
 
     <div class="example-card after">
       <h4 data-lv="Ar 2FOLD" data-en="With 2FOLD">Ar 2FOLD</h4>
-      <p data-lv="Tas pats zvans — bet dažu sekunžu laikā zvanītājs saņem īsziņu: 'Sveiki! Nevarējām atbildēt uz jūsu zvanu. Salons atzvanīs pēc iespējas ātrāk.' Klients zina, ka viņu pamanīja, un nezvana konkurentam. Starp klientiem meistars atzvana, un pieraksts ir sarunāts." data-en="Same call — but within seconds the caller gets a text: 'Hi! We couldn't take your call. The salon will call you back as soon as possible.' They know they've been noticed and don't ring a competitor. Between clients the stylist calls back, and the booking is set.">Tas pats zvans — bet dažu sekunžu laikā zvanītājs saņem īsziņu: "Sveiki! Nevarējām atbildēt uz jūsu zvanu. Salons atzvanīs pēc iespējas ātrāk." Klients zina, ka viņu pamanīja, un nezvana konkurentam. Starp klientiem meistars atzvana, un pieraksts ir sarunāts.</p>
+      <p data-lv="Tas pats zvans, bet tagad atbild MI asistents frizētavas vārdā: pasaka darba laiku, uzzina, ko klients vēlas, un pieņem ziņu. Meistars uzreiz saņem īsziņu ar vārdu, numuru un iemeslu, starp klientiem atzvana, un pieraksts ir sarunāts." data-en="Same call, but now the AI assistant answers in the salon's name: it gives the opening hours, finds out what the caller wants and takes a message. The stylist gets a text straight away with the name, number and reason, calls back between clients, and the booking is set.">Tas pats zvans, bet tagad atbild MI asistents frizētavas vārdā: pasaka darba laiku, uzzina, ko klients vēlas, un pieņem ziņu. Meistars uzreiz saņem īsziņu ar vārdu, numuru un iemeslu, starp klientiem atzvana, un pieraksts ir sarunāts.</p>
     </div>
   </div>
 </section>
@@ -3223,13 +3509,13 @@
     </details>
     <details class="faq-item">
       <summary data-lv="Kas notiek ar maniem un manu klientu datiem?" data-en="What happens to my data and my customers' data?">Kas notiek ar maniem un manu klientu datiem?</summary>
-      <p data-lv="Dati tiek izmantoti vienīgi automatizācijas darbībai un netiek pārdoti vai nodoti trešajām pusēm. Sīkāk skatiet zemāk." data-en="Data is used only to run the automation and is never sold or shared with third parties. See more below.">Dati tiek izmantoti vienīgi automatizācijas darbībai un netiek pārdoti vai nodoti trešajām pusēm. Sīkāk skatiet zemāk.</p>
+      <p data-lv="Dati tiek izmantoti vienīgi automatizācijas darbībai un netiek pārdoti vai nodoti trešajām pusēm. Jebkurā brīdī varat pieprasīt, lai tos parāda vai izdzēš. Sīkāk privātuma politikā lapas apakšā." data-en="Data is used only to run the automation and is never sold or shared with third parties. You can ask at any time to see it or have it deleted. More in the privacy policy at the bottom of the page.">Dati tiek izmantoti vienīgi automatizācijas darbībai un netiek pārdoti vai nodoti trešajām pusēm. Jebkurā brīdī varat pieprasīt, lai tos parāda vai izdzēš. Sīkāk privātuma politikā lapas apakšā.</p>
     </details>
   </div>
   </div>
 </section>
 
-<!-- "About" and the motto share one row on wide screens (.about-pair). -->
+<!-- "About" and the partner card share one row on wide screens (.about-pair). -->
 <div class="about-pair">
 <section class="about" id="about">
   <!-- One statement (the headline and the lead are the old paragraph, split)
@@ -3252,26 +3538,14 @@
   </dl>
 </section>
 
-<section class="motto" id="motto">
-  <!-- The mark over the motto, in a tile. When it comes into view a strip
-       of paper folds itself into the 2 (see <script id="fold-emblem">), and
-       the tile takes a breath of light. These paths are the finished mark,
-       shown only if that script cannot run. Until 2026-10-11 two 3D sheets
-       stood here. The two .emblem-echo outlines go out from the tile when
-       the folding ends (since 2026-10-14, see "the motto and its mark"). -->
-  <div class="motto-emblem" aria-hidden="true">
-    <span class="emblem-echo"></span><span class="emblem-echo"></span>
-    <svg viewBox="0 0 82 120" xmlns="http://www.w3.org/2000/svg">
-      <path class="fold-seg fold-seg-1" d="M0 0 L82 0 L57 25 L0 25 Z" fill="#6E88FF"/>
-      <path class="fold-seg fold-seg-2" d="M82 0 L82 72.5 L57 47.5 L57 25 Z" fill="#4259D9"/>
-      <path class="fold-seg fold-seg-3" d="M57 47.5 L82 72.5 L25 72.5 L0 47.5 Z" fill="#6E88FF"/>
-      <path class="fold-seg fold-seg-4" d="M0 47.5 L25 72.5 L25 95 L0 120 Z" fill="#4259D9"/>
-      <path class="fold-seg fold-seg-5" d="M25 95 L82 95 L82 120 L0 120 Z" fill="#6E88FF"/>
-    </svg>
-  </div>
-  <p class="eyebrow" data-lv="Mūsu devīze" data-en="Our motto">Mūsu devīze</p>
-  <p class="motto-text"><span class="fold-once" data-lv="Viena automatizācija" data-en="Fold once">Viena automatizācija</span>, <span class="highlight" data-lv="divkāršs rezultāts" data-en="scale twice">divkāršs rezultāts</span>.</p>
-  <p class="motto-sub" data-lv="Fold once, scale twice — tas ir vārda '2FOLD' pamatā." data-en="One smart automation — double the result. That's what the name '2FOLD' stands for.">Fold once, scale twice — tas ir vārda '2FOLD' pamatā.</p>
+<!-- Partner card (9 Dec 2026). It took the motto's place beside "About" and
+     replaced the old "one month free" referral box, which the 20 % partner
+     programme on /partneri/ superseded. -->
+<section class="partner-card" id="partneri">
+  <p class="eyebrow" data-lv="Partneriem" data-en="For partners">Partneriem</p>
+  <h3 class="pc-title"><span data-lv="Iesaki 2FOLD un saņem" data-en="Recommend 2FOLD and get">Iesaki 2FOLD un saņem</span> <span class="key" data-lv="20 % katru mēnesi." data-en="20 % every month.">20 % katru mēnesi.</span></h3>
+  <p class="pc-text" data-lv="Aģentūrām, mājaslapu izstrādātājiem un grāmatvežiem: tu iepazīstini, mēs darām pārējo, un tu saņem 20 % no klienta mēneša maksas 12 mēnešus." data-en="For agencies, web developers and accountants: you introduce, we do the rest, and you get 20 % of the client's monthly fee for 12 months.">Aģentūrām, mājaslapu izstrādātājiem un grāmatvežiem: tu iepazīstini, mēs darām pārējo, un tu saņem 20 % no klienta mēneša maksas 12 mēnešus.</p>
+  <a class="cta-ghost pc-link" href="/partneri/"><span data-lv="Partneru programma" data-en="Partner programme">Partneru programma</span> <span aria-hidden="true">→</span></a>
 </section>
 </div>
 
@@ -3303,32 +3577,6 @@
 </section>
      ═══ end hidden testimonials ═══ -->
 
-<!-- A pair: two small, secondary things that used to take a screen each. -->
-<div class="band band-low">
-<div class="duo">
-<section class="trust" id="trust">
-  <p class="eyebrow" data-lv="Jūsu dati" data-en="Your data">Jūsu dati</p>
-  <div class="trust-box">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <p data-lv="Jūsu un jūsu klientu dati tiek izmantoti vienīgi tam, lai darbinātu jūsu automatizāciju — tie netiek pārdoti un netiek nodoti trešajām pusēm. Varat jebkurā brīdī pieprasīt informāciju par to, kādi dati tiek glabāti, vai lūgt tos dzēst." data-en="Your data and your customers' data is used only to run your automation — it's never sold and never shared with third parties. You can ask at any time what data is stored, or request it be deleted.">Jūsu un jūsu klientu dati tiek izmantoti vienīgi tam, lai darbinātu jūsu automatizāciju — tie netiek pārdoti un netiek nodoti trešajām pusēm. Varat jebkurā brīdī pieprasīt informāciju par to, kādi dati tiek glabāti, vai lūgt tos dzēst.</p>
-  </div>
-</section>
-
-<section class="referral" id="referral">
-  <p class="eyebrow" data-lv="Ieteikšanas programma" data-en="Referral program">Ieteikšanas programma</p>
-  <div class="referral-box">
-    <div class="text">
-      <h3 data-lv="Ieteic mūs citam uzņēmumam" data-en="Refer us to another business">Ieteic mūs citam uzņēmumam</h3>
-      <p data-lv="Nokopē saiti uz mūsu mājaslapu un nosūti to uzņēmumam, kuru vēlies ieteikt. Kad tas izdarīts, uzraksti mums e-pastā vai čatā un pasaki, kuram uzņēmumam ieteici — un, tiklīdz viņi kļūst par mūsu klientu, tu saņemsi vienu mēnesi bez maksas." data-en="Copy the link to our website and send it to the business you'd like to refer. Once that's done, message us by email or in the chat and tell us which business you referred — and as soon as they become a client, you'll get one month free.">Nokopē saiti uz mūsu mājaslapu un nosūti to uzņēmumam, kuru vēlies ieteikt. Kad tas izdarīts, uzraksti mums e-pastā vai čatā un pasaki, kuram uzņēmumam ieteici — un, tiklīdz viņi kļūst par mūsu klientu, tu saņemsi vienu mēnesi bez maksas.</p>
-    </div>
-    <button type="button" class="cta" id="referralCta" data-lv="Kopēt saiti" data-en="Copy link">Kopēt saiti</button>
-  </div>
-</section>
-</div>
-</div>
 
 <footer id="contact">
   <div class="footer-grid">
@@ -3336,7 +3584,8 @@
       <p class="eyebrow" data-lv="Sazinieties" data-en="Get in touch">Sazinieties</p>
       <h2 class="footer-title"><span data-lv="Parunāsim par" data-en="Let's talk about">Parunāsim par</span> <span class="key" data-lv="jūsu uzņēmumu." data-en="your business.">jūsu uzņēmumu.</span></h2>
       <p class="footer-sub"><strong class="key-text" data-lv="Bezmaksas konsultācija" data-en="A free consult">Bezmaksas konsultācija</strong><span data-lv=" bez saistībām. Pastāstiet, kur zaudējat klientus, un mēs parādīsim, ko var automatizēt." data-en=", no strings attached. Tell us where you're losing customers and we'll show you what can be automated."> bez saistībām. Pastāstiet, kur zaudējat klientus, un mēs parādīsim, ko var automatizēt.</span></p>
-      <span class="cta-wrap"><button type="button" class="cta" id="footerCta"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult">Pieteikties bezmaksas konsultācijai</span><svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5L12.5 8 9 11.5"/></svg></button></span>
+      <div class="footer-actions"><span class="cta-wrap"><button type="button" class="cta" id="footerCta"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult">Pieteikties bezmaksas konsultācijai</span><svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5L12.5 8 9 11.5"/></svg></button></span>
+      <a class="hero-call footer-call" href="tel:+37167889202"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span><span class="hc-txt"><small data-lv="Vai paklausieties MI asistentu" data-en="Or hear the AI assistant">Vai paklausieties MI asistentu</small><b>+371 6788 9202</b></span></a></div>
     </div>
     <!-- The contact details, in a card of their own. A large copy of the
          mark stood here until 2026-10-11; the owner did not like it just
@@ -3355,6 +3604,7 @@
     <div class="footer-legal">
       <a class="footer-legal-link" href="#privacy" data-goto-legal="privacy" data-lv="Privātuma politika" data-en="Privacy policy">Privātuma politika</a>
       <a class="footer-legal-link" href="#terms" data-goto-legal="terms" data-lv="Lietošanas noteikumi" data-en="Terms of service">Lietošanas noteikumi</a>
+      <a class="footer-legal-link" href="/partneri/" data-lv="Partneru programma" data-en="Partner programme">Partneru programma</a>
     </div>
     <!-- Who the business is, as the privacy policy (section 1) already
          states it. Keep the two in step. -->
@@ -5103,18 +5353,18 @@
 
     var CONVOS = [
       fromMarkup(),
-      { name: ['Autoserviss', 'Car service'], avatar: 'A', tone: 'blue', time: '09:14', msgs: [
-        {k: 'sys',  t: ['Zvans netika atbildēts · 09:14', 'Call not answered · 09:14']},
-        {k: 'in',   t: ['Sveiki! Nevarējām atbildēt uz jūsu zvanu. Autoserviss atzvanīs pēc iespējas ātrāk. Uz šo automātisko ziņu nevar atbildēt.', "Hi! We couldn't take your call. The garage will call you back as soon as possible. This is an automatic text, replies can't be received."],
-                    tag: ['Automātiski · 09:14', 'Automatic · 09:14']},
-        {k: 'sys',  t: ['Autoserviss atzvanīja · 09:52', 'Garage called back · 09:52']},
-        {k: 'done', t: ['✓ Riepu maiņa ceturtdien 15:00', '✓ Tyre change booked, Thu 3pm']}
+      { name: ['2FOLD MI · Autoserviss', '2FOLD AI · Car service'], avatar: 'A', tone: 'blue', time: '09:14', msgs: [
+        {k: 'sys',  t: ['Zvans 09:14 · atbildēja MI asistents', 'Call 09:14 · answered by the AI assistant']},
+        {k: 'in',   t: ['Jauns zvans: Andris, +371 2••• ••48. Mašīna neiedarbojas, vajag šodien. Lūdz atzvanīt.', 'New call: Andris, +371 2••• ••48. His car will not start, needs it today. Please call back.'],
+                    tag: ['2FOLD MI · 09:15', '2FOLD AI · 09:15']},
+        {k: 'sys',  t: ['Jūs atzvanījāt · 09:52', 'You called back · 09:52']},
+        {k: 'done', t: ['✓ Remonts šodien 13:00', '✓ Repair booked today, 1pm']}
       ]},
-      { name: ['Zobārstniecība', 'Dental clinic'], avatar: 'Z', tone: 'paper', time: '21:47', msgs: [
-        {k: 'sys',  t: ['Zvans netika atbildēts · 21:47', 'Call not answered · 21:47']},
-        {k: 'in',   t: ['Sveiki! Nevarējām atbildēt uz jūsu zvanu. Klīnika atzvanīs pēc iespējas ātrāk. Uz šo automātisko ziņu nevar atbildēt.', "Hi! We couldn't take your call. The clinic will call you back as soon as possible. This is an automatic text, replies can't be received."],
-                    tag: ['Automātiski · 21:47', 'Automatic · 21:47']},
-        {k: 'sys',  t: ['Klīnika atzvanīja · 08:05', 'Clinic called back · 08:05']},
+      { name: ['2FOLD MI · Zobārstniecība', '2FOLD AI · Dental clinic'], avatar: 'Z', tone: 'paper', time: '21:47', msgs: [
+        {k: 'sys',  t: ['Zvans 21:47 · atbildēja MI asistents', 'Call 21:47 · answered by the AI assistant']},
+        {k: 'in',   t: ['Jauns zvans: Inese, +371 2••• ••05. Sāp zobs, grib vizīti pēc iespējas ātrāk. Lūdz atzvanīt no rīta.', 'New call: Inese, +371 2••• ••05. Toothache, wants an appointment as soon as possible. Please call back in the morning.'],
+                    tag: ['2FOLD MI · 21:48', '2FOLD AI · 21:48']},
+        {k: 'sys',  t: ['Jūs atzvanījāt · 08:05', 'You called back · 08:05']},
         {k: 'done', t: ['✓ Vizīte šodien 11:00', '✓ Appointment today, 11:00']}
       ]}
     ];
