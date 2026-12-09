@@ -76,6 +76,7 @@
       "taxID": "91446910382",
       "url": "https://2folddigital.com/",
       "logo": "https://2folddigital.com/assets/apple-touch-icon.png",
+      "sameAs": ["https://www.facebook.com/2folddigital", "https://www.instagram.com/2folddigital/"],
       "email": "info@2folddigital.com",
       "telephone": "+37120921114",
       "address": {"@type": "PostalAddress", "addressLocality": "Rīga", "addressCountry": "LV"},
@@ -2706,6 +2707,68 @@
     border-color:rgba(142,162,255,0.7) !important; box-shadow:0 0 0 4px rgba(110,136,255,0.2) !important; outline:none;
   }
   .calc-field .calc-range{border-radius:999px !important; height:8px !important;}
+
+  /* ── calmer first screen (9 Dec 2026, night) ──────────────────────
+     Owner: the top felt crowded. Same content, less at once: the three
+     example cards now take turns in one place, the demo number is a quiet
+     line instead of a glowing button, the ticks are smaller, and the trades
+     strip is plain text. Delete this block to go back. */
+  .hero-visual{display:grid !important; gap:0 !important; align-items:center;}
+  .hero-visual::before{background:radial-gradient(closest-side, rgba(110,136,255,0.16), transparent 72%) !important;}
+  .hero-visual .hv-card{grid-area:1 / 1; margin-left:0 !important; padding:22px 24px; align-items:center !important; animation:hvCycle 10.5s var(--ease-out) infinite;}
+  .hero-visual .hv-1{animation-delay:0s;}
+  .hero-visual .hv-2{animation-delay:3.5s;}
+  .hero-visual .hv-3{animation-delay:7s;}
+  @keyframes hvCycle{
+    0%{opacity:0; transform:translateY(12px) scale(0.985);}
+    5%,29%{opacity:1; transform:none;}
+    33.3%,100%{opacity:0; transform:translateY(-8px) scale(0.99);}
+  }
+  .hero-visual .hv-ring{animation:none;}
+  .hero-visual .hv-note{grid-area:2 / 1; margin-top:12px;}
+  @media (prefers-reduced-motion:reduce){
+    .hero-visual .hv-card{animation:none; opacity:0;}
+    .hero-visual .hv-2{opacity:1; transform:none;}
+  }
+
+  /* demo number: one quiet line under the buttons */
+  .hero .hero-call{
+    display:inline-flex; width:auto !important; margin-top:24px; padding:0; gap:10px;
+    background:none !important; border:0 !important; box-shadow:none !important;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .hero .hero-call:hover{transform:none;}
+  .hero .hero-call .hc-ico{width:30px; height:30px; background:rgba(110,136,255,0.16); box-shadow:inset 0 0 0 1px rgba(142,162,255,0.4);}
+  .hero .hero-call .hc-ico::after{content:none;}
+  .hero .hero-call .hc-ico svg{width:14px; height:14px; stroke:#B9C5FF;}
+  .hero .hero-call .hc-txt{flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:6px;}
+  .hero .hero-call small{font-size:0.95rem; color:#AEB2C3;}
+  .hero .hero-call b{font-size:0.95rem; font-weight:600; color:#fff; border-bottom:1px solid rgba(255,255,255,0.25); transition:border-color 0.2s;}
+  .hero .hero-call:hover b{border-color:#fff;}
+
+  /* ticks: smaller and softer */
+  .hero .hero-ticks{margin-top:16px; gap:6px 20px; font-size:0.88rem; color:#9EA3B6;}
+  .hero .hero-ticks li::before{width:14px; height:14px; background-color:rgba(61,220,151,0.1); background-size:9px;}
+
+  /* trades: a plain line of words, not a row of buttons */
+  .trades{justify-content:center; text-align:center; gap:10px 18px !important; padding:30px 32px 34px !important; margin-top:clamp(10px, 3vh, 40px);
+    border-top:1px solid rgba(255,255,255,0.07); border-bottom:1px solid rgba(255,255,255,0.07); max-width:1180px;}
+  .trades .trades-k{font-size:0.88rem; color:#8D92A5;}
+  .trades .trades-list{gap:6px 0; justify-content:center;}
+  .trades .trades-list li{
+    padding:0 !important; background:none !important; border:0 !important; box-shadow:none !important;
+    -webkit-backdrop-filter:none; backdrop-filter:none; font-size:0.95rem !important; color:#D3D6E2;
+  }
+  .trades .trades-list li > span[aria-hidden]{display:none;}
+  .trades .trades-list li + li::before{content:'·'; margin:0 12px; color:#5E6378;}
+  @media (max-width:640px){
+    .trades{padding:22px 18px 24px !important; margin:0 16px !important;}
+    .trades .trades-list{gap:8px 20px;}
+    .trades .trades-list li + li::before{content:none;}
+    .hero{padding-bottom:28px !important;}
+    .trades .trades-k{flex-basis:100%;}
+    .hero .hero-call{margin-top:20px;}
+  }
 
   /* ── smaller screens ── */
   @media (max-width:1080px){
