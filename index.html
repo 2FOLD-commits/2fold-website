@@ -3197,6 +3197,9 @@
   }
 
   /* ── a phone on its side (too short to pin): the steps stand one under another ── */
+  /* the five steps stay hidden until the script shows them one at a time (no flash on load) */
+  .story .st-step{visibility:hidden;}
+  .story.st-flat .st-step{visibility:visible;}
   .story.st-flat .st-stage, .story.st-flat .st-rail, .story.st-flat .st-cue{display:none !important;}
   .story.st-flat .st-grid{display:block; height:auto; padding:20px 24px 40px;}
   .story.st-flat .st-panel{position:static; transform:none; padding:28px 0; max-width:640px;}
@@ -3206,6 +3209,168 @@
 
   /* site fix (not the scene): the glow behind the "hear it" stage stuck out 60px and let tablets scroll sideways */
   .hear{overflow-x:clip;}
+
+  /* ── one call, two endings (replaces the texting phone) ── */
+  .fork{position:relative; margin-top:6px;}
+  .fk-start{position:relative; max-width:460px; margin:0 auto; text-align:center; padding:24px 28px 22px; border:1px solid rgba(110,136,255,0.45); border-radius:20px;
+    background:linear-gradient(160deg, rgba(110,136,255,0.16), rgba(255,255,255,0.03)); box-shadow:0 18px 50px -20px rgba(110,136,255,0.45);}
+  .fk-pulse{position:absolute; left:50%; top:-7px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--blue); animation:fkPulse 2.2s var(--ease-out) infinite;}
+  @keyframes fkPulse{0%{box-shadow:0 0 0 0 rgba(110,136,255,0.65);} 70%,100%{box-shadow:0 0 0 16px rgba(110,136,255,0);}}
+  .fk-when{font-family:var(--mono); font-size:0.72rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue-soft); margin:0 0 8px;}
+  .fk-what{margin:0; font-size:1.14rem; font-weight:600; line-height:1.4; color:var(--paper);}
+  .fk-split{display:block; width:100%; height:84px; overflow:visible;}
+  .fk-p{fill:none; stroke-width:2; stroke-linecap:round;}
+  .fk-p-l{stroke:rgba(243,241,234,0.32);}
+  .fk-p-r{stroke:var(--blue); filter:drop-shadow(0 0 6px rgba(110,136,255,0.7));}
+  .fk-cols{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .fk-col{position:relative; padding-left:36px;}
+  .fk-line{position:absolute; left:9px; top:0; bottom:11px; width:2px; border-radius:2px; background:rgba(243,241,234,0.07);}
+  .fk-fill{position:absolute; inset:0; border-radius:2px; transform-origin:top center;}
+  .fk-lost .fk-fill{background:repeating-linear-gradient(to bottom, rgba(243,241,234,0.38) 0 7px, transparent 7px 13px);}
+  .fk-won .fk-fill{background:linear-gradient(to bottom, var(--blue), #8EA2FF); box-shadow:0 0 14px rgba(110,136,255,0.65);}
+  .fk-col h4{font-family:var(--mono); font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 24px; color:var(--paper-faint);}
+  .fk-won h4{color:var(--blue);}
+  .fk-list{list-style:none; margin:0; padding:0;}
+  .fk-list li{position:relative; padding:0 0 26px;}
+  .fk-list li::before{content:''; position:absolute; left:-32px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--ink); border:2px solid rgba(243,241,234,0.32);}
+  .fk-won .fk-list li::before{background:var(--blue); border-color:#8EA2FF; box-shadow:0 0 10px rgba(110,136,255,0.7);}
+  .fk-list time{display:block; font-family:var(--mono); font-size:0.72rem; font-weight:600; letter-spacing:0.08em; color:var(--paper-faint); margin:0 0 4px;}
+  .fk-won .fk-list time{color:var(--blue-soft);}
+  .fk-list p{margin:0; font-size:1rem; line-height:1.5; color:var(--paper-dim);}
+  .fk-won .fk-list p{color:var(--paper);}
+  .fk-end{display:flex; align-items:center; gap:12px; margin:2px 0 0 -37px; font-size:1.06rem; font-weight:700;}
+  .fk-mark{display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; font-size:0.78rem; line-height:1;}
+  .fk-lost .fk-end{color:var(--paper-dim);}
+  .fk-lost .fk-mark{border:2px solid rgba(243,241,234,0.32); background:var(--ink); color:var(--paper-dim);}
+  .fk-won .fk-end{color:var(--paper);}
+  .fk-won .fk-mark{background:var(--blue); color:#fff; box-shadow:0 0 0 6px rgba(110,136,255,0.18), 0 0 26px rgba(110,136,255,0.75);}
+  /* drawn by the scroll (only when the script runs and motion is allowed) */
+  .fork.fk-anim .fk-list li, .fork.fk-anim .fk-end{opacity:0; transform:translateY(14px); transition:opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);}
+  .fork.fk-anim .fk-list li.is-on, .fork.fk-anim .fk-end.is-on{opacity:1; transform:none;}
+  .fork.fk-anim .fk-lost .fk-list li.is-on{opacity:0.85;}
+  .fork.fk-anim .fk-fill{transform:scaleY(0);}
+  @media (max-width:720px){
+    .fk-cols{grid-template-columns:1fr; gap:46px;}
+    .fk-split{height:56px;}
+    .fk-start{padding:22px 20px 20px;}
+    .fk-what{font-size:1.04rem;}
+  }
+
+  /* ── services as one day (17 Dec) ── */
+  .dl-cap{display:flex; align-items:center; gap:10px; margin:6px 0 22px; font-family:var(--mono); font-size:0.72rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--blue-soft);}
+  .dl-cap-dot{width:8px; height:8px; border-radius:50%; background:var(--blue); box-shadow:0 0 10px rgba(110,136,255,0.9);}
+  .dl{--ly:52px; position:relative; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr));}
+  .dl::before{content:''; position:absolute; left:0; right:0; top:var(--ly); height:1px;
+    background:linear-gradient(90deg, rgba(110,136,255,0), rgba(110,136,255,0.55) 6%, rgba(110,136,255,0.55) 94%, rgba(110,136,255,0));}
+  .dl::after{content:''; position:absolute; top:calc(var(--ly) - 2px); left:0; width:60px; height:5px; border-radius:5px; pointer-events:none;
+    background:radial-gradient(closest-side, #C9D3FF, rgba(110,136,255,0.6) 45%, rgba(110,136,255,0)); animation:dlRun 9s linear infinite;}
+  @keyframes dlRun{from{transform:translateX(-60px);} to{transform:translateX(calc(var(--dlw, 1000px)));}}
+  .dl-item{position:relative; min-width:0;}
+  .dl .service-link.dl-link{display:flex; flex-direction:column; align-items:flex-start; height:100%; padding:0 22px 4px 0; border-radius:0; text-decoration:none; color:inherit; outline-offset:6px;}
+  .dl-time{display:block; height:18px; margin:0 0 12px; font-family:var(--mono); font-size:0.7rem; letter-spacing:0.06em; color:var(--paper-faint); white-space:nowrap;}
+  .dl-time b{font-weight:700; color:var(--blue-soft); margin-right:4px;}
+  .dl-node{position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; flex:none;
+    background:var(--ink); border:1px solid rgba(142,162,255,0.55); color:#C9D3FF; box-shadow:0 0 0 6px rgba(10,11,16,0.6);
+    transition:background-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out), color 0.35s;}
+  .dl-ico{width:20px; height:20px;}
+  .dl-body{flex:1; display:flex; flex-direction:column; gap:7px; margin-top:16px;}
+  .dl-name{font-size:1.02rem; font-weight:700; line-height:1.3; color:var(--paper); transition:color 0.3s;}
+  .dl-new{display:inline-block; margin-left:8px; padding:1px 7px; border-radius:999px; vertical-align:2px; font-family:var(--mono); font-size:0.62rem; font-weight:600; letter-spacing:0.04em;
+    color:var(--espresso-soft); border:1px solid rgba(192,133,82,0.55);}
+  .dl-text{font-size:0.92rem; line-height:1.5; color:var(--paper-dim);}
+  .dl-more{margin-top:auto; padding-top:6px; font-family:var(--mono); font-size:0.72rem; font-weight:600; letter-spacing:0.04em; color:var(--blue);}
+  .dl-more i{display:inline-block; font-style:normal; transition:transform 0.3s var(--ease-out);}
+  .dl-link:hover .dl-node, .dl-link:focus-visible .dl-node{background:var(--blue); color:#fff; transform:scale(1.08); box-shadow:0 0 0 6px rgba(10,11,16,0.6), 0 0 26px rgba(110,136,255,0.85);}
+  .dl-link:hover .dl-name, .dl-link:focus-visible .dl-name{color:#C9D3FF;}
+  .dl-link:hover .dl-more i{transform:translateX(5px);}
+  @media (prefers-reduced-motion: reduce){ .dl::after{display:none;} }
+  @media (max-width:900px){
+    .dl{--ly:0; grid-template-columns:minmax(0, 1fr); gap:6px;}
+    .dl::before{left:21px; right:auto; top:22px; bottom:40px; width:1px; height:auto;
+      background:linear-gradient(180deg, rgba(110,136,255,0.55), rgba(110,136,255,0.55) 85%, rgba(110,136,255,0));}
+    .dl::after{display:none;}
+    .dl .service-link.dl-link{display:grid; grid-template-columns:44px minmax(0, 1fr); column-gap:16px; padding:0 0 14px;}
+    .dl-node{grid-column:1; grid-row:1 / span 2;}
+    .dl-time{grid-column:2; grid-row:1; height:auto; margin:2px 0 3px;}
+    .dl-body{grid-column:2; grid-row:2; margin-top:0; gap:4px;}
+    .dl-more{display:none;}
+  }
+
+  /* ── how it works as a week strip (17 Dec) ── */
+  .weekplan .section-title{margin-bottom:36px;}
+  .wp{--gap:clamp(22px, 3vw, 40px); list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); column-gap:var(--gap);}
+  .wp > li{position:relative; min-width:0;}
+  .wp-t{position:relative; display:flex; align-items:center; height:14px; margin:0 0 20px;}
+  .wp-dot{position:relative; z-index:1; width:14px; height:14px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 5px rgba(110,136,255,0.18), 0 0 18px rgba(110,136,255,0.8);}
+  .wp-s1 .wp-t::after{content:''; position:absolute; left:14px; right:calc(var(--gap) * -1); top:50%; height:1px; background:rgba(110,136,255,0.55);}
+  .wp-s3 .wp-t::before{content:''; position:absolute; left:calc(var(--gap) * -1); right:calc(100% - 1px); top:50%; height:1px; background:rgba(192,133,82,0.6);}
+  .wp-s3 .wp-dot{background:var(--espresso); box-shadow:0 0 0 5px rgba(192,133,82,0.18), 0 0 18px rgba(192,133,82,0.75);}
+  .wp-s2 .wp-t{gap:5px;}
+  .wp-s2 .wp-t i{flex:1; height:8px; border-radius:4px; background:linear-gradient(90deg, var(--blue), #8EA2FF); box-shadow:0 0 12px rgba(110,136,255,0.6);
+    transition:background 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), opacity 0.5s;}
+  .wp-js:not(.is-in) .wp-s2 .wp-t i{background:rgba(110,136,255,0.16); box-shadow:none;}
+  .wp-js .wp-s2 .wp-t i:nth-child(2){transition-delay:0.12s;} .wp-js .wp-s2 .wp-t i:nth-child(3){transition-delay:0.24s;}
+  .wp-js .wp-s2 .wp-t i:nth-child(4){transition-delay:0.36s;} .wp-js .wp-s2 .wp-t i:nth-child(5){transition-delay:0.48s;}
+  .wp-js .wp-s2 .wp-t i:nth-child(6){transition-delay:0.6s;}  .wp-js .wp-s2 .wp-t i:nth-child(7){transition-delay:0.72s;}
+  .wp-js .wp-s3 .wp-dot{transition:transform 0.5s var(--ease-out) 0.95s, opacity 0.5s 0.95s;}
+  .wp-js:not(.is-in) .wp-s3 .wp-dot{transform:scale(0.4); opacity:0.3;}
+  .wp-when{display:block; margin:0 0 8px; font-family:var(--mono); font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-faint);}
+  .wp-s2 .wp-when{color:var(--blue-soft);}
+  .wp-s3 .wp-when{color:var(--espresso-soft);}
+  .wp h4{margin:0 0 8px; font-size:1.08rem; font-weight:700; color:var(--paper);}
+  .wp p{margin:0; font-size:0.96rem; line-height:1.55; color:var(--paper-dim);}
+  @media (max-width:760px){
+    .weekplan .section-title{margin-bottom:28px;}
+    .wp{grid-template-columns:minmax(0, 1fr); row-gap:26px;}
+    .wp > li{padding-left:36px;}
+    .wp-t{position:absolute; left:0; top:2px; bottom:0; height:auto; width:14px; margin:0; flex-direction:column; align-items:center; justify-content:flex-start;}
+    .wp-s1 .wp-t::after{left:6.5px; right:auto; top:14px; bottom:-26px; width:1px; height:auto;}
+    .wp-s3 .wp-t::before{display:none;}
+    .wp-s2 .wp-t{gap:4px; left:3px; width:8px;}
+    .wp-s2 .wp-t i{flex:1; width:8px; height:auto; min-height:8px;}
+  }
+
+  /* ── founders offer as a ticket (17 Dec) ── */
+  .offer{padding-top:44px; padding-bottom:44px;}
+  .tk{--stub:300px; position:relative; display:grid; grid-template-columns:minmax(0, 1fr) var(--stub); border-radius:24px; overflow:hidden;
+    background:linear-gradient(120deg, rgba(110,136,255,0.16), rgba(255,255,255,0.03) 55%, rgba(191,216,255,0.08)); border:1px solid rgba(191,216,255,0.22);
+    -webkit-mask:radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 13px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 13px, #000 14px) bottom / 100% 51% no-repeat;
+            mask:radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 13px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 13px, #000 14px) bottom / 100% 51% no-repeat;}
+  .tk canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.55;}
+  .tk-main{position:relative; padding:clamp(24px, 3vw, 34px);}
+  .tk-badge{display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; font-family:var(--mono); font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#BFD8FF;}
+  .tk-badge svg{width:14px; height:14px; flex:none;}
+  .tk-title{margin:0 0 20px; font-family:var(--display); font-weight:800; font-size:clamp(1.35rem, 2.3vw, 1.85rem); line-height:1.15; letter-spacing:-0.02em; color:var(--paper);}
+  .tk-title .key{color:#BFD8FF;}
+  .tk-prices{display:flex; flex-wrap:wrap; gap:12px 34px; margin:0 0 16px;}
+  .tk-price{margin:0; display:flex; flex-direction:column; gap:4px;}
+  .tk-pn{font-size:0.84rem; color:var(--paper-dim);}
+  .tk-pv{display:flex; align-items:baseline; gap:8px;}
+  .tk-pv b{font-family:var(--display); font-size:1.9rem; font-weight:800; letter-spacing:-0.03em; line-height:1; color:var(--paper);}
+  .tk-pv s{font-size:0.9rem; color:var(--paper-faint);}
+  .tk-pv span{font-size:0.84rem; color:var(--paper-dim);}
+  .tk-perks{margin:0; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:0.86rem; color:var(--paper);}
+  .tk-perks span{position:relative; padding-left:16px;}
+  .tk-perks span::before{content:''; position:absolute; left:0; top:0.5em; width:7px; height:7px; border-radius:50%; background:#BFD8FF; box-shadow:0 0 8px rgba(191,216,255,0.8);}
+  .tk-stub{position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:10px; padding:24px 28px; border-left:2px dashed rgba(191,216,255,0.28); background:rgba(10,11,16,0.35);}
+  .tk-seats{display:flex; align-items:center; gap:10px; margin:0; font-size:0.86rem; font-weight:600; color:var(--paper);}
+  .tk-dots{display:flex; gap:5px;}
+  .tk-dots i{width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 9px rgba(110,136,255,0.85); animation:tkSeat 3s ease-in-out infinite;}
+  .tk-dots i:nth-child(2){animation-delay:0.2s;} .tk-dots i:nth-child(3){animation-delay:0.4s;} .tk-dots i:nth-child(4){animation-delay:0.6s;} .tk-dots i:nth-child(5){animation-delay:0.8s;}
+  @keyframes tkSeat{0%, 60%, 100%{opacity:1;} 30%{opacity:0.45;}}
+  .tk-ends{margin:0; font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--paper-faint);}
+  .tk-timer{margin:0 0 4px; display:flex; align-items:baseline; gap:4px; font-variant-numeric:tabular-nums;}
+  .tk-timer b{font-family:var(--display); font-size:1.6rem; font-weight:800; line-height:1; color:var(--paper);}
+  .tk-timer span{margin-right:10px; font-size:0.8rem; color:var(--paper-dim);}
+  .tk-stub .cta-wrap{display:block; width:100%;}
+  .tk-stub .cta{width:100%; justify-content:center;}
+  .tk-all{font-family:var(--mono); font-size:0.72rem; font-weight:600; letter-spacing:0.04em; color:var(--blue-soft); text-decoration:none;}
+  .tk-all:hover{color:#fff;}
+  @media (prefers-reduced-motion: reduce){ .tk-dots i{animation:none;} }
+  @media (max-width:820px){
+    .tk{grid-template-columns:minmax(0, 1fr); -webkit-mask:none; mask:none;}
+    .tk-stub{border-left:none; border-top:2px dashed rgba(191,216,255,0.28); padding:20px 22px 22px;}
+  }
 </style>
 </head>
 <body>
@@ -3340,7 +3505,7 @@
      Script: <script id="scroll-scene-js">. Without the script the panels
      simply stand one under the other.
      ═══════════════════════════════════════════════════════════════════ -->
-<section class="hero story" id="story" aria-label="Kā 2FOLD atbild uz zvaniem" data-lv-label="Kā 2FOLD atbild uz zvaniem">
+<section class="hero story st-on" id="story" aria-label="Kā 2FOLD atbild uz zvaniem" data-lv-label="Kā 2FOLD atbild uz zvaniem">
   <div class="st-pin">
     <button type="button" class="st-skip" id="storySkip"><span data-lv="Izlaist" data-en="Skip">Izlaist</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg></button>
     <div class="st-grid">
@@ -3873,41 +4038,29 @@
     .founding-timer div{min-width:60px;}
   }
 </style>
-<section class="founding" id="founding" aria-labelledby="foundingTitle">
-  <div class="founding-card">
+<!-- Founders offer (17 Dec 2026, replaces the big card): a ticket. The
+     left part says what you get, the torn-off stub holds the five places,
+     the countdown and the button. Same ids as before (fcD/fcH/fcM,
+     foundingClaim, foundingPricing, foundingSnow), so the script that runs
+     the countdown, the snow and the deadline works unchanged. -->
+<section class="offer" id="founding" aria-labelledby="foundingTitle">
+  <div class="tk">
     <canvas id="foundingSnow" aria-hidden="true"></canvas>
-    <p class="founding-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 3l3 3 3-3M9 21l3-3 3 3"/></svg><span data-lv="Ziema 2026/27 · Dibinātāju piedāvājums" data-en="Winter 2026/27 · Founding-client offer">Ziema 2026/27 · Dibinātāju piedāvājums</span></p>
-    <h2 id="foundingTitle"><span data-lv="Pirmajiem 5 uzņēmumiem:" data-en="For the first 5 businesses:">Pirmajiem 5 uzņēmumiem:</span> <span class="key" data-lv="dibinātāju cena uz visu laiku." data-en="a founding price for good.">dibinātāju cena uz visu laiku.</span></h2>
-    <p class="founding-lead" data-lv="2FOLD ir jauns Rīgas uzņēmums. Pirmajiem pieciem klientiem dodam cenu, kāda nebūs nevienam pēc tam, un tā paliek, kamēr esat mūsu klients." data-en="2FOLD is a new company from Riga. Our first five clients get a price nobody will get after them, and it stays for as long as you are our client.">2FOLD ir jauns Rīgas uzņēmums. Pirmajiem pieciem klientiem dodam cenu, kāda nebūs nevienam pēc tam, un tā paliek, kamēr esat mūsu klients.</p>
-    <div class="founding-prices">
-      <div class="founding-price best">
-        <p class="fp-name" data-lv="MI zvanu atbildētājs" data-en="AI phone answering">MI zvanu atbildētājs</p>
-        <div class="fp-row"><span class="fp-now" data-lv="99&nbsp;€" data-en="€99">99&nbsp;€</span><s data-lv="150&nbsp;€" data-en="€150">150&nbsp;€</s><span class="fp-per" data-lv="mēnesī" data-en="a month">mēnesī</span></div>
+    <div class="tk-main">
+      <p class="tk-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 3l3 3 3-3M9 21l3-3 3 3"/></svg><span data-lv="Ziema 2026/27 · Dibinātāju piedāvājums" data-en="Winter 2026/27 · Founding-client offer">Ziema 2026/27 · Dibinātāju piedāvājums</span></p>
+      <h2 id="foundingTitle" class="tk-title"><span data-lv="Pirmajiem 5 uzņēmumiem:" data-en="For the first 5 businesses:">Pirmajiem 5 uzņēmumiem:</span> <span class="key" data-lv="dibinātāju cena uz visu laiku." data-en="a founding price for good.">dibinātāju cena uz visu laiku.</span></h2>
+      <div class="tk-prices">
+        <p class="tk-price"><span class="tk-pn" data-lv="MI zvanu atbildētājs" data-en="AI phone answering">MI zvanu atbildētājs</span><span class="tk-pv"><b data-lv="99&nbsp;€" data-en="€99">99&nbsp;€</b><s data-lv="150&nbsp;€" data-en="€150">150&nbsp;€</s><span data-lv="mēnesī" data-en="a month">mēnesī</span></span></p>
+        <p class="tk-price"><span class="tk-pn" data-lv="Atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back">Atbilde uz nepieņemtu zvanu</span><span class="tk-pv"><b data-lv="39&nbsp;€" data-en="€39">39&nbsp;€</b><s data-lv="60&nbsp;€" data-en="€60">60&nbsp;€</s><span data-lv="mēnesī" data-en="a month">mēnesī</span></span></p>
       </div>
-      <div class="founding-price">
-        <p class="fp-name" data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back">Automātiska atbilde uz nepieņemtu zvanu</p>
-        <div class="fp-row"><span class="fp-now" data-lv="39&nbsp;€" data-en="€39">39&nbsp;€</span><s data-lv="60&nbsp;€" data-en="€60">60&nbsp;€</s><span class="fp-per" data-lv="mēnesī" data-en="a month">mēnesī</span></div>
-      </div>
+      <p class="tk-perks"><span data-lv="Uzstādīšana bez maksas" data-en="Free setup">Uzstādīšana bez maksas</span><span data-lv="Pirmā nedēļa bez maksas" data-en="First week free">Pirmā nedēļa bez maksas</span><span data-lv="Cena nemainās, kamēr esat klients" data-en="Your price never goes up">Cena nemainās, kamēr esat klients</span><span data-lv="Cenas ir galīgās" data-en="Final prices, no VAT">Cenas ir galīgās</span></p>
     </div>
-    <ul class="founding-perks">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Uzstādīšana bez maksas" data-en="Free setup">Uzstādīšana bez maksas</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Pirmā nedēļa bez maksas" data-en="First week free">Pirmā nedēļa bez maksas</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Cena nemainās, kamēr esat klients" data-en="Your price never goes up">Cena nemainās, kamēr esat klients</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span data-lv="Cenas ir galīgās" data-en="Final prices, no VAT">Cenas ir galīgās</span></li>
-    </ul>
-    <div class="founding-foot">
-      <div class="founding-count">
-        <p class="fc-label" data-lv="Piedāvājums beidzas 28. februārī · tikai 5 vietas" data-en="Offer ends 28 February · only 5 places">Piedāvājums beidzas 28. februārī · tikai 5 vietas</p>
-        <div class="founding-timer" aria-live="off">
-          <div><b id="fcD">–</b><span data-lv="dienas" data-en="days">dienas</span></div>
-          <div><b id="fcH">–</b><span data-lv="stundas" data-en="hours">stundas</span></div>
-          <div><b id="fcM">–</b><span data-lv="minūtes" data-en="minutes">minūtes</span></div>
-        </div>
-      </div>
-      <div class="founding-actions">
-        <span class="cta-wrap"><button type="button" class="cta" id="foundingClaim"><span data-lv="Pieteikt savu vietu" data-en="Claim your place">Pieteikt savu vietu</span></button></span>
-        <a class="cta-ghost" id="foundingPricing" href="#pricing" data-lv="Visas cenas" data-en="All prices">Visas cenas</a>
-      </div>
+    <div class="tk-stub">
+      <p class="tk-seats"><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-lv="Tikai 5 vietas" data-en="Only 5 places">Tikai 5 vietas</span></p>
+      <p class="tk-ends" data-lv="Piedāvājums beidzas 28. februārī" data-en="Offer ends 28 February">Piedāvājums beidzas 28. februārī</p>
+      <p class="tk-timer" aria-live="off"><b id="fcD">–</b><span data-lv="d." data-en="d">d.</span><b id="fcH">–</b><span data-lv="st." data-en="h">st.</span><b id="fcM">–</b><span data-lv="min." data-en="min">min.</span></p>
+      <span class="cta-wrap"><button type="button" class="cta" id="foundingClaim"><span data-lv="Pieteikt savu vietu" data-en="Claim your place">Pieteikt savu vietu</span></button></span>
+      <a class="tk-all" id="foundingPricing" href="#pricing" data-lv="Visas cenas →" data-en="All prices →">Visas cenas →</a>
     </div>
   </div>
 </section>
@@ -3966,90 +4119,78 @@
       <button type="button" class="live-pill" id="tryChat"><span class="live-dot" aria-hidden="true"></span><span><span data-lv="Tērzētavas asistents jau strādā šajā lapā." data-en="The chat assistant is already live on this page.">Tērzētavas asistents jau strādā šajā lapā.</span> <b data-lv="Pamēģiniet →" data-en="Try it →">Pamēģiniet →</b></span></button>
     </div>
   </div>
-  <div class="services-grid">
-    <a class="service-link" href="#service-missed-call">
-      <div class="service-row">
-        <div class="service-top"><div class="service-tile"><svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><span class="badge badge-live" data-lv="Pieejams" data-en="Live">Pieejams</span></div>
-        <h3 data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back">Automātiska atbilde uz nepieņemtu zvanu</h3>
-        <p data-lv="Katrs neatbildētais zvans automātiski saņem atbildes īsziņu." data-en="Every unanswered call automatically gets a text back.">Katrs neatbildētais zvans automātiski saņem atbildes īsziņu.</p>
-        <ul class="service-points">
-          <li data-lv="Strādā ar jūsu esošo numuru" data-en="Works with your existing number">Strādā ar jūsu esošo numuru</li>
-          <li data-lv="Īsziņa dažu sekunžu laikā" data-en="A text goes out within seconds">Īsziņa dažu sekunžu laikā</li>
-        </ul>
-        <div class="service-meta"><span class="service-more" data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span><span class="service-arrow" aria-hidden="true">→</span></div>
-      </div>
-    </a>
-    <a class="service-link" href="#service-chat-assistant">
-      <div class="service-row">
-        <div class="service-top"><div class="service-tile"><svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.7 11.5h.01M12.5 11.5h.01M16.3 11.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><span class="badge badge-live" data-lv="Pieejams" data-en="Live">Pieejams</span></div>
-        <h3 data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant">Mājaslapas tērzētavas asistents</h3>
-        <p data-lv="Atbild jūsu klientiem mājaslapā — jebkurā laikā." data-en="Answers your visitors' questions on your website, around the clock.">Atbild jūsu klientiem mājaslapā — jebkurā laikā.</p>
-        <ul class="service-points">
-          <li data-lv="Latviski, angliski un krieviski" data-en="In Latvian, English and Russian">Latviski, angliski un krieviski</li>
-          <li data-lv="Kontakti nonāk pie jums īsziņā" data-en="Leads reach you by text">Kontakti nonāk pie jums īsziņā</li>
-        </ul>
-        <div class="service-meta"><span class="service-more" data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span><span class="service-arrow" aria-hidden="true">→</span></div>
-      </div>
-    </a>
-    <a class="service-link" href="#service-reminders">
-      <div class="service-row">
-        <div class="service-top"><div class="service-tile"><svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M9 15l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="badge badge-new" data-lv="Jauns" data-en="New">Jauns</span></div>
-        <h3 data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders">Atgādinājumi par pierakstiem</h3>
-        <p data-lv="Klients saņem īsziņu pirms pieraksta — mazāk neierašanos." data-en="Customers get a text before their booking, so fewer no-shows.">Klients saņem īsziņu pirms pieraksta — mazāk neierašanos.</p>
-        <ul class="service-points">
-          <li data-lv="Strādā ar jūsu Google kalendāru" data-en="Works with your Google Calendar">Strādā ar jūsu Google kalendāru</li>
-          <li data-lv="Īsziņa dienu pirms pieraksta" data-en="A text the day before">Īsziņa dienu pirms pieraksta</li>
-        </ul>
-        <div class="service-meta"><span class="service-more" data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span><span class="service-arrow" aria-hidden="true">→</span></div>
-      </div>
-    </a>
-    <a class="service-link" href="#service-summary">
-      <div class="service-row">
-        <div class="service-top"><div class="service-tile"><svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><span class="badge badge-new" data-lv="Jauns" data-en="New">Jauns</span></div>
-        <h3 data-lv="Dienas kopsavilkums" data-en="Daily summary">Dienas kopsavilkums</h3>
-        <p data-lv="Katru vakaru īsziņa: ko 2FOLD šodien paveica jūsu uzņēmumam." data-en="Every evening a text: what 2FOLD did for your business today.">Katru vakaru īsziņa: ko 2FOLD šodien paveica jūsu uzņēmumam.</p>
-        <ul class="service-points">
-          <li data-lv="Zvani, ziņas un atgādinājumi skaitļos" data-en="Calls, texts and reminders in numbers">Zvani, ziņas un atgādinājumi skaitļos</li>
-          <li data-lv="Kopā ar jebkuru citu rīku" data-en="Works alongside any other tool">Kopā ar jebkuru citu rīku</li>
-        </ul>
-        <div class="service-meta"><span class="service-more" data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span><span class="service-arrow" aria-hidden="true">→</span></div>
-      </div>
-    </a>
-    <a class="service-link" href="#service-ai-phone">
-      <div class="service-row">
-        <div class="service-top"><div class="service-tile"><svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M21 19v1a3 3 0 01-3 3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><span class="badge badge-live" data-lv="Pieejams" data-en="Live">Pieejams</span></div>
-        <h3 data-lv="MI zvanu atbildētājs" data-en="AI phone answering">MI zvanu atbildētājs</h3>
-        <p data-lv="Balss, kas atbild uz jūsu tālruni dienu un nakti." data-en="A voice that answers your line day and night.">Balss, kas atbild uz jūsu tālruni dienu un nakti.</p>
-        <ul class="service-points">
-          <li data-lv="Atbild un pieņem ziņas" data-en="Answers and takes messages">Atbild un pieņem ziņas</li>
-          <li data-lv="Kopsavilkums pēc katra zvana" data-en="A summary after every call">Kopsavilkums pēc katra zvana</li>
-        </ul>
-        <div class="service-meta"><span class="service-more" data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span><span class="service-arrow" aria-hidden="true">→</span></div>
-      </div>
-    </a>
-  </div>
-  <div class="services-foot">
+    <!-- Services as one day (17 Dec 2026, replaces the five big cards): one thin line, five stops,
+       each a tool at the hour it does its work. Each stop still opens its own page (.service-link). -->
+  <p class="dl-cap"><span class="dl-cap-dot" aria-hidden="true"></span><span data-lv="Viena diena ar 2FOLD" data-en="One day with 2FOLD">Viena diena ar 2FOLD</span></p>
+  <ol class="dl">
+    <li class="dl-item"><a class="service-link dl-link" href="#service-ai-phone">
+      <span class="dl-time"><b>08:14</b> <span data-lv="zvans" data-en="a call">zvans</span></span>
+      <span class="dl-node" aria-hidden="true"><svg class="dl-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M21 19v1a3 3 0 01-3 3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span class="dl-body"><span class="dl-name"><span data-lv="MI zvanu atbildētājs" data-en="AI phone answering">MI zvanu atbildētājs</span></span>
+      <span class="dl-text" data-lv="Balss, kas atbild uz jūsu tālruni dienu un nakti un pieņem ziņu." data-en="A voice that answers your line day and night and takes a message.">Balss, kas atbild uz jūsu tālruni dienu un nakti un pieņem ziņu.</span>
+      <span class="dl-more"><span data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span> <i aria-hidden="true">→</i></span></span>
+    </a></li>
+    <li class="dl-item"><a class="service-link dl-link" href="#service-missed-call">
+      <span class="dl-time"><b>12:40</b> <span data-lv="nepaspējāt pacelt" data-en="you missed it">nepaspējāt pacelt</span></span>
+      <span class="dl-node" aria-hidden="true"><svg class="dl-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+      <span class="dl-body"><span class="dl-name"><span data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back">Automātiska atbilde uz nepieņemtu zvanu</span></span>
+      <span class="dl-text" data-lv="Katrs neatbildētais zvans dažu sekunžu laikā saņem īsziņu." data-en="Every missed call gets a text back within seconds.">Katrs neatbildētais zvans dažu sekunžu laikā saņem īsziņu.</span>
+      <span class="dl-more"><span data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span> <i aria-hidden="true">→</i></span></span>
+    </a></li>
+    <li class="dl-item"><a class="service-link dl-link" href="#service-reminders">
+      <span class="dl-time"><b>16:05</b> <span data-lv="rīt pieraksts" data-en="booked for tomorrow">rīt pieraksts</span></span>
+      <span class="dl-node" aria-hidden="true"><svg class="dl-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 3v3M17 3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M9 15l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="dl-body"><span class="dl-name"><span data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders">Atgādinājumi par pierakstiem</span></span>
+      <span class="dl-text" data-lv="Klients saņem īsziņu dienu pirms pieraksta, tāpēc mazāk neierašanos." data-en="Customers get a text the day before, so fewer no-shows.">Klients saņem īsziņu dienu pirms pieraksta, tāpēc mazāk neierašanos.</span>
+      <span class="dl-more"><span data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span> <i aria-hidden="true">→</i></span></span>
+    </a></li>
+    <li class="dl-item"><a class="service-link dl-link" href="#service-summary">
+      <span class="dl-time"><b>20:00</b> <span data-lv="vakarā" data-en="evening">vakarā</span><span class="dl-new" data-lv="Jauns" data-en="New">Jauns</span></span>
+      <span class="dl-node" aria-hidden="true"><svg class="dl-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span class="dl-body"><span class="dl-name"><span data-lv="Dienas kopsavilkums" data-en="Daily summary">Dienas kopsavilkums</span></span>
+      <span class="dl-text" data-lv="Viena īsziņa: kas zvanīja, kurš pierakstījās un kam jāatzvana." data-en="One text: who called, who booked and who to call back.">Viena īsziņa: kas zvanīja, kurš pierakstījās un kam jāatzvana.</span>
+      <span class="dl-more"><span data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span> <i aria-hidden="true">→</i></span></span>
+    </a></li>
+    <li class="dl-item"><a class="service-link dl-link" href="#service-chat-assistant">
+      <span class="dl-time"><b>23:47</b> <span data-lv="naktī mājaslapā" data-en="late night, on your site">naktī mājaslapā</span></span>
+      <span class="dl-node" aria-hidden="true"><svg class="dl-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.7 11.5h.01M12.5 11.5h.01M16.3 11.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="dl-body"><span class="dl-name"><span data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant">Mājaslapas tērzētavas asistents</span></span>
+      <span class="dl-text" data-lv="Atbild klientiem mājaslapā latviski, angliski un krieviski." data-en="Answers visitors on your website in Latvian, English and Russian.">Atbild klientiem mājaslapā latviski, angliski un krieviski.</span>
+      <span class="dl-more"><span data-lv="Uzzināt vairāk" data-en="Learn more">Uzzināt vairāk</span> <i aria-hidden="true">→</i></span></span>
+    </a></li>
+  </ol>
+<div class="services-foot">
     <p class="services-bundle"><span data-lv="Komplekti maksā mazāk nekā atsevišķi rīki." data-en="Bundles cost less than separate tools.">Komplekti maksā mazāk nekā atsevišķi rīki.</span><a class="text-link" id="servicesPricing" href="#pricing" data-lv="Skatīt cenas →" data-en="See pricing →">Skatīt cenas →</a></p>
   </div>
 </section>
 </div>
 
-<section class="how" id="how">
+<!-- How it works (17 Dec 2026, replaces the big three-step card): a week
+     strip. The first week is the long middle piece, seven days that light
+     up one by one; the step before is the call, the step after is your
+     decision. Without JS every day is lit. -->
+<section class="weekplan" id="how">
   <p class="eyebrow" data-lv="Kā tas notiek" data-en="How it works">Kā tas notiek</p>
   <h2 class="section-title"><span data-lv="Sākt ir vienkārši." data-en="Getting started is simple.">Sākt ir vienkārši.</span> <em><span data-lv="Trīs soļi," data-en="Three steps,">Trīs soļi,</span> <span class="key" data-lv="pirmā nedēļa bez maksas." data-en="first week free.">pirmā nedēļa bez maksas.</span></em></h2>
-  <ol class="steps">
-    <li><span class="num">1</span><div>
+  <ol class="wp" id="weekplan">
+    <li class="wp-s1">
+      <span class="wp-t" aria-hidden="true"><span class="wp-dot"></span></span>
+      <span class="wp-when" data-lv="Sākums" data-en="Start">Sākums</span>
       <h4 data-lv="Īsa saruna" data-en="A short call">Īsa saruna</h4>
       <p data-lv="Pastāstiet, kā klienti parasti ar jums sazinās un kur jūs viņus zaudējat." data-en="Tell us how customers usually reach you, and where you're losing them.">Pastāstiet, kā klienti parasti ar jums sazinās un kur jūs viņus zaudējat.</p>
-    </div></li>
-    <li><span class="num">2</span><div>
+    </li>
+    <li class="wp-s2">
+      <span class="wp-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="wp-when" data-lv="7 dienas bez maksas" data-en="7 days free">7 dienas bez maksas</span>
       <h4 data-lv="Mēs izveidojam, jūs testējat" data-en="We build it, you test it">Mēs izveidojam, jūs testējat</h4>
       <p data-lv="Mēs uzstādām jūsu automatizāciju un vienu nedēļu to darbinām bez maksas." data-en="We set up your automation and run it free for one week.">Mēs uzstādām jūsu automatizāciju un vienu nedēļu to darbinām bez maksas.</p>
-    </div></li>
-    <li><span class="num">3</span><div>
+    </li>
+    <li class="wp-s3">
+      <span class="wp-t" aria-hidden="true"><span class="wp-dot"></span></span>
+      <span class="wp-when" data-lv="Pēc nedēļas" data-en="After a week">Pēc nedēļas</span>
       <h4 data-lv="Jūs izlemjat" data-en="You decide">Jūs izlemjat</h4>
       <p data-lv="Ja der, samaksājat uzstādīšanas maksu un turpināt par nelielu ikmēneša maksu. Ja neder, neko nemaksājat." data-en="If it works for you, you pay the setup fee and keep it running for a small monthly fee. If it doesn't, you pay nothing.">Ja der, samaksājat uzstādīšanas maksu un turpināt par nelielu ikmēneša maksu. Ja neder, neko nemaksājat.</p>
-    </div></li>
+    </li>
   </ol>
 </section>
 
@@ -4058,70 +4199,41 @@
   <p class="eyebrow" data-lv="Kā tas izskatās praksē" data-en="What it looks like in practice">Kā tas izskatās praksē</p>
   <h2 class="section-title"><span data-lv="Tas pats zvans." data-en="Same call.">Tas pats zvans.</span> <em data-lv="Divi pavisam citi iznākumi." data-en="Two very different endings.">Divi pavisam citi iznākumi.</em></h2>
   <p class="example-label" data-lv="Ilustratīvs piemērs, nav konkrēta klienta stāsts" data-en="Illustrative example, not a specific client's story">Ilustratīvs piemērs, nav konkrēta klienta stāsts</p>
-  <div class="example-grid">
-    <div class="example-card before">
-      <h4 data-lv="Bez 2FOLD" data-en="Without 2FOLD">Bez 2FOLD</h4>
-      <p data-lv="Frizētava strādā ar klientiem visu dienu. Telefons zvana, kamēr meistars griež matus. Zvans paliek neatbildēts, un klients vienkārši piezvana konkurentam." data-en="A hair salon is busy with clients all day. The phone rings while the stylist is mid-cut. The call goes unanswered, and the caller just dials a competitor instead.">Frizētava strādā ar klientiem visu dienu. Telefons zvana, kamēr meistars griež matus. Zvans paliek neatbildēts, un klients vienkārši piezvana konkurentam.</p>
+  <!-- One call, two endings (17 Dec 2026, replaces the texting phone: the
+       page has one phone now, in the story at the top). A line drawn by the
+       scroll splits under the call: grey and broken without 2FOLD, blue to
+       the booking with it. Without JS (or with reduced motion) all of it
+       simply shows. -->
+  <div class="fork" id="fork">
+    <div class="fk-start">
+      <span class="fk-pulse" aria-hidden="true"></span>
+      <p class="fk-when" data-lv="Ceturtdiena, 14:32" data-en="Thursday, 14:32">Ceturtdiena, 14:32</p>
+      <p class="fk-what" data-lv="Frizētavā zvana Laura: grib pierakstīties uz matu griezumu piektdien." data-en="Laura calls a hair salon: she wants a haircut on Friday.">Frizētavā zvana Laura: grib pierakstīties uz matu griezumu piektdien.</p>
     </div>
-    <!-- The phone plays an endless texting loop through three businesses.
-         The thread below is conversation one — the script reads it as its
-         first script, and it is also exactly what shows without JS.
-         aria-hidden because the "after" card beside it tells the same story
-         in words; a screen reader would otherwise hear it twice. It had a
-         Pause button under it until the owner asked for it to go
-         (2026-10-07): the loop now only rests while it is off screen or
-         the tab is hidden. -->
-    <div class="phone-wrap">
-      <div class="phone" aria-hidden="true">
-        <span class="phone-btns"></span>
-        <div class="phone-screen">
-          <div class="phone-status">
-            <span class="phone-clock">14:32</span>
-            <span class="phone-island"></span>
-            <span class="phone-icons">
-              <svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
-              <svg viewBox="0 0 15 11"><path d="M7.5 2.2c2.3 0 4.4.9 6 2.4l1.1-1.2A10.2 10.2 0 0 0 7.5.5 10.2 10.2 0 0 0 .4 3.4l1.1 1.2a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.1-1.2a7 7 0 0 0-9.4 0L3.9 7c1-.9 2.2-1.4 3.6-1.4zm0 3.4c.5 0 1 .2 1.3.5L7.5 11 6.2 9.5c.3-.3.8-.5 1.3-.5z"/></svg>
-              <svg viewBox="0 0 25 11"><rect x="0.5" y="0.5" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.45"/><rect x="2" y="2" width="15" height="7" rx="1.6"/><rect x="22.5" y="3.5" width="1.8" height="4" rx="0.9" fill-opacity="0.45"/></svg>
-            </span>
-          </div>
-          <div class="phone-banner">
-            <span class="phone-avatar banner-icon">F</span>
-            <span class="banner-body"><span class="banner-name"></span><span class="banner-text"></span></span>
-            <span class="banner-time" data-lv="tagad" data-en="now">tagad</span>
-          </div>
-          <div class="phone-head">
-            <span class="phone-avatar">F</span>
-            <div>
-              <p class="phone-name" data-lv="2FOLD MI · Frizētava" data-en="2FOLD AI · Hair salon">2FOLD MI · Frizētava</p>
-              <p class="phone-sub" data-lv="īsziņa" data-en="text message">īsziņa</p>
-            </div>
-          </div>
-          <div class="phone-thread">
-            <div class="msg msg-sys">
-              <p class="msg-bubble" data-lv="Zvans 14:32 · atbildēja MI asistents" data-en="Call 14:32 · answered by the AI assistant">Zvans 14:32 · atbildēja MI asistents</p>
-            </div>
-            <div class="msg msg-in">
-              <p class="msg-bubble" data-lv="Jauns zvans: Laura, +371 2••• ••17. Grib pierakstīties uz matu griezumu piektdien pēc 17:00. Lūdz atzvanīt." data-en="New call: Laura, +371 2••• ••17. Wants a haircut on Friday after 5pm. Please call back.">Jauns zvans: Laura, +371 2••• ••17. Grib pierakstīties uz matu griezumu piektdien pēc 17:00. Lūdz atzvanīt.</p>
-              <p class="msg-tag" data-lv="2FOLD MI · 14:33" data-en="2FOLD AI · 14:33">2FOLD MI · 14:33</p>
-            </div>
-            <div class="msg msg-sys">
-              <p class="msg-bubble" data-lv="Jūs atzvanījāt · 14:41" data-en="You called back · 14:41">Jūs atzvanījāt · 14:41</p>
-            </div>
-            <div class="msg msg-sys msg-done">
-              <p class="msg-bubble" data-lv="✓ Pieraksts piektdien 17:30" data-en="✓ Booked for Friday, 5:30pm">✓ Pieraksts piektdien 17:30</p>
-            </div>
-          </div>
-          <div class="phone-compose">
-            <span class="compose-field"><span class="compose-ph" data-lv="Īsziņa" data-en="Text message">Īsziņa</span><span class="compose-text"></span><i class="compose-caret"></i></span>
-            <span class="compose-send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></span>
-          </div>
-        </div>
+    <svg class="fk-split" aria-hidden="true"><path class="fk-p fk-p-l"/><path class="fk-p fk-p-r"/></svg>
+    <div class="fk-cols">
+      <div class="fk-col fk-lost">
+        <span class="fk-line" aria-hidden="true"><i class="fk-fill"></i></span>
+        <h4 data-lv="Bez 2FOLD" data-en="Without 2FOLD">Bez 2FOLD</h4>
+        <ol class="fk-list">
+          <li><time>14:32</time><p data-lv="Meistars griež matus. Telefons zvana kabatā." data-en="The stylist is mid-cut. The phone rings in a pocket.">Meistars griež matus. Telefons zvana kabatā.</p></li>
+          <li><time>14:33</time><p data-lv="Neatbildēts zvans." data-en="Missed call.">Neatbildēts zvans.</p></li>
+          <li><time>14:36</time><p data-lv="Laura zvana nākamajai frizētavai sarakstā. Tur paceļ." data-en="Laura calls the next salon on the list. They pick up.">Laura zvana nākamajai frizētavai sarakstā. Tur paceļ.</p></li>
+          <li><time>18:10</time><p data-lv="Jūs atzvanāt. „Paldies, es jau pierakstījos citur.”" data-en="You call back. “Thanks, I already booked somewhere else.”">Jūs atzvanāt. „Paldies, es jau pierakstījos citur.”</p></li>
+        </ol>
+        <p class="fk-end"><span class="fk-mark" aria-hidden="true">✕</span><span data-lv="Klients aizgāja pie konkurenta." data-en="The customer went to a competitor.">Klients aizgāja pie konkurenta.</span></p>
       </div>
-    </div>
-
-    <div class="example-card after">
-      <h4 data-lv="Ar 2FOLD" data-en="With 2FOLD">Ar 2FOLD</h4>
-      <p data-lv="Tas pats zvans, bet tagad atbild MI asistents frizētavas vārdā: pasaka darba laiku, uzzina, ko klients vēlas, un pieņem ziņu. Meistars uzreiz saņem īsziņu ar vārdu, numuru un iemeslu, starp klientiem atzvana, un pieraksts ir sarunāts." data-en="Same call, but now the AI assistant answers in the salon's name: it gives the opening hours, finds out what the caller wants and takes a message. The stylist gets a text straight away with the name, number and reason, calls back between clients, and the booking is set.">Tas pats zvans, bet tagad atbild MI asistents frizētavas vārdā: pasaka darba laiku, uzzina, ko klients vēlas, un pieņem ziņu. Meistars uzreiz saņem īsziņu ar vārdu, numuru un iemeslu, starp klientiem atzvana, un pieraksts ir sarunāts.</p>
+      <div class="fk-col fk-won">
+        <span class="fk-line" aria-hidden="true"><i class="fk-fill"></i></span>
+        <h4 data-lv="Ar 2FOLD" data-en="With 2FOLD">Ar 2FOLD</h4>
+        <ol class="fk-list">
+          <li><time>14:32</time><p data-lv="MI asistents atbild frizētavas vārdā un pasaka, ka piektdien strādājat līdz 19:00." data-en="The AI assistant answers in the salon's name and says you work until 7pm on Friday.">MI asistents atbild frizētavas vārdā un pasaka, ka piektdien strādājat līdz 19:00.</p></li>
+          <li><time>14:33</time><p data-lv="Jums īsziņa: Laura, +371 2••• ••17, piektdien pēc 17:00." data-en="A text for you: Laura, +371 2••• ••17, Friday after 5pm.">Jums īsziņa: Laura, +371 2••• ••17, piektdien pēc 17:00.</p></li>
+          <li><time>14:41</time><p data-lv="Starp klientiem atzvanāt. Saruna ilgst vienu minūti." data-en="Between clients you call back. The call takes one minute.">Starp klientiem atzvanāt. Saruna ilgst vienu minūti.</p></li>
+          <li><time data-lv="Piektdien, 17:30" data-en="Friday, 17:30">Piektdien, 17:30</time><p data-lv="Laura sēž jūsu krēslā." data-en="Laura is in your chair.">Laura sēž jūsu krēslā.</p></li>
+        </ol>
+        <p class="fk-end"><span class="fk-mark" aria-hidden="true">✓</span><span data-lv="Klients palika pie jums." data-en="The customer stayed with you.">Klients palika pie jums.</span></p>
+      </div>
     </div>
   </div>
 </section>
@@ -7994,7 +8106,8 @@
   // a phone on its side is too short for a pinned stage: there the steps stand one under another
   var shortMq = window.matchMedia('(max-height: 520px) and (orientation: landscape)');
   var flat = shortMq.matches;
-  story.classList.add(flat ? 'st-flat' : 'st-on');
+  // the HTML already says st-on, so the first paint (before this script) is the pinned layout
+  story.classList.toggle('st-on', !flat); story.classList.toggle('st-flat', flat);
 
   var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
   var range = function(v, a, b){ return clamp((v - a) / (b - a)); };
@@ -8030,7 +8143,7 @@
   var chips = all('.st-chip').map(function(el){ return {el: el, w: win(el)}; });
   var waves = one('.st-waves'), lift = one('.st-lift'), phone = one('.st-phone'), glow = one('.st-glow'), floor = one('.st-floor'), note = one('.st-note');
   var bignums = all('.st-bignums b');
-  var rail = one('.st-rail'), railFill = one('.st-rail-fill'), railItems = all('.st-rail li'), cue = one('.st-cue'), skip = document.getElementById('storySkip'); var chatHost;
+  var rail = one('.st-rail'), railFill = one('.st-rail-fill'), railItems = all('.st-rail li'), cue = one('.st-cue'), skip = document.getElementById('storySkip'); var chatHost, guardBusy = false;
   var ringDots = all('.st-ring i'), auto = one('.st-auto'), btns = one('.st-s1-btns'), ripple = one('.st-ripple');
   var t2 = one('.st-t2'), t4 = one('.st-t4'), wave = one('.st-s2');
   var bubbles = all('.st-b').map(function(el){ return {el: el, at: +el.getAttribute('data-at'), cu: el.classList.contains('st-b-cu')}; });
@@ -8085,7 +8198,7 @@
       var capLast = steps[steps.length - 1].el.offsetHeight;
       // the captions sit clear above the rail (its line and its labels), never on it
       var pinEl = one('.st-pin'), pr = pinEl.getBoundingClientRect();
-      capBottom = Math.round(pr.height - (rail.getBoundingClientRect().top - pr.top) + 16);
+      capBottom = Math.round(pr.height - (rail.getBoundingClientRect().top - pr.top) + 24);
       steps.forEach(function(pn){ pn.el.style.bottom = capBottom + 'px'; });
       var top = navH + 6;
       var h = Math.max(150, vh - capBottom - cap - 26 - top);
@@ -8198,6 +8311,11 @@
       });
     });
 
+    // phones: the last caption must stay clear of the rail; if anything pushed it down, measure again
+    if (mobile && p > 0.86 && !guardBusy){
+      var demoEl = steps[steps.length - 1].el.querySelector('.st-demo') || steps[steps.length - 1].el;
+      if (demoEl.getBoundingClientRect().bottom > rail.getBoundingClientRect().top - 8){ guardBusy = true; layout(); setTimeout(function(){ guardBusy = false; }, 500); }
+    }
     rail.style.opacity = range(p, 0.09, 0.13).toFixed(3);
     railFill.style.transform = 'scaleX(' + range(p, 0.105, 0.985).toFixed(4) + ')';
     var stepIdx = p < 0.105 ? -1 : p < 0.295 ? 0 : p < 0.475 ? 1 : p < 0.635 ? 2 : p < 0.795 ? 3 : 4;
@@ -8367,6 +8485,10 @@
   }
   function start(){
     relayout();
+    // late layout shifts (fonts, the address bar, a page restored from history): measure again
+    setTimeout(relayout, 600); setTimeout(relayout, 2000);
+    window.addEventListener('pageshow', function(){ setTimeout(relayout, 50); });
+    window.addEventListener('orientationchange', function(){ setTimeout(relayout, 300); });
     if (window.gsap && window.gsap.ticker) window.gsap.ticker.add(function(){ render(false); });
     else (function loop(){ render(false); requestAnimationFrame(loop); })();
     // fonts change line lengths: measure again once they are in
@@ -8377,6 +8499,89 @@
   new MutationObserver(function(){ setTimeout(function(){ wrapWords(); relayout(); }, 0); })
     .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+(function(){
+  /* One call, two endings: the line under the call splits in two and is drawn
+     by the scroll; each moment shows as the line reaches it. On phones the
+     two endings stand one under the other, and the split leads only to the
+     first; the second draws as it comes up. */
+  var fork = document.getElementById('fork');
+  if (!fork) return;
+  var svg = fork.querySelector('.fk-split'), pl = fork.querySelector('.fk-p-l'), pr = fork.querySelector('.fk-p-r');
+  var cols = [].slice.call(fork.querySelectorAll('.fk-col')).map(function(col){
+    return {col: col, line: col.querySelector('.fk-line'), fill: col.querySelector('.fk-fill'),
+            lis: [].slice.call(col.querySelectorAll('.fk-list li')), end: col.querySelector('.fk-end')};
+  });
+  var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var stacked = false;
+  function draw(){
+    var sr = svg.getBoundingClientRect();
+    if (!sr.width) return;
+    var w = sr.width, h = sr.height, cx = w / 2;
+    stacked = cols[1].col.getBoundingClientRect().top > cols[0].col.getBoundingClientRect().bottom - 1;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    var xOf = function(c){ var r = c.line.getBoundingClientRect(); return r.left - sr.left + r.width / 2; };
+    var xl = xOf(cols[0]), xr = stacked ? xl : xOf(cols[1]);
+    pl.setAttribute('d', 'M' + cx + ' 0 C' + cx + ' ' + (h * 0.6) + ' ' + xl + ' ' + (h * 0.4) + ' ' + xl + ' ' + h);
+    pr.setAttribute('d', 'M' + cx + ' 0 C' + cx + ' ' + (h * 0.6) + ' ' + xr + ' ' + (h * 0.4) + ' ' + xr + ' ' + h);
+    pr.style.display = stacked ? 'none' : '';
+    [pl, pr].forEach(function(p){ var L = p.getTotalLength(); p._L = L; p.style.strokeDasharray = L; });
+    last = -1;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){ draw(); return; }
+  fork.classList.add('fk-anim');
+  var last = -1, live = true;
+  function tick(){
+    if (!live) return;
+    var vh = window.innerHeight, sr = svg.getBoundingClientRect();
+    var key = Math.round(sr.top) + vh * 7;
+    if (key === last) return;
+    last = key;
+    var reachAt = vh * 0.8;
+    var ps = clamp((reachAt - sr.top) / (sr.height + 30));
+    [pl, pr].forEach(function(p){ if (p._L) p.style.strokeDashoffset = (p._L * (1 - ps)).toFixed(1); });
+    cols.forEach(function(c, i){
+      var lr = c.line.getBoundingClientRect();
+      var f = (i === 0 || !stacked) && ps < 1 ? 0 : clamp((reachAt - lr.top) / lr.height);
+      c.fill.style.transform = 'scaleY(' + f.toFixed(4) + ')';
+      var len = f * lr.height;
+      c.lis.forEach(function(li){ li.classList.toggle('is-on', li.offsetTop + 6 <= len); });
+      c.end.classList.toggle('is-on', f >= 0.995);
+    });
+  }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ live = es[0].isIntersecting; if (live) last = -1; }, {rootMargin: '200px 0px'}).observe(fork);
+  }
+  function start(){
+    draw();
+    if (window.gsap && window.gsap.ticker) window.gsap.ticker.add(tick);
+    else (function loop(){ tick(); requestAnimationFrame(loop); })();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  }
+  var rt = null;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(draw, 80); });
+  new MutationObserver(function(){ setTimeout(draw, 0); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+(function(){
+  /* services line: the glint runs the full width of the line */
+  var dl = document.querySelector('.dl');
+  if (dl){
+    var w = function(){ dl.style.setProperty('--dlw', dl.offsetWidth + 'px'); };
+    w(); window.addEventListener('resize', w);
+  }
+  /* week strip: the seven days light up once, when it comes on screen */
+  var wp = document.getElementById('weekplan');
+  if (wp && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    wp.classList.add('wp-js');
+    var io = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); setTimeout(function(){ wp.classList.add('is-in'); }, 150);
+    }, {threshold: 0.5});
+    io.observe(wp);
+  }
 })();
 </script>
 </body>
