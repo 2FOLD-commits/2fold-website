@@ -3210,6 +3210,15 @@
   /* site fix (not the scene): the glow behind the "hear it" stage stuck out 60px and let tablets scroll sideways */
   .hear{overflow-x:clip;}
 
+  /* ── first paint = what the script draws at the top (no flash on load or refresh) ──
+     The old hero faded its subhead, buttons and ticks in 0.6–0.9 s after the headline;
+     inside the scene the script owns those, so they stand still from the first frame. */
+  .story.hero .hero-kicker, .story.hero .hero-divider, .story.hero .subhead, .story.hero .hero-actions, .story.hero .hero-facts{animation:none !important; opacity:1; transform:none;}
+  /* phones: the mockup only rises once you scroll; before the script runs it must not sit on the headline */
+  @media (max-width:640px), (max-width:880px) and (orientation:portrait){
+    .story.st-on .st-lift, .story.st-on .st-glow, .story.st-on .st-floor{opacity:0;}
+  }
+
   /* ── one call, two endings (replaces the texting phone) ── */
   .fork{position:relative; margin-top:6px;}
   .fk-start{position:relative; max-width:460px; margin:0 auto; text-align:center; padding:24px 28px 22px; border:1px solid rgba(110,136,255,0.45); border-radius:20px;
@@ -8143,7 +8152,7 @@
   var chips = all('.st-chip').map(function(el){ return {el: el, w: win(el)}; });
   var waves = one('.st-waves'), lift = one('.st-lift'), phone = one('.st-phone'), glow = one('.st-glow'), floor = one('.st-floor'), note = one('.st-note');
   var bignums = all('.st-bignums b');
-  var rail = one('.st-rail'), railFill = one('.st-rail-fill'), railItems = all('.st-rail li'), cue = one('.st-cue'), skip = document.getElementById('storySkip'); var chatHost, guardBusy = false;
+  var rail = one('.st-rail'), railFill = one('.st-rail-fill'), railItems = all('.st-rail li'), cue = one('.st-cue'), skip = document.getElementById('storySkip'); var chatHost, railLift = 0;
   var ringDots = all('.st-ring i'), auto = one('.st-auto'), btns = one('.st-s1-btns'), ripple = one('.st-ripple');
   var t2 = one('.st-t2'), t4 = one('.st-t4'), wave = one('.st-s2');
   var bubbles = all('.st-b').map(function(el){ return {el: el, at: +el.getAttribute('data-at'), cu: el.classList.contains('st-b-cu')}; });
@@ -8198,7 +8207,7 @@
       var capLast = steps[steps.length - 1].el.offsetHeight;
       // the captions sit clear above the rail (its line and its labels), never on it
       var pinEl = one('.st-pin'), pr = pinEl.getBoundingClientRect();
-      capBottom = Math.round(pr.height - (rail.getBoundingClientRect().top - pr.top) + 24);
+      capBottom = Math.round(pr.height - (rail.getBoundingClientRect().top - pr.top) + 24 + railLift);
       steps.forEach(function(pn){ pn.el.style.bottom = capBottom + 'px'; });
       var top = navH + 6;
       var h = Math.max(150, vh - capBottom - cap - 26 - top);
@@ -8311,11 +8320,6 @@
       });
     });
 
-    // phones: the last caption must stay clear of the rail; if anything pushed it down, measure again
-    if (mobile && p > 0.86 && !guardBusy){
-      var demoEl = steps[steps.length - 1].el.querySelector('.st-demo') || steps[steps.length - 1].el;
-      if (demoEl.getBoundingClientRect().bottom > rail.getBoundingClientRect().top - 8){ guardBusy = true; layout(); setTimeout(function(){ guardBusy = false; }, 500); }
-    }
     rail.style.opacity = range(p, 0.09, 0.13).toFixed(3);
     railFill.style.transform = 'scaleX(' + range(p, 0.105, 0.985).toFixed(4) + ')';
     var stepIdx = p < 0.105 ? -1 : p < 0.295 ? 0 : p < 0.475 ? 1 : p < 0.635 ? 2 : p < 0.795 ? 3 : 4;
@@ -8478,6 +8482,25 @@
       story.style.removeProperty('--pw');
     }
   }
+  // phones: no caption (and never the demo number) may touch the rail line. Whatever moved it
+  // (address bar, text size, a late font, an in-app browser), lift every caption by the overlap.
+  function railOverlap(){
+    var limit = rail.getBoundingClientRect().top - 22, worst = 0;
+    steps.forEach(function(pn){
+      if (pn.el.style.visibility !== 'visible') return;
+      var b = pn.el.getBoundingClientRect().bottom;
+      pn.el.querySelectorAll('.st-demo, .st-cta').forEach(function(x){ b = Math.max(b, x.getBoundingClientRect().bottom - (parseFloat((x.closest('.st-in') || x).style.transform.split(',')[1]) || 0)); });
+      worst = Math.max(worst, b - limit);
+    });
+    return worst;
+  }
+  function clearRail(){
+    if (!mobile || flat || !rail) return;
+    if (railOverlap() <= 0.5) return;
+    layout(); last = -1; render(true);           // first measure again: usually that is enough
+    var w = railOverlap();
+    if (w > 0.5 && railLift < 240){ railLift += Math.ceil(w); layout(); last = -1; render(true); }
+  }
   function relayout(){
     if (shortMq.matches !== flat) setFlat(shortMq.matches);
     if (flat) return;
@@ -8489,8 +8512,11 @@
     setTimeout(relayout, 600); setTimeout(relayout, 2000);
     window.addEventListener('pageshow', function(){ setTimeout(relayout, 50); });
     window.addEventListener('orientationchange', function(){ setTimeout(relayout, 300); });
-    if (window.gsap && window.gsap.ticker) window.gsap.ticker.add(function(){ render(false); });
-    else (function loop(){ render(false); requestAnimationFrame(loop); })();
+    var fc = 0;
+    function tick(){ render(false); if (++fc % 6 === 0) clearRail(); }
+    if (window.gsap && window.gsap.ticker) window.gsap.ticker.add(tick);
+    else (function loop(){ tick(); requestAnimationFrame(loop); })();
+    setInterval(clearRail, 500);
     // fonts change line lengths: measure again once they are in
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   }
