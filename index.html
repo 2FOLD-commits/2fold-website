@@ -2890,7 +2890,7 @@
   /* skip past the story: shown while it plays */
   .st-skip{display:none;}
   .story.st-on .st-skip{
-    position:absolute; z-index:40; right:max(32px, calc((100% - 1320px) / 2 + 32px)); bottom:clamp(28px, 6svh, 64px);
+    position:absolute; z-index:40; right:max(32px, calc((100% - 1320px) / 2 + 32px)); top:calc(var(--nav-h, 74px) + 16px); bottom:auto;
     display:inline-flex; align-items:center; gap:8px; margin:0; padding:9px 16px; border-radius:99px; cursor:pointer;
     font:inherit; font-size:0.8rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
     color:rgba(243,241,234,0.78); background:rgba(10,11,16,0.55); border:1px solid rgba(255,255,255,0.16);
@@ -8197,7 +8197,7 @@
     mobile = mq.matches;
     var vh = window.innerHeight, vw = document.documentElement.clientWidth;
     story.style.removeProperty('--pw');
-    steps.forEach(function(pn){ pn.el.style.bottom = ''; });
+    steps.forEach(function(pn){ pn.el.style.bottom = ''; pn.el.style.top = ''; pn.el.style.transform = ''; pn.el.style.transformOrigin = ''; });
     stage.style.top = ''; stage.style.height = ''; stage.style.removeProperty('--cx');
     if (mobile){
       // the phone gets the space between the bar and the tallest caption
@@ -8218,6 +8218,18 @@
       story.style.setProperty('--pw', pw.toFixed(1) + 'px');
       // on wide tablets, move the phone left so the chips fit beside it
       if (vw - pw > 420) stage.style.setProperty('--cx', '36%');
+    }
+    else {
+      // desktop: each caption is centred in the space between the bar and the rail, and shrinks a little
+      // on short screens instead of running onto the rail line
+      var lf0 = one('.st-left'), lr0 = lf0.getBoundingClientRect();
+      var bandTop = 12, bandBot = rail.getBoundingClientRect().top - lr0.top - 26 - railLift, band = Math.max(160, bandBot - bandTop);
+      steps.forEach(function(pn){
+        var hh = pn.el.offsetHeight, sc = Math.min(1, band / Math.max(1, hh));
+        pn.el.style.top = (bandTop + band / 2).toFixed(1) + 'px';
+        pn.el.style.transformOrigin = 'left center';
+        pn.el.style.transform = 'translateY(-50%)' + (sc < 1 ? ' scale(' + sc.toFixed(4) + ')' : '');
+      });
     }
     // the "scroll" hint only where it has room under the hero text
     var hp = panels[0].el, hm = hp.querySelector('.hero-main');
@@ -8495,7 +8507,7 @@
     return worst;
   }
   function clearRail(){
-    if (!mobile || flat || !rail) return;
+    if (flat || !rail) return;
     if (railOverlap() <= 0.5) return;
     layout(); last = -1; render(true);           // first measure again: usually that is enough
     var w = railOverlap();
