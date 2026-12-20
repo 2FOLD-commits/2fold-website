@@ -38,12 +38,14 @@
 <meta property="og:site_name" content="2FOLD">
 <meta property="og:locale" content="lv_LV">
 <meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:title" content="2FOLD — atbild, pirms klients noliek klausuli">
 <meta property="og:description" content="Mazas, strādājošas automatizācijas uzņēmumiem Rīgā un visā Latvijā. Neatbildēts zvans saņem īsziņu dažu sekunžu laikā. Uzstādām nedēļas laikā, nedēļu testējat bez maksas.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="2FOLD — zvans, AI aģents, paveikts">
+<meta name="twitter:image:alt" content="2FOLD — zvans, AI aģents, paveikts">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2FOLD — atbild, pirms klients noliek klausuli">
 <meta name="twitter:description" content="Mazas, strādājošas automatizācijas vietējiem uzņēmumiem. Neatbildēts zvans saņem īsziņu dažu sekunžu laikā.">
@@ -235,9 +237,9 @@
   body::before{
     content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
     background:
-      radial-gradient(ellipse 900px 600px at 12% -8%, rgba(110,136,255,0.13), transparent 60%),
-      radial-gradient(ellipse 700px 520px at 104% 28%, rgba(242,166,90,0.09), transparent 60%),
-      radial-gradient(ellipse 820px 620px at 15% 104%, rgba(110,136,255,0.08), transparent 60%);
+      radial-gradient(ellipse 900px 600px at 12% -8%, rgba(110,136,255,0.13), rgba(110,136,255,0.109) 15%, rgba(110,136,255,0.065) 30%, rgba(110,136,255,0.021) 45%, rgba(110,136,255,0) 60%),
+      radial-gradient(ellipse 700px 520px at 104% 28%, rgba(242,166,90,0.09), rgba(242,166,90,0.076) 15%, rgba(242,166,90,0.045) 30%, rgba(242,166,90,0.014) 45%, rgba(242,166,90,0) 60%),
+      radial-gradient(ellipse 820px 620px at 15% 104%, rgba(110,136,255,0.08), rgba(110,136,255,0.067) 15%, rgba(110,136,255,0.04) 30%, rgba(110,136,255,0.013) 45%, rgba(110,136,255,0) 60%);
   }
   a{color:inherit;}
   :focus-visible{outline:2px solid var(--blue); outline-offset:3px; transition:outline-offset var(--dur-fast) var(--ease-out);}
@@ -278,7 +280,7 @@
   }
   header.nav.nav-scrolled{
     background:rgba(10,11,16,0.94);
-    box-shadow:0 1px 0 rgba(243,241,234,0.09), 0 20px 40px -26px rgba(0,0,0,0.8);
+    box-shadow:0 1px 0 rgba(243,241,234,0.09), 0 20px 40px -26px rgba(3,5,18,0.8);
   }
   @media all /* MOTION-OVERRIDE: was (prefers-reduced-motion: no-preference) */{
     header.nav::after{animation:navShimmer 7s linear infinite;}
@@ -465,7 +467,7 @@
     display:flex; flex-direction:column; gap:14px; padding:26px 26px 24px;
     border:1px solid var(--line); border-radius:18px;
     background:linear-gradient(165deg, rgba(27,30,43,0.94) 0%, rgba(17,19,27,0.88) 100%);
-    box-shadow:0 24px 50px -36px rgba(0,0,0,0.85);
+    box-shadow:0 24px 50px -36px rgba(3,5,18,0.85);
     transition:transform var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
   }
   .service-row:hover{transform:translateY(-5px); border-color:rgba(110,136,255,0.55); box-shadow:0 30px 60px -34px rgba(110,136,255,0.5);}
@@ -602,7 +604,7 @@
   .price-box{
     background:linear-gradient(155deg, var(--ink-raised) 0%, var(--ink-raised-2) 100%);
     border:1px solid var(--line); border-radius:14px; padding:40px 36px; margin-bottom:44px; max-width:60ch;
-    box-shadow:0 24px 54px -32px rgba(0,0,0,0.65);
+    box-shadow:0 24px 54px -32px rgba(3,5,18,0.65);
   }
   .price-box .eyebrow{margin-bottom:18px;}
   .price-figure{display:flex; align-items:baseline; gap:10px; margin-bottom:6px;}
@@ -650,7 +652,7 @@
   .pricing-card{
     background:linear-gradient(155deg, var(--ink-raised) 0%, var(--ink-raised-2) 100%);
     border:1px solid var(--line); border-radius:14px; padding:32px 28px; display:flex; flex-direction:column;
-    box-shadow:0 20px 46px -30px rgba(0,0,0,0.6);
+    box-shadow:0 20px 46px -30px rgba(3,5,18,0.6);
     transition:transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
   }
   .pricing-card:hover{transform:translateY(-4px); box-shadow:0 26px 54px -26px rgba(110,136,255,0.28); border-color:var(--blue);}
@@ -745,7 +747,7 @@
     position:relative; width:280px; padding:9px; border-radius:42px;
     background:linear-gradient(155deg, #2b2e3d 0%, #14161f 42%, #0c0d13 100%);
     border:1px solid rgba(243,241,234,0.16);
-    box-shadow:0 40px 70px -34px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+    box-shadow:0 40px 70px -34px rgba(3,5,18,0.9), inset 0 0 0 1px rgba(3,5,18,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
   }
   /* hardware buttons: power on the right, the volume pair on the left */
   .phone::before{content:''; position:absolute; right:-3px; top:128px; width:3px; height:62px; border-radius:0 2px 2px 0; background:#2a2d3a;}
@@ -789,7 +791,7 @@
     position:absolute; left:9px; right:9px; top:40px; z-index:5;
     display:flex; align-items:center; gap:9px; padding:9px 11px;
     border-radius:16px; background:rgba(30,33,47,0.95); border:1px solid rgba(243,241,234,0.12);
-    box-shadow:0 14px 26px -12px rgba(0,0,0,0.8);
+    box-shadow:0 14px 26px -12px rgba(3,5,18,0.8);
     opacity:0; transition:opacity 0.35s var(--ease-out);
   }
   .phone-banner.is-in{opacity:1;}
@@ -961,7 +963,7 @@
   .service-row::after{
     content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
     opacity:0; transition:opacity var(--dur-med) var(--ease-out);
-    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(110,136,255,0.13), transparent 68%);
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(110,136,255,0.13), rgba(110,136,255,0.109) 17%, rgba(110,136,255,0.065) 34%, rgba(110,136,255,0.021) 51%, rgba(110,136,255,0) 68%);
   }
   .service-row:hover::after{opacity:1;}
 
@@ -970,7 +972,7 @@
   .pricing-card::after{
     content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
     opacity:0; transition:opacity var(--dur-med) var(--ease-out);
-    background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%), rgba(110,136,255,0.16), transparent 65%);
+    background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%), rgba(110,136,255,0.16), rgba(110,136,255,0.134) 16.25%, rgba(110,136,255,0.08) 32.5%, rgba(110,136,255,0.026) 48.75%, rgba(110,136,255,0) 65%);
   }
   .pricing-card:hover::after{opacity:1;}
   /* the card's own transform (lift + tilt + entrance) is composed in the
@@ -1237,7 +1239,7 @@
   .nav-sheen{
     position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0;
     transition:opacity var(--dur-slow) var(--ease-out);
-    background:radial-gradient(420px circle at var(--nx) var(--ny), rgba(110,136,255,0.16), transparent 68%);
+    background:radial-gradient(420px circle at var(--nx) var(--ny), rgba(110,136,255,0.16), rgba(110,136,255,0.134) 17%, rgba(110,136,255,0.08) 34%, rgba(110,136,255,0.026) 51%, rgba(110,136,255,0) 68%);
   }
   header.nav:hover .nav-sheen{opacity:1;}
   .nav-inner{position:relative; z-index:1; transition:padding var(--dur-med) var(--ease-out);}
@@ -1477,8 +1479,8 @@
     display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 0.75fr); gap:28px 44px; align-items:center;
     padding:34px 38px;
     background:
-      radial-gradient(ellipse 60% 90% at 88% 0%, rgba(110,136,255,0.22), transparent 70%),
-      radial-gradient(ellipse 50% 80% at 0% 100%, rgba(192,133,82,0.12), transparent 70%),
+      radial-gradient(ellipse 60% 90% at 88% 0%, rgba(110,136,255,0.22), rgba(110,136,255,0.185) 17.5%, rgba(110,136,255,0.11) 35%, rgba(110,136,255,0.035) 52.5%, rgba(110,136,255,0) 70%),
+      radial-gradient(ellipse 50% 80% at 0% 100%, rgba(192,133,82,0.12), rgba(192,133,82,0.101) 17.5%, rgba(192,133,82,0.06) 35%, rgba(192,133,82,0.019) 52.5%, rgba(192,133,82,0) 70%),
       linear-gradient(160deg, #181B29 0%, #10121A 100%);
   }
   /* a band of light sweeping across on hover: transform only, no repaint */
@@ -1659,7 +1661,7 @@
   .detail-main, .pricing-main, .form-main{position:relative;}
   .detail-main::before, .pricing-main::before, .form-main::before{
     content:''; position:absolute; z-index:-1; left:-10%; right:-10%; top:-40px; height:420px; pointer-events:none;
-    background:radial-gradient(ellipse 60% 55% at 30% 20%, rgba(110,136,255,0.13), transparent 70%);
+    background:radial-gradient(ellipse 60% 55% at 30% 20%, rgba(110,136,255,0.13), rgba(110,136,255,0.109) 17.5%, rgba(110,136,255,0.065) 35%, rgba(110,136,255,0.021) 52.5%, rgba(110,136,255,0) 70%);
   }
 
   /* ── the 3D logo layer ─────────────────────────────────────────── */
@@ -1720,9 +1722,9 @@
      inside still fades and lifts as before; the band itself never moves,
      which is why the light sits on it and not on the section. */
   .band{position:relative;}
-  .band-blue{background:radial-gradient(ellipse 52% 60% at 82% 28%, rgba(110,136,255,0.11), transparent 70%);}
-  .band-warm{background:radial-gradient(ellipse 46% 56% at 12% 46%, rgba(192,133,82,0.085), transparent 70%);}
-  .band-low{background:radial-gradient(ellipse 60% 70% at 50% 100%, rgba(110,136,255,0.09), transparent 72%);}
+  .band-blue{background:radial-gradient(ellipse 52% 60% at 82% 28%, rgba(110,136,255,0.11), rgba(110,136,255,0.092) 17.5%, rgba(110,136,255,0.055) 35%, rgba(110,136,255,0.018) 52.5%, rgba(110,136,255,0) 70%);}
+  .band-warm{background:radial-gradient(ellipse 46% 56% at 12% 46%, rgba(192,133,82,0.085), rgba(192,133,82,0.071) 17.5%, rgba(192,133,82,0.043) 35%, rgba(192,133,82,0.014) 52.5%, rgba(192,133,82,0) 70%);}
+  .band-low{background:radial-gradient(ellipse 60% 70% at 50% 100%, rgba(110,136,255,0.09), rgba(110,136,255,0.076) 18%, rgba(110,136,255,0.045) 36%, rgba(110,136,255,0.014) 54%, rgba(110,136,255,0) 72%);}
 
   /* ── services: the three tools, side by side ────────────────────── */
   .services-head{
@@ -2068,8 +2070,8 @@
     position:relative; border-bottom:1px solid rgba(243,241,234,0.07);
     background:
       radial-gradient(rgba(243,241,234,0.075) 1px, transparent 1.6px) 0 0 / 22px 22px,
-      radial-gradient(ellipse 55% 160% at 88% 0%, rgba(110,136,255,0.17), transparent 70%),
-      radial-gradient(ellipse 45% 140% at 6% 100%, rgba(192,133,82,0.11), transparent 70%),
+      radial-gradient(ellipse 55% 160% at 88% 0%, rgba(110,136,255,0.17), rgba(110,136,255,0.143) 17.5%, rgba(110,136,255,0.085) 35%, rgba(110,136,255,0.027) 52.5%, rgba(110,136,255,0) 70%),
+      radial-gradient(ellipse 45% 140% at 6% 100%, rgba(192,133,82,0.11), rgba(192,133,82,0.092) 17.5%, rgba(192,133,82,0.055) 35%, rgba(192,133,82,0.018) 52.5%, rgba(192,133,82,0) 70%),
       #111218;
   }
   .promo-inner{
@@ -2103,8 +2105,8 @@
   .hero::before{
     content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
     background:linear-gradient(90deg, rgba(7,8,12,0.74) 0%, rgba(7,8,12,0.5) 36%, rgba(7,8,12,0.1) 68%, rgba(7,8,12,0) 100%);
-    -webkit-mask-image:linear-gradient(180deg, #000 calc(100% - 160px), transparent);
-    mask-image:linear-gradient(180deg, #000 calc(100% - 160px), transparent);
+    -webkit-mask-image:linear-gradient(180deg, #000 calc(100% - 160px), rgba(0,0,0,0.84) calc(100% - 120px), rgba(0,0,0,0.5) calc(100% - 80px), rgba(0,0,0,0.16) calc(100% - 40px), transparent);
+    mask-image:linear-gradient(180deg, #000 calc(100% - 160px), rgba(0,0,0,0.84) calc(100% - 120px), rgba(0,0,0,0.5) calc(100% - 80px), rgba(0,0,0,0.16) calc(100% - 40px), transparent);
   }
   .hero-copy{
     width:100%; max-width:1320px; margin:0 auto; padding:0 32px;
@@ -2192,11 +2194,11 @@
   .service-row{
     gap:16px; padding:28px 28px 24px;
     background:linear-gradient(180deg, rgba(25,28,40,0.94) 0%, rgba(16,18,26,0.92) 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 50px -36px rgba(0,0,0,0.85);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 50px -36px rgba(3,5,18,0.85);
   }
   .service-row:hover{
     transform:translateY(-3px); border-color:rgba(243,241,234,0.2);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.07), 0 30px 60px -34px rgba(0,0,0,0.9);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.07), 0 30px 60px -34px rgba(3,5,18,0.9);
   }
   .service-row::after{content:none;}
   .service-top{margin-bottom:6px;}
@@ -2314,7 +2316,7 @@
   .motto-emblem svg{height:72px; translate:var(--mx, 0px) var(--my, 0px); transition:translate 0.3s var(--ease-out);}
   .motto-emblem::before{
     content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2;
-    background:radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,0.16), transparent 62%);
+    background:radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,0.16), rgba(255,255,255,0.134) 15.5%, rgba(255,255,255,0.08) 31%, rgba(255,255,255,0.026) 46.5%, rgba(255,255,255,0) 62%);
     opacity:0; transition:opacity 0.4s var(--ease-out);
   }
   .motto-emblem.is-tilting::before{opacity:1;}
@@ -2376,7 +2378,7 @@
   @keyframes edgeTurn{to{--edge-angle:360deg;}}
   .fx-tilt::before{content:none;}
   .footer-contact, .pay-how{transition:transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);}
-  .footer-contact:hover, .pay-how:hover{transform:translateY(-4px); box-shadow:0 30px 60px -34px rgba(0,0,0,0.9);}
+  .footer-contact:hover, .pay-how:hover{transform:translateY(-4px); box-shadow:0 30px 60px -34px rgba(3,5,18,0.9);}
   /* the steps and calculator boxes lose their rounded sides below 1140px
      and run edge to edge; a ring round them would draw lines down the
      sides of the screen */
@@ -2464,7 +2466,7 @@
     --g-tint:rgba(12,14,22,0.42);
     --g-rim:rgba(255,255,255,0.16);
     --g-hi:inset 0 1px 0 rgba(255,255,255,0.24), inset 0 0 0 1px rgba(255,255,255,0.04);
-    --g-drop:0 26px 60px -32px rgba(0,0,0,0.8);
+    --g-drop:0 26px 60px -32px rgba(3,5,18,0.8);
     --g-blur:blur(18px) saturate(160%);
   }
 
@@ -2516,7 +2518,7 @@
   .example-card{border-radius:22px !important;}
   .founding-card{
     background:linear-gradient(155deg, rgba(110,136,255,0.2) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.07) 100%), rgba(12,14,22,0.5) !important;
-    border:1px solid rgba(191,216,255,0.24) !important; box-shadow:var(--g-hi), 0 40px 90px -40px rgba(0,0,0,0.85) !important;
+    border:1px solid rgba(191,216,255,0.24) !important; box-shadow:var(--g-hi), 0 40px 90px -40px rgba(3,5,18,0.85) !important;
     -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
   }
   .founding-price.best{border-color:rgba(142,162,255,0.6) !important;}
@@ -2576,11 +2578,11 @@
 
   /* the glass call card */
   .hero-visual{position:relative; display:flex; flex-direction:column; gap:14px; padding:8px 0;}
-  .hero-visual::before{content:''; position:absolute; inset:-14% -10%; z-index:-1; pointer-events:none; background:radial-gradient(closest-side, rgba(110,136,255,0.32), transparent 72%); filter:blur(10px);}
+  .hero-visual::before{content:''; position:absolute; inset:-14% -10%; z-index:-1; pointer-events:none; background:radial-gradient(closest-side, rgba(110,136,255,0.32), rgba(110,136,255,0.269) 18%, rgba(110,136,255,0.16) 36%, rgba(110,136,255,0.051) 54%, rgba(110,136,255,0) 72%); filter:blur(10px);}
   .hv-card{
     display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:22px;
     background:var(--g-bg-strong), rgba(12,14,22,0.38); border:1px solid rgba(255,255,255,0.18);
-    box-shadow:var(--g-hi), 0 30px 60px -30px rgba(0,0,0,0.85);
+    box-shadow:var(--g-hi), 0 30px 60px -30px rgba(3,5,18,0.85);
     -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%);
     opacity:0; transform:translateY(16px) scale(0.98);
     animation:hvIn 9s var(--ease-out) infinite;
@@ -2634,7 +2636,7 @@
 
   /* ── pricing page ── */
   .bundle-inner{
-    background:radial-gradient(ellipse 60% 90% at 88% 0%, rgba(110,136,255,0.22), transparent 70%), var(--g-bg), rgba(12,14,22,0.55) !important;
+    background:radial-gradient(ellipse 60% 90% at 88% 0%, rgba(110,136,255,0.22), rgba(110,136,255,0.185) 17.5%, rgba(110,136,255,0.11) 35%, rgba(110,136,255,0.035) 52.5%, rgba(110,136,255,0) 70%), var(--g-bg), rgba(12,14,22,0.55) !important;
     -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur); box-shadow:var(--g-hi);
   }
   .bundle-card{background:linear-gradient(115deg, rgba(142,162,255,0.8) 0%, rgba(255,255,255,0.18) 40%, rgba(192,133,82,0.5) 100%) !important;}
@@ -2715,7 +2717,7 @@
      line instead of a glowing button, the ticks are smaller, and the trades
      strip is plain text. Delete this block to go back. */
   .hero-visual{display:grid !important; gap:0 !important; align-items:center;}
-  .hero-visual::before{background:radial-gradient(closest-side, rgba(110,136,255,0.16), transparent 72%) !important;}
+  .hero-visual::before{background:radial-gradient(closest-side, rgba(110,136,255,0.16), rgba(110,136,255,0.134) 18%, rgba(110,136,255,0.08) 36%, rgba(110,136,255,0.026) 54%, rgba(110,136,255,0) 72%) !important;}
   .hero-visual .hv-card{grid-area:1 / 1; margin-left:0 !important; padding:22px 24px; align-items:center !important; animation:hvCycle 10.5s var(--ease-out) infinite;}
   .hero-visual .hv-1{animation-delay:0s;}
   .hero-visual .hv-2{animation-delay:3.5s;}
@@ -2950,7 +2952,7 @@
   .hr .try-card{margin-top:16px;}
   .try-card{position:relative; display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:clamp(20px, 3vw, 44px);
     padding:clamp(22px, 2.8vw, 32px) clamp(22px, 3.2vw, 40px); border-radius:28px; color:var(--paper); text-decoration:none; overflow:hidden;
-    background:radial-gradient(90% 160% at 0% 50%, rgba(110,136,255,0.22), transparent 60%), var(--g-bg), var(--g-tint);
+    background:radial-gradient(90% 160% at 0% 50%, rgba(110,136,255,0.22), rgba(110,136,255,0.185) 15%, rgba(110,136,255,0.11) 30%, rgba(110,136,255,0.035) 45%, rgba(110,136,255,0) 60%), var(--g-bg), var(--g-tint);
     border:1px solid var(--g-rim); box-shadow:var(--g-hi), var(--g-drop); -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);
     transition:transform 0.35s var(--ease-out), border-color 0.35s;}
   .try-card:hover{transform:translateY(-3px); border-color:rgba(142,162,255,0.55);}
@@ -2981,7 +2983,7 @@
   .offer.fo{padding-top:40px; padding-bottom:40px;}
   .fo-card{position:relative; display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr); gap:clamp(24px, 4vw, 64px); align-items:center;
     padding:clamp(28px, 3.6vw, 48px); border-radius:36px; overflow:hidden;
-    background:radial-gradient(120% 140% at 100% 0%, rgba(110,136,255,0.2), transparent 55%), var(--g-bg), var(--g-tint);
+    background:radial-gradient(120% 140% at 100% 0%, rgba(110,136,255,0.2), rgba(110,136,255,0.168) 13.75%, rgba(110,136,255,0.1) 27.5%, rgba(110,136,255,0.032) 41.25%, rgba(110,136,255,0) 55%), var(--g-bg), var(--g-tint);
     border:1px solid var(--g-rim); box-shadow:var(--g-hi), var(--g-drop); -webkit-backdrop-filter:var(--g-blur); backdrop-filter:var(--g-blur);}
   .fo-k{margin:0 0 14px; font-size:0.86rem; font-weight:600; color:var(--blue-soft);}
   .fo-title{margin:0 0 24px; font-family:var(--display); font-weight:800; font-size:clamp(1.6rem, 2.7vw, 2.25rem); line-height:1.12; letter-spacing:-0.025em; color:var(--paper);}
@@ -3127,7 +3129,7 @@
   header.nav .nav-right{gap:14px;}
   .lang-menu{position:relative;}
   .lang-list{position:absolute; right:-8px; top:calc(100% + 12px); z-index:200; min-width:168px; margin:0; padding:6px; list-style:none; border-radius:16px;
-    background:rgba(14,16,26,0.96); border:1px solid rgba(255,255,255,0.14); box-shadow:0 20px 50px -18px rgba(0,0,0,0.9);
+    background:rgba(14,16,26,0.96); border:1px solid rgba(255,255,255,0.14); box-shadow:0 20px 50px -18px rgba(3,5,18,0.9);
     -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);}
   .lang-list[hidden]{display:none;}
   .lang-list button{display:flex; align-items:center; gap:12px; width:100%; padding:10px 12px; border:0; border-radius:10px !important; background:none; color:var(--paper); font:inherit; font-size:0.92rem; text-align:left; cursor:pointer;}
@@ -3149,14 +3151,36 @@
     --g-tint:rgba(4,7,18,0.62); --g-bg:linear-gradient(145deg, rgba(120,140,255,0.08) 0%, rgba(120,140,255,0.02) 45%, rgba(120,140,255,0.04) 100%); --g-rim:rgba(140,160,255,0.16);}
   html.theme-dark body{background:#04060D;}
   html.theme-dark body::before{background:
-      radial-gradient(ellipse 900px 600px at 12% -8%, rgba(60,80,200,0.16), transparent 60%),
-      radial-gradient(ellipse 760px 560px at 104% 30%, rgba(30,50,150,0.14), transparent 60%),
-      radial-gradient(ellipse 820px 620px at 15% 104%, rgba(40,60,170,0.12), transparent 60%);}
+      radial-gradient(ellipse 900px 600px at 12% -8%, rgba(60,80,200,0.16), rgba(60,80,200,0.134) 15%, rgba(60,80,200,0.08) 30%, rgba(60,80,200,0.026) 45%, rgba(60,80,200,0) 60%),
+      radial-gradient(ellipse 760px 560px at 104% 30%, rgba(30,50,150,0.14), rgba(30,50,150,0.118) 15%, rgba(30,50,150,0.07) 30%, rgba(30,50,150,0.022) 45%, rgba(30,50,150,0) 60%),
+      radial-gradient(ellipse 820px 620px at 15% 104%, rgba(40,60,170,0.12), rgba(40,60,170,0.101) 15%, rgba(40,60,170,0.06) 30%, rgba(40,60,170,0.019) 45%, rgba(40,60,170,0) 60%);}
   html.theme-dark .site-bg{background:#04060D;}
   html.theme-dark .site-bg-video{filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.6) brightness(0.42) contrast(1.1);}
   html.theme-dark .site-bg-shade{background:#02030A;}
   html.theme-dark header.nav{background:rgba(3,5,12,0.82) !important;}
   html.theme-dark .hx-ticks li::before{background:#6E88FF; box-shadow:0 0 0 3px rgba(110,136,255,0.18);}
+</style>
+<style id="polish-20-dec">
+  /* 20 Dec polish pass (17 design tips) */
+  /* 5. buttons stay on one line */
+  .cta, .submit, .nav-cta, .cta-ghost, .pay-btn{white-space:nowrap;}
+  @media (max-width:420px){
+    .cta, .submit{font-size:clamp(0.82rem, 3.9vw, 0.98rem) !important; padding-left:18px !important; padding-right:18px !important;}
+    .cta-ghost{font-size:clamp(0.82rem, 3.9vw, 0.95rem) !important; padding-left:18px !important; padding-right:18px !important;}
+  }
+  /* 12. nothing scrolls sideways: the big step words ("Подходит?") fit small phones */
+  @media (max-width:380px){ .hw-big{font-size:clamp(2.4rem, 14vw, 3.4rem) !important;} }
+  /* 13. no thin small text: the small grey labels get a heavier weight and the lighter grey */
+  .dl-time span:not(.dl-new){font-weight:500; color:var(--paper-dim);}
+  .dl-new{font-size:0.7rem !important;}
+  /* 11. keep the focus ring: one clear ring for every control reached with the keyboard */
+  a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:focus-visible, input[type="range"]:focus-visible{
+    outline:2px solid var(--blue-soft, #D4DBFF) !important; outline-offset:3px !important;
+  }
+  /* 9. highlights stick out: one selection colour everywhere */
+  ::selection{background:rgba(110,136,255,0.42); color:#fff;}
+  /* 7. slashed zeros where numbers are read like codes (prices, times, phone numbers) */
+  time, .dl-time b, [class*="price"], [class*="num"]{font-variant-numeric:tabular-nums slashed-zero;}
 </style>
 </head>
 <body>
@@ -3584,8 +3608,8 @@
 <style>
   .founding{position:relative;}
   .founding-card{position:relative; overflow:hidden; border-radius:28px; padding:clamp(28px, 4.6vw, 56px);
-    background:radial-gradient(70% 90% at 88% 0%, rgba(191,216,255,0.15), transparent 60%), radial-gradient(60% 80% at 0% 100%, rgba(110,136,255,0.13), transparent 60%), linear-gradient(160deg, #141A2C, #0D1019);
-    border:1px solid rgba(191,216,255,0.26); box-shadow:0 30px 80px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07);}
+    background:radial-gradient(70% 90% at 88% 0%, rgba(191,216,255,0.15), rgba(191,216,255,0.126) 15%, rgba(191,216,255,0.075) 30%, rgba(191,216,255,0.024) 45%, rgba(191,216,255,0) 60%), radial-gradient(60% 80% at 0% 100%, rgba(110,136,255,0.13), rgba(110,136,255,0.109) 15%, rgba(110,136,255,0.065) 30%, rgba(110,136,255,0.021) 45%, rgba(110,136,255,0) 60%), linear-gradient(160deg, #141A2C, #0D1019);
+    border:1px solid rgba(191,216,255,0.26); box-shadow:0 30px 80px rgba(3,5,18,0.35), inset 0 1px 0 rgba(255,255,255,0.07);}
   .founding-card canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
   .founding-card > *:not(canvas){position:relative;}
   .founding-badge{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:rgba(191,216,255,0.12); border:1px solid rgba(191,216,255,0.3); color:#BFD8FF; font-size:0.86rem; font-weight:600; margin:0;}
@@ -3860,7 +3884,7 @@
       <p class="eyebrow" data-lv="Sazinieties" data-en="Get in touch" data-ru="Свяжитесь с нами">Sazinieties</p>
       <h2 class="footer-title"><span data-lv="Parunāsim par" data-en="Let's talk about" data-ru="Поговорим о">Parunāsim par</span> <span class="key" data-lv="jūsu uzņēmumu." data-en="your business." data-ru="вашей компании.">jūsu uzņēmumu.</span></h2>
       <p class="footer-sub"><strong class="key-text" data-lv="Bezmaksas konsultācija" data-en="A free consult" data-ru="Бесплатная консультация">Bezmaksas konsultācija</strong><span data-lv=" bez saistībām. Pastāstiet, kur zaudējat klientus, un mēs parādīsim, ko var automatizēt." data-en=", no strings attached. Tell us where you're losing customers and we'll show you what can be automated." data-ru=" без обязательств. Расскажите, где вы теряете клиентов, и мы покажем, что можно автоматизировать."> bez saistībām. Pastāstiet, kur zaudējat klientus, un mēs parādīsim, ko var automatizēt.</span></p>
-      <div class="footer-actions"><span class="cta-wrap"><button type="button" class="cta" id="footerCta"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult" data-ru="Записаться на бесплатную консультацию">Pieteikties bezmaksas konsultācijai</span><svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5L12.5 8 9 11.5"/></svg></button></span>
+      <div class="footer-actions"><span class="cta-wrap"><button type="button" class="cta" id="footerCta"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult" data-ru="Бесплатная консультация">Pieteikties bezmaksas konsultācijai</span><svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5L12.5 8 9 11.5"/></svg></button></span>
       <a class="hero-call footer-call" href="tel:+37167889202"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span><span class="hc-txt"><small data-lv="Vai paklausieties MI asistentu" data-en="Or hear the AI assistant" data-ru="Или послушайте ИИ-ассистента">Vai paklausieties MI asistentu</small><b>+371 6788 9202</b></span></a></div>
     </div>
     <!-- The contact details, in a card of their own. A large copy of the
