@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="lv" data-th="l"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klienta panelis, demo</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0a0f2c">
+<style>@font-face{font-family:Archivo;font-weight:400 800;src:url(../assets/fonts/Archivo-normal-ext-7301cde3.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Archivo;font-weight:400 800;src:url(../assets/fonts/Archivo-normal-latin-65449f16.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+*,::before,::after{box-sizing:border-box}*{margin:0;min-width:0}
+:root{color-scheme:light;--n:#0a0f2c;--n2:#182052;--bg:#fff;--ink:#0f1434;--mut:#555c7a;--line:#dde1ee;--wash:#f0f2fa;--sel:#e6eaff;--fld:#bfc5d9;--b:#4259d9;--bh:#3247bd;--bt:#3247bd;--red:#c92f1f;--rt:#b92818;--ok:#12734a;--c:#ffb000;--ci:#0a0f2c}
+:root[data-th=d]{color-scheme:dark;--bg:#10152f;--ink:#f3f5ff;--mut:#aab2d4;--line:#2b335c;--wash:#1c2348;--sel:#2a3679;--fld:#47508a;--bt:#aebaff;--rt:#ff9c8e;--ok:#66d6a6}
+html,body{height:100%}
+body{font:400 16px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px;border-radius:8px}
+:root[data-th=d] :focus-visible,.rail :focus-visible,.show :focus-visible,.try :focus-visible,#stage :focus-visible,.prop :focus-visible{outline-color:#fff}
+.foc :focus-visible,.dh :focus-visible{outline-color:var(--hf)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,4.1vw,62px);letter-spacing:-.045em}h2{font-size:27px}h3{font-size:19px;letter-spacing:-.02em;line-height:1.2}
+input,select,textarea{width:100%;min-height:46px;padding:10px 13px;border:1.5px solid var(--fld);border-radius:11px;background:var(--bg)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:1}
+textarea{resize:vertical;min-height:84px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;background:var(--wash);white-space:nowrap}
+.btn:hover{background:var(--sel)}.btn svg{width:19px;height:19px}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--b);color:#fff}.btn.p:hover{background:var(--bh)}
+.btn.w{background:#fff;color:var(--n)}.btn.w:hover{background:#dfe4ff}
+.btn.f{background:var(--hf);color:var(--h)}.btn.f:hover{opacity:.88}
+.btn.g{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.g:hover{background:#8888a033}
+.ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:var(--mut)}.ic:hover{background:var(--wash);color:var(--ink)}
+.mut{color:var(--mut)}.sm{font-size:15px}.blu{color:var(--bt)}.lnk{color:var(--bt);font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:6px}.lnk:hover{text-decoration:underline}
+.red{color:var(--rt)!important;font-weight:700}.grn{color:var(--ok);font-weight:700}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.back{display:none}.bs{display:flex;gap:8px;flex-wrap:wrap}
+.tb{display:grid;place-items:center;width:62px;height:46px;border-radius:9px;background:var(--h);color:var(--hf);font-weight:800;font-size:17px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;flex:none}
+:root[data-th=d] .tb,:root[data-th=d] .jb{box-shadow:inset 0 0 0 1.5px #ffffff3b}
+
+#app{height:100%;display:grid;grid-template-columns:272px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.rail{background:var(--n);color:#fff;display:flex;flex-direction:column;padding:18px 14px 14px;grid-row:1/3;overflow:auto}
+:root[data-th=d] .rail{border-right:1px solid var(--line)}
+.co{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;width:100%}
+.co i{font-style:normal;width:50px;height:50px;border-radius:14px;background:var(--c);color:var(--ci);display:grid;place-items:center;font-weight:800;font-size:25px;flex:none}
+.co b{display:block;line-height:1.15;font-size:19px;letter-spacing:-.02em;overflow-wrap:anywhere}.co b+span{font-size:15px;color:#b9c1e6}
+.ln{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;background:#1d2557;font-weight:700;line-height:1.25;margin-bottom:16px}.ln:hover{background:#283274}.ln small{display:block;font-weight:400;font-size:14px;color:#b9c1e6}
+.rail nav{display:grid;gap:4px}
+.nv{display:flex;align-items:center;gap:14px;min-height:58px;padding:7px 13px;border-radius:13px;width:100%;color:#fff;font-weight:700;font-size:17px;line-height:1.2}
+.nv small{display:block;font-weight:400;font-size:14px;color:#b9c1e6;margin-top:1px}
+.nv:hover{background:#ffffff14}
+.nv[aria-current=page]{background:#fff;color:var(--n)}.nv[aria-current=page] small{color:#555c7a}
+.nv em{font-style:normal;margin-left:auto;font-weight:800;background:var(--c);color:var(--ci);min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:15px;padding:0 7px}
+.rail .end{margin-top:auto;display:grid;gap:2px;padding-top:14px}
+.nv2{display:flex;align-items:center;gap:14px;min-height:44px;padding:0 13px;border-radius:12px;font-weight:600;color:#dfe4ff}.nv2:hover{background:#ffffff14}.nv2 svg{width:20px;height:20px}
+.rail .demo{margin:8px 13px 0;font-size:14px;color:#b9c1e6;line-height:1.4}
+
+main{display:flex;flex-direction:column;min-height:0;grid-column:2;position:relative}
+.bar{padding:14px clamp(16px,2.6vw,38px);background:var(--bg);z-index:6;position:relative}
+.bar form{display:flex;gap:10px;align-items:center;border-radius:16px;padding:6px 6px 6px 20px;background:var(--wash);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
+.bar form:hover{box-shadow:inset 0 0 0 2px var(--fld)}.bar form:focus-within{box-shadow:inset 0 0 0 2.5px var(--b);background:var(--bg)}
+.bar input{border:0;padding:0;min-height:46px;font-size:19px;font-weight:600;letter-spacing:-.01em;outline:0;background:none}
+#sug{position:absolute;left:clamp(16px,2.6vw,38px);right:clamp(16px,2.6vw,38px);top:78px;background:var(--bg);border-radius:18px;box-shadow:0 0 0 1.5px var(--line),0 24px 60px #0a0f2c47;padding:8px;animation:in .16s}
+#sug p{padding:8px 12px 6px;color:var(--mut);font-size:15px}
+#sug button{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:58px;padding:6px 14px 6px 6px;border-radius:12px}
+#sug button:hover,#sug [aria-selected=true]{background:var(--sel)}
+#sug i{display:grid;place-items:center;width:62px;height:46px;border-radius:9px;background:var(--wash);color:var(--bt)}#sug button:hover i{background:var(--bg)}
+#sug b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}#sug span{color:var(--mut);font-size:15px;white-space:nowrap}
+#sug .big b{font-size:24px;font-weight:800;letter-spacing:-.03em}#sug .big i{background:var(--b);color:#fff}#sug .big span{color:var(--bt);font-weight:700}#sug s{color:var(--mut);font-weight:600;font-size:.82em}
+.prop{margin-top:10px;background:var(--b);color:#fff;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end;animation:in .25s}
+.prop .g{font-weight:600}.prop .ch{font-size:clamp(26px,3vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin:4px 0 14px;overflow-wrap:anywhere}
+.prop s{opacity:.7;font-weight:600;font-size:.72em;margin:0 6px}
+.prop .sy{background:#fff;color:var(--n);border-radius:4px 16px 16px 16px;padding:10px 16px;display:inline-block;font-weight:600}.prop .sy span{display:block;font-weight:400;font-size:14.5px;color:#555c7a}
+.prop .btn:not(.w){background:#ffffff26;color:#fff}.prop .btn:not(.w):hover{background:#ffffff40}
+.prop ul{list-style:none;padding:0;display:grid;gap:4px}.prop li button{display:flex;gap:14px;align-items:center;padding:6px 12px 6px 6px;border-radius:12px;width:100%}.prop li button:hover{background:#ffffff26}.prop li b{display:block;line-height:1.25}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+
+#v{flex:1;overflow:auto;padding:clamp(14px,1.6vw,24px) clamp(16px,2.6vw,38px) 56px;scroll-behavior:smooth}
+#v.en{animation:en .32s cubic-bezier(.2,.8,.2,1)}@keyframes en{from{opacity:0;transform:translateY(14px)}}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:14px 24px;flex-wrap:wrap}.hd p{margin-top:10px;font-size:18px;color:var(--mut)}
+.hh{margin:34px 0 10px}
+
+/* diena: 24 debesu joslas, katrs zvans stāv savā stundā */
+.band{margin:24px calc(-1*clamp(16px,2.6vw,38px)) 0;position:relative}
+.sl{display:flex;height:186px;position:relative;overflow:hidden}.sl i{flex:1}
+.en .sl i{animation:up2 .5s cubic-bezier(.2,.8,.2,1) backwards}
+.sl i:nth-child(3n){animation-delay:.05s!important}.sl i:nth-child(3n+1){animation-delay:.12s!important}@keyframes up2{from{transform:translateY(100%)}}
+.fut{position:absolute;inset:0 0 0 auto;right:0;background:var(--bg);opacity:.62}
+.pins{position:absolute;left:0;right:0;top:0;height:186px}
+.pin{position:absolute;bottom:0;border-left:3px solid #fff;transform-origin:0 100%}
+.pin.l0{height:158px}.pin.l1{height:92px}
+.pin span{display:block;background:#fff;color:var(--n);padding:7px 13px 8px 10px;line-height:1.15;font-size:15px;white-space:nowrap;border-radius:0 9px 9px 0;transition:padding .15s}
+.pin b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pin:hover span,.pin.on span{padding-right:22px}.pin.on{border-color:var(--b)}.pin.on span{background:var(--b);color:#fff}
+.pin.r{transform:translateX(-100%);border-left:0;border-right:3px solid #fff}.pin.r span{border-radius:9px 0 0 9px}
+.pin.u{border-color:var(--red)}.pin.u span{background:var(--red);color:#fff}
+.en .pin:not(.d){animation:fl .5s .3s cubic-bezier(.2,1.2,.4,1) backwards}@keyframes fl{from{transform:scaleY(0)}}
+.pin.d{border:0;width:44px;height:44px;margin-left:-22px;display:grid;place-items:center;color:var(--n)}.pin.d svg{background:#fff;border-radius:50%;width:26px;height:26px;padding:4px;stroke-width:3}.pin.d:hover svg{outline:3px solid #ffffff80}
+.pin.jd{animation:jd .5s cubic-bezier(.4,0,.6,1)}@keyframes jd{from{transform:translateY(-120px)}}
+.now{position:absolute;top:0;bottom:0;border-left:3px dashed var(--ink);pointer-events:none}.now span{position:absolute;top:10px;left:10px;font-weight:800;white-space:nowrap}
+.hx{position:relative;height:30px;color:var(--mut);font-size:14px}.hx span{position:absolute;top:7px;padding-left:4px;font-variant-numeric:tabular-nums}.band .hx span:first-child{padding-left:10px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(26px,3vw,48px);align-items:start;margin-top:18px}
+.foc{background:var(--h);color:var(--hf);border-radius:22px;padding:clamp(20px,2.3vw,32px);transition:opacity .22s,transform .22s}
+:root[data-th=d] .foc{box-shadow:inset 0 0 0 1.5px #ffffff30}
+.foc.go{opacity:0;transform:translateY(-26px)}.foc.fsw{animation:sw .34s cubic-bezier(.2,.8,.2,1)}@keyframes sw{from{opacity:.2;transform:translateY(24px)}}
+.ft{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700}.k.u{background:var(--red);color:#fff;padding:5px 13px;border-radius:8px}
+.foc h2{font-size:clamp(30px,3.7vw,54px);letter-spacing:-.045em;line-height:1;margin:16px 0 14px}.foc h2 button{font-weight:800;letter-spacing:inherit;line-height:inherit;overflow-wrap:anywhere}.foc h2 button:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.qt{font-size:18px;line-height:1.4;max-width:40em}
+.foc dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 26px;margin-top:22px;border-top:2px solid;border-color:color-mix(in srgb,currentColor 28%,transparent);padding-top:16px}.foc dt{font-size:14.5px}.foc dd{font-weight:700;line-height:1.3}
+.foc .a,.dh .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.ans{margin-top:20px}.ans label{font-weight:700}.ans div{display:flex;gap:8px;margin-top:8px}.ans input{background:#fff;color:var(--n);border-color:#fff;min-height:50px}.ans input::placeholder{color:#555c7a}.ans .btn{min-height:50px}
+.nx{list-style:none;padding:0}.nx li{transition:opacity .22s,transform .22s}.nx li.go{opacity:0;transform:translateX(28px)}
+.nx button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:calc(100% + 20px);margin:0 -10px;padding:9px 10px;border-radius:14px}.nx button:hover{background:var(--wash)}
+.nx b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.2}.nx small{font-size:15px;color:var(--mut)}.nx svg{color:var(--mut)}
+.sm2{margin-top:8px}.sm2 b{font-size:16px;letter-spacing:-.01em}.dn svg{color:var(--ok)}
+.side>section+section{margin-top:34px}.side .mut{margin-top:10px}
+.sw3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--wash);border-radius:16px;padding:5px;margin-top:12px;position:relative}
+.sw3::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);background:var(--b);border-radius:12px;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}.sw3.m1::before{transform:translateX(100%)}.sw3.m2::before{transform:translateX(200%)}
+.sw3 button{position:relative;min-height:74px;display:grid;justify-items:center;align-content:center;gap:5px;font-weight:700;font-size:15px}.sw3 [aria-checked=true]{color:#fff}
+#who{border-radius:14px}
+
+#v.fix{overflow:hidden;padding:0}
+.split{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);height:100%}
+.lst{border-right:1.5px solid var(--line);overflow:auto}
+.lst .h{padding:6px 18px 14px;position:sticky;top:0;background:var(--bg);z-index:1}.lst h1,.mn h1{font-size:40px;margin-bottom:14px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fl button{min-height:40px;padding:0 13px;border-radius:20px;font-weight:700;background:var(--wash);font-size:15px}.fl i{font-style:normal;font-weight:400}
+.fl [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.day{padding:14px 18px 6px;font-weight:700;font-size:15px;color:var(--mut)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:9px 12px;width:calc(100% - 12px);margin:0 6px;border-radius:14px;align-items:center}
+.row:hover{background:var(--wash)}.row[aria-current=true]{background:var(--sel)}
+.row b{display:block;line-height:1.25}.row small{font-size:15px;color:var(--mut)}.row small b{display:inline}.row small .blu{color:var(--bt)}
+.det{overflow:auto}
+.dh{background:var(--h);color:var(--hf);padding:clamp(20px,2.4vw,34px) clamp(18px,2.6vw,38px)}.dh h2{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.045em;margin:6px 0 10px}.dh .lnk{color:inherit}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(24px,3vw,44px);align-items:start;padding:24px clamp(18px,2.6vw,38px) 56px}
+.hr2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.talk{display:grid;gap:7px;margin-top:14px;justify-items:start}
+.talk p{padding:10px 15px;border-radius:4px 16px 16px 16px;background:var(--wash);max-width:88%;transition:background-color .2s}
+.talk p.as{justify-self:end;background:var(--sel);border-radius:16px 16px 4px 16px}
+.talk p.hit{background:var(--c);color:var(--ci)}.talk p small{display:block;font-size:15px;color:var(--mut)}.talk p.hit small{color:var(--ci)}
+.fc{display:grid;margin-top:8px}
+.fc button{display:grid;padding:9px 12px;border-bottom:1px solid var(--line);margin:0 -12px;border-radius:9px}
+.fc button:hover{background:var(--wash)}.fc [aria-pressed=true]{background:var(--c)!important;color:var(--ci)}.fc [aria-pressed=true] span{color:var(--ci)}
+.fc span{font-size:15px;color:var(--mut)}.fc b{line-height:1.35}
+.sms{border-radius:4px 16px 16px 16px;background:var(--wash);padding:13px 16px;margin-top:10px}
+.blk{margin-top:28px}
+
+.tray{margin-top:22px;background:var(--wash);border-radius:20px;padding:18px 20px 20px}.tray>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}.tray.no{padding-bottom:18px;color:var(--ok)}.tray.no>div{display:none}
+.tc{display:flex;gap:13px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 14px 10px 10px;cursor:grab;box-shadow:0 2px 0 var(--line)}.tc:hover{box-shadow:0 0 0 2.5px var(--b)}.tc b{display:block;line-height:1.2}.tc small{color:var(--mut);font-size:15px;display:block;line-height:1.3;margin-top:2px}
+.dg{opacity:.35}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px;min-height:300px;border-top:3px solid var(--ink)}
+.wk section{padding:12px 7px 20px;border-left:1px solid var(--line);transition:background-color .15s}.wk section:first-child{border:0;padding-left:0}.wk section:last-child{padding-right:0}
+.wk .ov{background:var(--sel);box-shadow:inset 0 0 0 3px var(--b)}
+.wk h3{font-size:16px;letter-spacing:-.02em}.wk h3 span{display:block;font-weight:400;color:var(--mut);letter-spacing:0;font-size:15px}.wk .mut{margin-top:12px;font-size:15px}
+.jb{display:block;width:100%;background:var(--h);color:var(--hf);border-radius:13px;padding:11px 12px 12px;margin-top:10px;cursor:grab;overflow-wrap:anywhere}.jb:hover{outline:3px solid var(--b);outline-offset:1px}
+.jb time{display:block;font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.jb b{display:block;line-height:1.2;margin:5px 0 4px;font-size:15.5px}.jb span{font-size:15px}
+
+.as3{display:grid;grid-template-columns:262px minmax(0,1fr) minmax(310px,370px);height:100%}
+.mn{overflow:auto;padding:6px 10px 40px 18px;border-right:1.5px solid var(--line)}.mn h3{font-size:15px;color:var(--mut);letter-spacing:0;margin:18px 0 4px 12px}
+.mn button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:12px}.mn button:hover{background:var(--wash)}.mn [aria-current]{background:var(--b)!important;color:#fff}
+.mn b{display:block;line-height:1.25}.mn small{display:block;font-size:14px;line-height:1.3;color:var(--mut)}.mn em{font-style:normal;font-weight:800;color:var(--bt);white-space:nowrap}.mn [aria-current] small,.mn [aria-current] em{color:#fff}
+.kn{overflow:auto;padding:12px clamp(18px,2.2vw,32px) 48px}.kn h2{font-size:34px;letter-spacing:-.04em}.kn>.mut{margin-top:4px}.tv{margin-top:18px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 124px 44px;gap:8px;align-items:center;padding:7px 0}
+.pr label{position:relative}.pr label input{text-align:right;padding-right:34px;font-weight:800;font-size:20px;letter-spacing:-.02em}.pr label::after{content:"€";position:absolute;right:13px;top:11px;color:var(--mut)}
+.pr>input{border-color:transparent;padding-left:0;font-weight:600;font-size:18px}.pr>input:hover{border-color:var(--line)}.pr>input:focus{border-color:var(--b);padding-left:13px}
+.pr,.qa{border-bottom:1px solid var(--line)}
+.qa{padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px}
+.qa input{font-weight:700;border-color:transparent;padding-left:0;min-height:40px;font-size:18px}.qa textarea{border-color:transparent;padding:2px 0;min-height:30px;field-sizing:content;resize:none;color:var(--mut)}
+.qa input:hover,.qa textarea:hover{border-color:var(--line)}.qa input:focus,.qa textarea:focus{border-color:var(--b);padding-left:13px;color:var(--ink)}
+.new{animation:nw 2.6s}@keyframes nw{0%,45%{background:var(--sel);box-shadow:0 0 0 8px var(--sel)}}
+.hr{display:grid;grid-template-columns:minmax(80px,120px) auto minmax(0,1fr);gap:6px 14px;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
+.hr .tm{display:flex;gap:8px;align-items:center}.hr .tm select{width:auto;min-height:42px;padding:6px 8px}
+.sw{width:52px;height:44px;display:grid;align-items:center;flex:none}
+.sw i{display:block;width:52px;height:30px;border-radius:15px;background:#7f86a5;position:relative;transition:background-color .15s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.sw[aria-checked=true] i{background:var(--b)}.sw[aria-checked=true] i::after{transform:translateX(22px)}
+.li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;border-bottom:1px solid var(--line)}
+.add{display:flex;gap:8px;margin-top:16px}.add .n{flex:0 0 116px}
+.say{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.seg button{min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid var(--fld);font-weight:600}
+.seg [aria-pressed=true]{border-color:var(--b);background:var(--sel)}
+.try{background:var(--n);color:#fff;display:flex;flex-direction:column;min-height:0}:root[data-th=d] .try{border-left:1px solid var(--line)}
+.try .h{padding:18px 20px 12px}.try .h p{color:#c9d0f0;font-size:15px;margin-top:8px}.try .h p button{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:28px}
+.lamps{display:flex;gap:4px;margin-top:14px}.lamps button{flex:1;height:32px;border-radius:6px;box-shadow:inset 0 0 0 2px #5b66a5;transition:background-color .5s}.lamps .y{background:#ffd166;box-shadow:none}.lamps button:hover{outline:2px solid #fff;outline-offset:1px}
+.tk{flex:1;overflow:auto;padding:8px 20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tk p{padding:10px 15px;border-radius:4px 16px 16px 16px;max-width:90%;background:#fff;color:var(--n);animation:in .2s}
+.tk p.me{align-self:flex-end;background:var(--b);color:#fff;border-radius:16px 16px 4px 16px}.tk p small{display:block;font-size:14.5px;opacity:.85}
+.tk .src{font-size:15px;color:#c9d0f0;min-height:36px;text-decoration:underline;text-underline-offset:3px;margin-top:-4px}.tk .src:hover{color:#fff}
+.sg{padding:8px 20px 0;display:flex;gap:6px;flex-wrap:wrap}.sg button{border:1.5px solid #5b66a5;border-radius:18px;padding:6px 13px;min-height:40px;font-size:15px}.sg button:hover{background:#ffffff1c}
+.try form{display:flex;gap:8px;padding:14px 20px 20px}.try input{background:#fff;color:var(--n);border-color:#fff}.try input::placeholder{color:#555c7a}
+
+.mny{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:22px clamp(20px,3vw,48px);align-items:end;margin-top:26px}
+.mny b{display:block;font-weight:800;letter-spacing:-.055em;line-height:.95;font-size:clamp(40px,4.6vw,66px)}.mny #est{font-size:clamp(66px,10.5vw,158px);white-space:nowrap}
+.mny p{margin-top:10px;color:var(--mut)}.mny input{width:78px;min-height:42px;text-align:right;font-weight:700;display:inline-block;color:var(--ink)}
+.gr{position:relative;margin-top:22px}
+.bars{display:flex;align-items:flex-end;height:250px;border-bottom:2px solid var(--ink)}
+.bars button{flex:1;height:100%;display:flex;align-items:flex-end;padding:0 1px}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}:root[data-th=d] .bars i{box-shadow:inset 0 0 0 1.5px #ffffff55}
+.en .bars i{animation:gb .5s cubic-bezier(.2,.8,.2,1);transform-origin:0 100%}@keyframes gb{from{transform:scaleY(0)}}
+.bars button:hover i,.bars button:focus-visible i{outline:3px solid var(--b)}
+.wh{position:relative;height:34px}.wh span{position:absolute;top:4px;border-top:4px solid var(--c);padding-top:5px;font-weight:700;font-size:15px}
+.tip{position:absolute;top:-6px;background:var(--ink);color:var(--bg);border-radius:9px;padding:6px 11px;font-size:15px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
+.stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,4vw,64px);margin-top:30px}.fl2 h2{margin-bottom:8px}
+code{font:700 21px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+input[type=range]{padding:0;border:0;accent-color:var(--b);min-height:44px}
+
+dialog{border:0;border-radius:22px;padding:28px;width:min(520px,calc(100vw - 28px));color:var(--ink);background:var(--bg);margin:auto;max-height:calc(100dvh - 28px)}
+dialog::backdrop{background:#0a0f2ccc}dialog[open]{animation:en .25s}
+dialog label{display:block;font-weight:700;margin-top:15px}dialog label input,dialog label select{margin-top:5px;font-weight:400}
+.acts{display:flex;gap:8px;flex-wrap:wrap}dialog .acts{margin:22px 0 0}.sws{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap}.sws button{width:44px;height:44px;border-radius:50%;border:1px solid #0003}.sws [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#of{background:var(--b);color:#fff;width:min(820px,calc(100vw - 28px));padding:clamp(24px,4vw,46px)}#of h2{font-size:clamp(30px,4.4vw,50px);max-width:13em}
+#of ul{columns:2;column-gap:36px;padding:0;list-style:none;margin:24px 0}#of li{padding:7px 0;border-top:1px solid #ffffff52;break-inside:avoid;font-weight:600}
+#of .tel{font-size:27px;font-weight:800;color:#fff;display:block;margin-bottom:4px}
+
+#stage{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:var(--n);color:#fff;padding:0;overflow:auto}
+.sgw{min-height:100%;display:flex;flex-direction:column;padding:clamp(18px,3vw,44px);gap:clamp(18px,3vw,36px)}
+.sgw header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:clamp(16px,3vw,44px);align-items:center}.sgw header p{font-weight:600;color:#c9d0f0}.sgw header h2{font-size:clamp(28px,3.4vw,48px);letter-spacing:-.045em}.tm{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.wv{display:flex;align-items:center;gap:3px;height:76px}.wv i{flex:1;height:100%;border-radius:3px;transform:scaleY(.12);animation:wv .9s calc(var(--i)*-137ms) infinite alternate ease-in-out}
+.wv.as i{animation-duration:.55s}.wv.off i{animation:none;transform:scaleY(.06);transition:transform .4s}@keyframes wv{20%{transform:scaleY(.2)}55%{transform:scaleY(.85)}80%{transform:scaleY(.35)}to{transform:scaleY(.62)}}
+.sb{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+#stage .tk{padding:0;gap:10px;font-size:18px;max-height:calc(100dvh - 230px)}
+.nt h3{color:#c9d0f0;font-size:17px}.nt dl>div{border-bottom:1.5px solid #353e78;padding:12px 0;display:grid;min-height:74px;align-content:center}.nt dt{color:#c9d0f0;font-size:15px}
+.nt dd{font-weight:800;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;line-height:1.15;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .5s,opacity .1s}.nt .on dd{opacity:1;clip-path:inset(0)}.nt .on{border-color:var(--c)}
+.ph{background:#fff;color:var(--n);border-radius:18px;padding:14px 18px;margin-top:20px;animation:up .4s cubic-bezier(.2,1.2,.4,1)}.ph small{color:#555c7a;font-size:14.5px}.ph p{font-weight:600}
+@keyframes up{from{transform:translateY(40px);opacity:0}}.fin{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+.show{grid-column:2;background:var(--b);color:#fff;padding:16px clamp(16px,2.6vw,38px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:center;z-index:5}
+.show b{font-size:22px;letter-spacing:-.025em;line-height:1.2;display:block}
+.show .bs{align-items:center;flex-wrap:nowrap}.show .btn{background:#ffffff26;color:#fff}.show .btn.p{background:#fff;color:var(--n)}
+.show .n{margin-right:6px;white-space:nowrap}
+#ts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--n);color:#fff;border-radius:14px;padding:13px 20px;z-index:12;font-weight:600;max-width:calc(100vw - 28px);display:flex;gap:16px;align-items:center;box-shadow:0 0 0 1.5px #ffffff30,0 10px 34px #0a0f2c66}
+#ts button{text-decoration:underline;text-underline-offset:3px;white-space:nowrap;min-height:30px}
+.on-show #ts{bottom:118px}
+.btn.mob,.mob{display:none}
+
+@media(max-width:1240px){.cols{grid-template-columns:minmax(0,1fr)}.rail{width:236px}#app{grid-template-columns:236px minmax(0,1fr)}.as3{grid-template-columns:216px minmax(0,1fr) 300px}.mn small{display:none}.mn button{min-height:46px}.two{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:1080px){.two{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:minmax(0,1fr);border:0;min-height:0}.wk section,.wk section:first-child{border:0;border-top:1.5px solid var(--line);padding:14px 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px}.wk section>*{grid-column:2}.wk section>h3{grid-column:1;grid-row:1/9}.wk .jb:first-of-type,.wk .mut{margin-top:0}.stg{grid-template-columns:minmax(0,1fr)}
+ .as3{grid-template-columns:200px minmax(0,1fr)}.try{grid-column:1/3;max-height:380px}.as3{grid-template-rows:minmax(0,1fr) auto}}
+@media(max-width:860px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
+ .rail{display:contents;width:auto}
+ .rail .co{grid-row:1;background:var(--n);padding:9px 118px 9px 16px}.co i{width:42px;height:42px;font-size:20px}.rail .demo,.rail .end .nv2:not(#th),.ln{display:none}
+ .rail .end{position:absolute;right:60px;top:8px;margin:0;padding:0;z-index:7;color:#fff}#th{width:44px;padding:0;justify-content:center}#th span{display:none}
+ .rail nav{grid-row:4;background:var(--bg);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+ .rail nav .nv{flex-direction:column;gap:3px;justify-content:center;padding:4px 0;min-height:56px;font-size:13.5px;letter-spacing:-.01em;color:var(--mut);position:relative;border-radius:12px;text-align:center}
+ .rail nav .nv small{display:none}.rail nav .nv[aria-current=page]{color:var(--bt);background:var(--sel);font-weight:800}
+ .rail nav em{position:absolute;top:1px;left:calc(50% + 5px);height:20px;min-width:20px;font-size:13px;padding:0 5px}
+ .rail nav .n-iest{position:absolute;right:10px;top:8px;width:44px;min-height:44px;color:#fff;z-index:7}.rail nav .n-iest span{display:none}.rail nav .n-iest[aria-current=page]{background:#fff;color:var(--n)}
+ main{grid-row:2;grid-column:1}.show{grid-row:3;grid-column:1;grid-template-columns:minmax(0,1fr);padding:14px 16px}.show .bs{justify-content:flex-end}.show .n{margin-right:auto}.show .btn{padding:0 14px}
+ .bar{padding:10px 12px}.bar input{font-size:16px}.bar form{padding-left:15px}.bar form .btn span{display:none}.bar form .btn{width:46px;padding:0}
+ #sug{left:8px;right:8px;top:72px;max-height:56dvh;overflow:auto}#sug button{grid-template-columns:52px minmax(0,1fr)}#sug i,#sug .tb{width:52px}#sug span{grid-column:2;margin-top:-6px}#sug .big b{font-size:21px}
+ .prop{grid-template-columns:minmax(0,1fr);padding:17px 18px;max-height:58dvh;overflow:auto}
+ .btn.mob,.mob{display:inline-flex}.hd p{font-size:16px}
+ .sl,.pins{height:132px}.pin.l0{height:120px}.pin.l1{height:66px}.pin span{padding:4px 9px 5px 7px;font-size:14px}.pin b{font-size:16px}.now span{display:none}.hx span:nth-child(even){display:none}
+ .foc{border-radius:20px;margin:0 -4px}.foc .a .btn{flex:1 1 auto}
+ .split,.as3{display:block;height:auto}#v.fix{overflow:auto}.lst{border:0;overflow:visible}.lst .h{position:static}
+ .det{position:fixed;inset:0;background:var(--bg);z-index:8;display:none;animation:sl .2s}.det.op{display:block}.back{display:inline-flex}.dh{padding-top:8px}
+ .on-show .det{bottom:var(--sh,170px);z-index:4}
+ @keyframes sl{from{transform:translateX(40px);opacity:0}}
+ .mn{border:0;overflow:visible;padding:6px 12px 10px}.mn small{display:block}.mn [aria-current]{background:none!important;color:inherit}.mn [aria-current] small{color:var(--mut)}.mn [aria-current] em{color:var(--bt)}.mn button{border-bottom:1px solid var(--line);border-radius:0;padding:12px 6px}.mn h3{margin-left:6px}
+ .kn{display:none}.op .kn{display:block;overflow:visible;padding:0 16px 26px}.op .mn{display:none}
+ .try{min-height:460px;max-height:580px}
+ .mny{grid-template-columns:repeat(2,minmax(0,1fr))}.mny>:first-child{grid-column:1/3}.bars{height:190px}
+ #ts{bottom:84px;width:max-content}.on-show #ts{bottom:auto;top:76px}
+ .hr{grid-template-columns:104px 1fr;padding:8px 0}.hr .tm{grid-column:1/-1}
+ #of ul{columns:1}
+ .add{flex-wrap:wrap}.add>input:first-child{flex:1 1 100%}
+ .sgw header{grid-template-columns:minmax(0,1fr) auto auto}.wv{grid-row:2;grid-column:1/4;height:48px}.sb{grid-template-columns:minmax(0,1fr)}#stage .tk{max-height:34dvh;font-size:16px}.nt dl{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.nt dl>div{min-height:66px;align-content:start}.nt dd{font-size:17px;letter-spacing:-.02em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.wv i{transform:scaleY(.4)}}
+@media print{body{overflow:visible}.rail,.bar,.show,#ts,.np{display:none!important}#app,main,#v{display:block;height:auto;overflow:visible}.bars i,.sl i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.btn,.mn em,.sw{flex:none}.foc .a .btn{flex:0 0 auto}select{padding-right:6px}.stg p+.btn,.stg .mut+.btn{margin-top:12px}
+@media(max-width:860px){.foc .a .btn{flex:1 1 auto}}
+.mega{font-size:clamp(64px,9vw,128px);font-weight:800;letter-spacing:-.055em;line-height:.95;margin:12px 0 14px;white-space:nowrap}
+.pin:not(.d){display:flex;align-items:flex-start}
+@media(min-width:861px){#stage .tk{font-size:clamp(18px,1.6vw,25px);gap:12px}#stage .tk p{padding:13px 20px}.nt dd{font-size:clamp(24px,2.7vw,42px);letter-spacing:-.04em;line-height:1.08}.nt dl>div{min-height:98px;padding:14px 0}.ph{padding:18px 22px}.ph p{font-size:19px}}
+#v,.lst,.det,.mn,.kn,.tk,.rail{scrollbar-width:thin;scrollbar-color:var(--fld) transparent}.tk,.rail{scrollbar-color:#5b66a5 transparent}
+.now{z-index:0}.pin{z-index:1}.pin.on{z-index:2}.ft span:last-child{white-space:nowrap}
+.mn,.kn,.lst,.det{overflow-x:hidden}
+@media(max-width:1240px) and (min-width:861px){.mn h1{font-size:32px}.mn{padding-left:12px}}
+@media(max-width:860px){.sl,.pins{height:140px}.pin.l0{height:134px}.pin.l1{height:90px}.pin.l2{height:46px}}
+.try1{background:var(--c);color:var(--ci);font-weight:700;min-height:50px;margin-bottom:6px}.try1:hover{background:var(--c);filter:brightness(1.08)}
+</style></head><body>
+<div id="app">
+<aside class="rail"><button class="co" data-a="cust" id="co"></button><button class="ln" id="ln" data-a="line"></button><nav aria-label="Galvenā" id="nav"></nav>
+<div class="end"><button class="nv2 try1" data-a="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4-2 1.600a12 12 0 0 0 5.900 5.900l1.600-2 4 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg><span>Izmēģināt zvanu</span></button><button class="nv2" data-a="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Parādīt, ko te var</span></button><button class="nv2" data-a="th" id="th" aria-label="Mainīt krāsu režīmu"></button><p class="demo">Demo. Uzņēmums un zvani ir izdomāti.</p></div></aside>
+<main><div class="bar"><form id="cmd" autocomplete="off"><label class="vh" for="ci">Pastāstiet, kas mainījies, vai jautājiet</label><input id="ci" maxlength="240" role="combobox" aria-controls="sug" aria-expanded="false" aria-autocomplete="list"><button class="btn p" aria-label="Sūtīt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Sūtīt</span></button></form><div id="sug" role="listbox" aria-label="Ieteikumi" hidden></div><div id="prop" aria-live="polite"></div></div><div id="v" tabindex="-1"></div></main>
+<div class="show" id="show" hidden></div></div>
+<div id="ts" role="status" hidden></div>
+<dialog id="dlg"></dialog><dialog id="of"></dialog><dialog id="stage" aria-label="Zvans"></dialog>
+<script>
+{
+const ALL=[{"id":"evakuators","nozare":"Evakuators","nosaukums":"Piektais Ritenis","krasa":"#FFB000","darbaCena":85,"darbs":["izsaukums","izsaukumi"],"zvani":[{"laiks":"00:14","kapec":"Jūs gulējāt.","tips":"darbs","steidzami":true,"nr":"14","vards":"Andris","kas":"Auto grāvī pie Ādažiem","vieta":[73,17,"Ādaži"],"atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kas noticis?"],["z","Labvakar, es ieslīdēju grāvī. Vajag evakuatoru."],["a","Vai visi ir sveiki?"],["z","Jā, visi kārtībā."],["a","Kur tieši Jūs atrodaties?"],["z","Uz Tallinas šosejas, tūlīt aiz Ādažiem, Rīgas virzienā."],["a","Kas tas par auto, un kurp to vest?"],["z","Volvo V60. Uz servisu Bauskas ielā."],["a","Pierakstīju. Šoferis Jums tūlīt atzvanīs."]],"lauki":[["Kas noticis","Ieslīdējis grāvī",1],["Cietušie","Nav",3],["Kur","Tallinas šoseja aiz Ādažiem, Rīgas virzienā",5],["Auto","Volvo V60",7],["Kurp vest","Serviss Bauskas ielā",7]],"sms":"STEIDZAMI. Auto grāvī, cietušo nav. Tallinas šoseja aiz Ādažiem, Rīgas virzienā. Volvo V60, vest uz servisu Bauskas ielā."},{"laiks":"05:40","kapec":"Jūs gulējāt.","tips":"darbs","valoda":"ru","nr":"62","vards":"Sergejs","kas":"Busiņš neiedarbojas","vieta":[66,47,"Dzelzavas iela"],"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Здравствуйте, по-русски можно?","Labdien, vai var krieviski?"],["a","Да, конечно. Что случилось?","Jā, protams. Kas noticis?"],["z","Не заводится бусик, стою на парковке на Дзелзавас.","Neiedarbojas busiņš, stāvu stāvvietā Dzelzavas ielā."],["a","Какая машина и куда её отвезти?","Kas par auto, un kurp to vest?"],["z","Форд Транзит, в сервис на Краста.","Ford Transit, uz servisu Krasta ielā."],["a","Записано. Водитель вам перезвонит.","Pierakstīts. Šoferis Jums atzvanīs."]],"lauki":[["Kas noticis","Busiņš neiedarbojas",3],["Kur","Stāvvieta Dzelzavas ielā",3],["Auto","Ford Transit",5],["Kurp vest","Serviss Krasta ielā",5]],"sms":"Busiņš neiedarbojas. Stāvvieta Dzelzavas ielā. Ford Transit, vest uz servisu Krasta ielā. Runā krieviski."},{"laiks":"08:55","kapec":"Jūs bijāt ceļā.","tips":"darbs","birka":"Partneris","nr":"30","vards":"Auto noma","kas":"Nomas auto jāpārved","vieta":[25,60,"Lidosta"],"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Sveiki, zvanu no auto nomas. Jāpārved auto no lidostas uz Imantu."],["a","Skaidrs. Kad tas jāizdara?"],["z","Šodien līdz trijiem. Atslēgas ir pie administratora."],["a","Pierakstīju un nododu šoferim."]],"lauki":[["Uzdevums","Pārvest nomas auto",1],["No kurienes","Lidosta",1],["Kurp","Imanta",1],["Līdz","Šodien 15:00",3],["Atslēgas","Pie administratora",3]],"sms":"Partneris, auto noma. Pārvest auto no lidostas uz Imantu līdz 15:00. Atslēgas pie administratora."},{"laiks":"11:20","kapec":"Jūs kravājāt auto.","tips":"jautajums","nr":"08","vards":"Ilze","kas":"Jautā cenu līdz Jelgavai","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Cik maksātu aizvest auto no Rīgas uz Jelgavu?"],["a","Cena ir atkarīga no attāluma un auto, tāpēc precīzu summu pateiks šoferis. Kas Jums par auto?"],["z","Opel Astra, tā ripo, bet neiedarbojas."],["a","Paldies. Lūgšu, lai Jums atzvana ar cenu."]],"lauki":[["Jautājums","Cena no Rīgas līdz Jelgavai",1],["Auto","Opel Astra, ripo",3]],"sms":"Jautā cenu no Rīgas līdz Jelgavai. Opel Astra, ripo, bet neiedarbojas. Gaida zvanu ar cenu."},{"laiks":"14:05","kapec":"Jūs bijāt ceļā.","tips":"nezina","nr":"77","vards":"Māris","kas":"Vai pārvedat laivas?","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Vai jūs varat pārvest arī laivu? Kādi seši metri."],["a","To es droši nezinu, tāpēc nesolīšu. Pajautāšu īpašniekam, un viņš Jums atzvanīs. Kad Jums ir ērti?"],["z","Pēc četriem."],["a","Labi, nodošu, ka pēc četriem."]],"lauki":[["Jautājums","Vai pārved sešu metru laivu",1],["Kad zvanīt","Pēc 16:00",3]],"sms":"Jautājums Jums: vai pārvedam laivu, ap 6 m? Asistents neko nesolīja. Atzvanīt pēc 16:00."},{"laiks":"17:35","kapec":"Jūs kravājāt auto.","tips":"darbs","nr":"51","vards":"Kristīne","kas":"Pārsprāgusi riepa, nav rezerves","vieta":[46,80,"Ziepniekkalns"],"runa":[["a","Labdien, {V}, runā MI asistents. Kas noticis?"],["z","Man pārsprāga riepa, un rezerves nav."],["a","Vai esat drošā vietā, un kur tieši?"],["z","Jā, degvielas stacijā Ziepniekkalnā, Valdeķu ielā."],["a","Kas par auto, un kurp to vest?"],["z","Mazda CX-5, uz tuvāko riepu servisu."],["a","Pierakstīju. Šoferis Jums atzvanīs."]],"lauki":[["Kas noticis","Pārsprāgusi riepa, nav rezerves",1],["Kur","Degvielas stacija Valdeķu ielā",3],["Auto","Mazda CX-5",5],["Kurp vest","Tuvākais riepu serviss",5]],"sms":"Pārsprāgusi riepa, nav rezerves. Degvielas stacija Valdeķu ielā, Ziepniekkalnā. Mazda CX-5, vest uz tuvāko riepu servisu."},{"laiks":"22:48","kapec":"Jūs bijāt mājās.","tips":"darbs","nr":"19","vards":"Toms","kas":"Izlādējies akumulators","vieta":[41,42,"Ķīpsala"],"atzvanit":true,"runa":[["a","Labvakar, {V}, runā MI asistents. Kas noticis?"],["z","Auto neiedarbojas, laikam akumulators."],["a","Kur Jūs atrodaties?"],["z","Ķīpsalā, stāvlaukumā pie peldbaseina."],["a","Kas par auto?"],["z","Škoda Octavia."],["a","Paldies, nododu šoferim. Viņš Jums atzvanīs."]],"lauki":[["Kas noticis","Neiedarbojas, iespējams, akumulators",1],["Kur","Ķīpsala, stāvlaukums pie peldbaseina",3],["Auto","Škoda Octavia",5]],"sms":"Auto neiedarbojas, iespējams, akumulators. Ķīpsala, stāvlaukums pie peldbaseina. Škoda Octavia."}],"asistents":{"sveiciens":"Labdien, {V}, runā MI asistents. Kā varu palīdzēt?","komanda":["Andris","Mārtiņš"],"tagad":"17:52","cenas":[["Izsaukums Rīgā",60],["Kilometrs ārpus Rīgas",1.2],["Izvilkšana no grāvja",90],["Akumulatora iedarbināšana",35],["Riteņa nomaiņa uz ceļa",40]],"atbildes":[["Cik ātri atbrauksiet?","Atbrauksim, cik ātri vien iespējams. Precīzu laiku pateiks šoferis, kad atzvanīs."],["Vai var maksāt ar karti?","Jā, pie šofera var maksāt ar karti vai skaidrā naudā."],["Vai pārvedat motociklus?","Jā, motociklus pārvedam."],["Vai varat izrakstīt rēķinu uzņēmumam?","Jā, rēķinu uzņēmumam varam izrakstīt."],["Kur Jūs strādājat?","Strādājam Rīgā un Pierīgā, un braucam arī tālāk pa Latviju."]],"laiks":[["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"],["00:00","24:00"]],"jauta":[["Kas noticis",1],["Kur atrodas auto",1],["Kāds auto",1],["Vai riteņi griežas",1],["Kurp vest",1],["Auto numurs",0]],"steidzami":["avārija","grāvī","uz šosejas","bērns mašīnā"],"nedrikst":["Nesolīt precīzu ierašanās laiku","Nesaukt atlaides"],"maci":["Akumulatora iedarbināšana tagad 40 €","24. decembrī strādājam līdz 14:00","Smagās mašīnas nepārvedam"],"testi":["Cik maksā iedarbināt akumulatoru?","Vai pārvedat laivas?","Vai var maksāt ar karti?"],"jautPanelim":"Kas zvanīja par laivu?","atbildeNezina":"Jā, laivas līdz 7 metriem pārvedam. Cenu pateiks šoferis.","testNezina":"Vai pārvedat laivas?","sakums":{"0":"gatavs","1":"gatavs","2":"planots|Šodien|15:00|Mārtiņš"},"nedela":[3,2,1,1,0,2,2,4,6,5,4,5,3,4,4,5,7,9,8,6,5,4,4,3],"nedelaDarbi":58,"vakar":[{"laiks":"19:20","tips":"darbs","nr":"47","vards":"Raimonds","kas":"Auto no Olaines uz Rīgu","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Vajag aizvest auto no Olaines uz servisu Rīgā."],["a","Kāds auto, un vai riteņi griežas?"],["z","Volkswagen Passat, griežas."],["a","Paldies, nododu šoferim."]],"lauki":[["Uzdevums","No Olaines uz servisu Rīgā",1],["Auto","Volkswagen Passat, riteņi griežas",3]],"sms":"No Olaines uz servisu Rīgā. Volkswagen Passat, riteņi griežas."}]}},{"id":"autoserviss","nozare":"Autoserviss","nosaukums":"Klusais Motors","krasa":"#5EC8F2","darbaCena":120,"darbs":["darbs","darbi"],"zvani":[{"laiks":"07:20","kapec":"Serviss vēl slēgts.","tips":"darbs","nr":"23","vards":"Jānis","kas":"Čīkst bremzes","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Man čīkst bremzes, gribētu pierakstīties."],["a","Kas Jums par auto?"],["z","Toyota Corolla, divtūkstoš astoņpadsmitais."],["a","Kad Jums būtu ērti?"],["z","Otrdien no rīta."],["a","Pierakstīju Jūsu vēlmi. Meistars atzvanīs un apstiprinās laiku."]],"lauki":[["Problēma","Čīkst bremzes",1],["Auto","Toyota Corolla, 2018",3],["Vēlamais laiks","Otrdien no rīta",5]],"sms":"Čīkst bremzes. Toyota Corolla, 2018. Vēlas otrdien no rīta. Jāapstiprina laiks."},{"laiks":"10:15","kapec":"Rokas eļļā.","tips":"nezina","nr":"88","vards":"Gatis","kas":"Vai BMW ir gatavs?","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Gribēju zināt, vai mans BMW jau ir gatavs."],["a","Remonta gaitu es neredzu, tāpēc neminēšu. Pajautāšu meistaram, un viņš Jums atzvanīs. Uz kāda vārda ir auto?"],["z","Gatis, pelēks BMW X3."],["a","Paldies, nodošu."]],"lauki":[["Jautājums","Vai auto ir gatavs",1],["Auto","Pelēks BMW X3",3],["Vārds","Gatis",3]],"sms":"Jautājums Jums: vai pelēkais BMW X3 (Gatis) ir gatavs? Klients gaida atbildi."},{"laiks":"12:40","kapec":"Pusdienlaiks.","tips":"darbs","valoda":"ru","nr":"35","vards":"Oļegs","kas":"Eļļas maiņa","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Здравствуйте, нужно поменять масло.","Labdien, vajag nomainīt eļļu."],["a","Хорошо. Какая у вас машина?","Labi. Kāds Jums ir auto?"],["z","Ауди А6, дизель, два литра.","Audi A6, dīzelis, divi litri."],["a","Когда вам удобно?","Kad Jums ir ērti?"],["z","В пятницу после обеда.","Piektdien pēcpusdienā."],["a","Записано. Мастер подтвердит время.","Pierakstīts. Meistars apstiprinās laiku."]],"lauki":[["Darbs","Eļļas maiņa",1],["Auto","Audi A6, dīzelis, 2.0",3],["Vēlamais laiks","Piektdien pēcpusdienā",5]],"sms":"Eļļas maiņa. Audi A6, dīzelis 2.0. Vēlas piektdien pēcpusdienā. Runā krieviski."},{"laiks":"15:05","kapec":"Jūs bijāt zem auto.","tips":"darbs","steidzami":true,"nr":"41","vards":"Laura","kas":"Deg sarkanā eļļas lampiņa","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Man iedegās sarkana eļļas lampiņa. Vai drīkstu braukt?"],["a","Lūdzu, apstājieties drošā vietā un izslēdziet motoru. Kur Jūs esat?"],["z","Apstājos pie veikala Brīvības gatvē."],["a","Kas Jums par auto?"],["z","Peugeot 308."],["a","Paldies. Nododu meistaram kā steidzamu, viņš Jums atzvanīs."]],"lauki":[["Problēma","Sarkana eļļas lampiņa",1],["Kur","Pie veikala Brīvības gatvē",3],["Auto","Peugeot 308",5],["Motors","Lūgts izslēgt",2]],"sms":"STEIDZAMI. Deg sarkanā eļļas lampiņa. Peugeot 308, stāv pie veikala Brīvības gatvē. Lūgts izslēgt motoru."},{"laiks":"18:50","kapec":"Serviss jau slēgts.","tips":"darbs","nr":"06","vards":"Edgars","kas":"Pārbaude pirms apskates","runa":[["a","Labvakar, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Man drīz tehniskā apskate, gribu, lai pirms tam pārbauda ritošo daļu."],["a","Kas par auto, un līdz kuram datumam?"],["z","Volkswagen Golf, līdz nākamās nedēļas beigām."],["a","Pierakstīju. Meistars rīt atzvanīs ar laiku."]],"lauki":[["Darbs","Ritošās daļas pārbaude pirms apskates",1],["Auto","Volkswagen Golf",3],["Līdz","Nākamās nedēļas beigām",3]],"sms":"Ritošās daļas pārbaude pirms tehniskās apskates. Volkswagen Golf, līdz nākamās nedēļas beigām."},{"laiks":"21:30","kapec":"Jūs bijāt mājās.","tips":"jautajums","nr":"72","vards":"Zane","kas":"Jautā diagnostikas cenu","atzvanit":true,"runa":[["a","Labvakar, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Cik maksā datordiagnostika?"],["a","Datordiagnostika maksā 30 €. Galīgo cenu apstiprinās meistars. Kas Jums par auto?"],["z","Nissan Qashqai, deg motora lampiņa."],["a","Paldies. Meistars Jums rīt atzvanīs."]],"lauki":[["Jautājums","Datordiagnostikas cena",1],["Auto","Nissan Qashqai, deg motora lampiņa",3]],"sms":"Jautā datordiagnostikas cenu. Nissan Qashqai, deg motora lampiņa. Atzvanīt rīt."}],"asistents":{"sveiciens":"Labdien, {V}, runā MI asistents. Kā varu palīdzēt?","komanda":["Juris","Kaspars"],"tagad":"19:10","cenas":[["Riepu maiņa",40],["Eļļas maiņa",35],["Datordiagnostika",30],["Bremžu kluču maiņa",50],["Ritošās daļas pārbaude",20]],"atbildes":[["Vai var atstāt auto uz nakti?","Jā, auto var atstāt pie mums stāvvietā, atslēgas iemet pastkastē pie durvīm."],["Vai var maksāt ar karti?","Jā, var maksāt ar karti, skaidrā naudā vai ar pārskaitījumu."],["Vai dodat garantiju?","Jā, darbam dodam garantiju. Termiņu pateiks meistars, jo tas atkarīgs no darba."],["Vai varu atvest savas detaļas?","Jā, varat atvest savas detaļas, bet garantija tad ir tikai darbam."],["Kur Jūs atrodaties?","Esam Rīgā, Pļavniekos. Precīzu adresi nosūtīsim īsziņā."]],"laiks":[["08:00","18:00"],["08:00","18:00"],["08:00","18:00"],["08:00","18:00"],["08:00","18:00"],["09:00","14:00"],null],"jauta":[["Kas jādara",1],["Kāds auto",1],["Izlaiduma gads",1],["Kad ērti atbraukt",1],["Auto numurs",0]],"steidzami":["sarkana lampiņa","nestrādā bremzes","dūmi"],"nedrikst":["Nesolīt, kad auto būs gatavs","Nesaukt remonta cenu, pirms meistars redzējis auto"],"maci":["Riepu maiņa tagad 45 €","24. decembrī strādājam līdz 14:00","Kondicionierus vairs neuzpildām"],"testi":["Cik maksā nomainīt riepas?","Vai sestdien strādājat?","Vai var maksāt ar karti?"],"jautPanelim":"Kas zvanīja par BMW?","atbildeNezina":"Kad auto būs gatavs, nosūtīsim īsziņu. Ja vajag zināt ātrāk, meistars atzvanīs stundas laikā.","testNezina":"Vai mans auto ir gatavs?","sakums":{"0":"planots|Otrdien|09:00|Juris","2":"planots|Piektdien|14:30|Kaspars"},"nedela":[0,0,0,0,0,0,1,4,7,6,5,4,6,4,3,5,6,8,7,4,2,2,1,0],"nedelaDarbi":41,"vakar":[{"laiks":"18:35","tips":"darbs","nr":"64","vards":"Ints","kas":"Ziemas riepu uzlikšana","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Gribu pierakstīties uz riepu maiņu."],["a","Kāds auto, un kad Jums ērti?"],["z","Volvo V70, šonedēļ no rīta."],["a","Paldies, meistars apstiprinās laiku."]],"lauki":[["Darbs","Riepu maiņa",1],["Auto","Volvo V70",3],["Vēlamais laiks","Šonedēļ no rīta",3]],"sms":"Riepu maiņa. Volvo V70, vēlas šonedēļ no rīta."}]}},{"id":"frizetava","nozare":"Frizētava","nosaukums":"Salons Sprogas","krasa":"#FF9E8A","darbaCena":45,"darbs":["pieraksts","pieraksti"],"zvani":[{"laiks":"07:10","kapec":"Salons vēl slēgts.","tips":"jautajums","birka":"Atteikums","nr":"44","vards":"Inese","kas":"Šodien 10:00 atbrīvojas","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Labrīt, man šodien desmitos ir pieraksts, bet netikšu."],["a","Paldies, ka pateicāt. Uz kāda vārda pieraksts?"],["z","Inese. Varētu nākamnedēļ, trešdien."],["a","Nodošu. Salons Jums apstiprinās jauno laiku."]],"lauki":[["Atceļ","Šodien 10:00",1],["Vārds","Inese",3],["Jaunais laiks","Nākamnedēļ, trešdien",3]],"sms":"Inese šodien 10:00 netiks, laiks atbrīvojas. Vēlas nākamnedēļ, trešdien."},{"laiks":"09:40","kapec":"Rokas matos.","tips":"darbs","nr":"12","vards":"Elīna","kas":"Griezums un krāsošana","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Gribu pierakstīties uz griezumu un krāsošanu."],["a","Cik gari ir Jūsu mati, un kad Jums ērti?"],["z","Līdz pleciem. Ceturtdien pēc pieciem."],["a","Pierakstīju vēlmi. Salons apstiprinās laiku."]],"lauki":[["Pakalpojums","Griezums un krāsošana",1],["Matu garums","Līdz pleciem",3],["Vēlamais laiks","Ceturtdien pēc 17:00",3]],"sms":"Griezums un krāsošana, mati līdz pleciem. Vēlas ceturtdien pēc 17:00. Jāapstiprina."},{"laiks":"11:55","kapec":"Jūs žāvējāt matus.","tips":"darbs","valoda":"ru","nr":"65","vards":"Marina","kas":"Bērna griezums","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Здравствуйте, хочу записать сына на стрижку.","Labdien, gribu pierakstīt dēlu uz griezumu."],["a","Конечно. Сколько ему лет?","Protams. Cik viņam gadu?"],["z","Шесть.","Seši."],["a","Когда вам удобно?","Kad Jums ir ērti?"],["z","В субботу утром.","Sestdien no rīta."],["a","Записано. Салон подтвердит время.","Pierakstīts. Salons apstiprinās laiku."]],"lauki":[["Pakalpojums","Bērna griezums",1],["Vecums","6 gadi",3],["Vēlamais laiks","Sestdien no rīta",5]],"sms":"Bērna griezums, zēns, 6 gadi. Vēlas sestdien no rīta. Runā krieviski."},{"laiks":"13:30","kapec":"Rokas matos.","tips":"nezina","nr":"90","vards":"Dace","kas":"Alerģija pret krāsu","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Man ir alerģija pret matu krāsu. Vai jums ir kāda, kas derētu?"],["a","Par alerģiju es neminēšu, uz to jāatbild meistarei. Kad viņa var Jums atzvanīt?"],["z","Šodien līdz sešiem."],["a","Labi, nodošu tieši tā."]],"lauki":[["Jautājums","Krāsa klientei ar alerģiju",1],["Kad zvanīt","Šodien līdz 18:00",3]],"sms":"Jautājums Jums: klientei alerģija pret matu krāsu, vai ir piemērota? Asistents neko neieteica. Atzvanīt līdz 18:00."},{"laiks":"16:20","kapec":"Jūs griezāt matus.","tips":"darbs","steidzami":true,"nr":"27","vards":"Anete","kas":"Kāzu frizūra rīt no rīta","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Man rīt kāzas, un mana friziere saslima!"],["a","Saprotu, tas ir steidzami. Cikos frizūrai jābūt gatavai?"],["z","Vienpadsmitos. Mati gari, gribu saspraustus augšā."],["a","Pierakstīju. Nododu kā steidzamu, salons Jums atzvanīs."]],"lauki":[["Pakalpojums","Kāzu frizūra, sasprausti mati",3],["Gatava līdz","Rīt 11:00",3],["Matu garums","Gari",3]],"sms":"STEIDZAMI. Kāzu frizūra rīt, gatava līdz 11:00. Gari mati, sasprausti augšā. Viņas friziere saslima."},{"laiks":"20:45","kapec":"Salons jau slēgts.","tips":"darbs","nr":"53","vards":"Rihards","kas":"Vīriešu griezums","runa":[["a","Labvakar, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Vajag vīriešu griezumu, ja var, sestdien."],["a","No rīta vai pēcpusdienā?"],["z","Ap diviem."],["a","Pierakstīju. Salons rīt apstiprinās laiku."]],"lauki":[["Pakalpojums","Vīriešu griezums",1],["Vēlamais laiks","Sestdien ap 14:00",3]],"sms":"Vīriešu griezums. Vēlas sestdien ap 14:00. Jāapstiprina."}],"asistents":{"sveiciens":"Labdien, {V}, runā MI asistents. Kā varu palīdzēt?","komanda":["Santa","Kristīne"],"tagad":"17:05","cenas":[["Sieviešu griezums",30],["Vīriešu griezums",20],["Bērna griezums",15],["Matu krāsošana",60],["Kāzu frizūra",70]],"atbildes":[["Vai var nākt bez pieraksta?","Labāk pierakstīties. Bez pieraksta pieņemam, ja kāds laiks ir brīvs."],["Vai var maksāt ar karti?","Jā, var maksāt ar karti vai skaidrā naudā."],["Vai pārdodat dāvanu kartes?","Jā, dāvanu karti var iegādāties salonā."],["Kā atcelt vizīti?","Pasakiet man vārdu un laiku, un es nodošu salonam, ka netiksiet."],["Kur Jūs atrodaties?","Esam Rīgas centrā. Precīzu adresi nosūtīsim īsziņā."]],"laiks":[["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","16:00"],null],"jauta":[["Kāds pakalpojums",1],["Matu garums",1],["Vēlamais laiks",1],["Pie kuras frizieres",1],["Vai ir alerģijas",0]],"steidzami":["kāzas","izlaidums","šodien pat"],"nedrikst":["Neapstiprināt laiku, to dara salons","Neieteikt krāsu cilvēkiem ar alerģiju"],"maci":["Vīriešu griezums tagad 25 €","24. decembrī strādājam līdz 14:00","Matu pieaudzēšanu nepiedāvājam"],"testi":["Cik maksā vīriešu griezums?","Vai svētdien strādājat?","Vai Jums ir dāvanu kartes?"],"jautPanelim":"Kas zvanīja par kāzām?","atbildeNezina":"Mums ir krāsa bez amonjaka, bet pirms krāsošanas vienmēr uztaisām ādas testu. Friziere atzvanīs un pastāstīs.","testNezina":"Vai ir krāsa, ja man alerģija?","sakums":{"1":"planots|Ceturtdien|17:30|Santa","2":"planots|Sestdien|10:30|Kristīne"},"nedela":[0,0,0,0,0,0,0,2,4,6,7,6,5,6,5,6,7,6,5,6,5,3,1,0],"nedelaDarbi":47,"vakar":[{"laiks":"20:10","tips":"darbs","nr":"58","vards":"Agnese","kas":"Matu krāsošana","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Gribu pierakstīties uz krāsošanu."],["a","Cik gari ir mati, un kad Jums ērti?"],["z","Gari, jebkurā vakarā."],["a","Paldies, salons apstiprinās laiku."]],"lauki":[["Pakalpojums","Matu krāsošana",1],["Matu garums","Gari",3],["Vēlamais laiks","Jebkurā vakarā",3]],"sms":"Matu krāsošana, gari mati. Der jebkurš vakars."}]}},{"id":"santehnikis","nozare":"Santehniķis","nosaukums":"Sausā Grīda","krasa":"#4FD6B0","darbaCena":90,"darbs":["darbs","darbi"],"zvani":[{"laiks":"02:35","kapec":"Jūs gulējāt.","tips":"darbs","steidzami":true,"nr":"38","vards":"Valdis","kas":"Pārplīsusi caurule","vieta":[74,43,"Purvciems"],"atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kas noticis?"],["z","Pārplīsa caurule vannasistabā, ūdens līst pa grīdu!"],["a","Vai varat aizgriezt galveno krānu? Dzīvoklī tas parasti ir pie stāvvada, aiz lūciņas."],["z","Pagaidiet. Jā, aizgriezu, vairs netek."],["a","Ļoti labi. Kāda ir adrese?"],["z","Purvciems, Dzelzavas iela, trešais stāvs."],["a","Nododu meistaram kā steidzamu. Viņš Jums atzvanīs."]],"lauki":[["Kas noticis","Pārplīsusi caurule vannasistabā",1],["Ūdens","Aizgriezts, vairs netek",3],["Kur","Purvciems, Dzelzavas iela, 3. stāvs",5]],"sms":"STEIDZAMI. Pārplīsusi caurule vannasistabā, ūdens aizgriezts. Purvciems, Dzelzavas iela, 3. stāvs."},{"laiks":"08:20","kapec":"Jūs bijāt ceļā.","tips":"darbs","nr":"11","vards":"Līga","kas":"Boileris nesilda","vieta":[20,52,"Imanta"],"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Boileris vairs nesilda ūdeni."],["a","Cik liels boileris, un cik tas vecs?"],["z","Astoņdesmit litri, kādi septiņi gadi."],["a","Kur tas atrodas, un kad varam braukt?"],["z","Imantā, Kurzemes prospektā. Esmu mājās visu dienu."],["a","Pierakstīju. Meistars Jums atzvanīs."]],"lauki":[["Kas noticis","Boileris nesilda",1],["Boileris","80 litri, ap 7 gadiem",3],["Kur","Imanta, Kurzemes prospekts",5],["Kad","Mājās visu dienu",5]],"sms":"Boileris nesilda. 80 litri, ap 7 gadiem. Imanta, Kurzemes prospekts. Mājās visu dienu."},{"laiks":"10:50","kapec":"Rokas zem izlietnes.","tips":"darbs","valoda":"ru","nr":"59","vards":"Nataļja","kas":"Aizsērējusi virtuve","vieta":[66,80,"Ķengarags"],"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Здравствуйте, на кухне засор, вода не уходит.","Labdien, virtuvē aizsērējums, ūdens nenotek."],["a","Понятно. Какой адрес?","Skaidrs. Kāda ir adrese?"],["z","Кенгарагс, улица Маскавас, пятый этаж.","Ķengarags, Maskavas iela, piektais stāvs."],["a","Когда вы дома?","Kad esat mājās?"],["z","Сегодня после шести.","Šodien pēc sešiem."],["a","Записано. Мастер вам перезвонит.","Pierakstīts. Meistars Jums atzvanīs."]],"lauki":[["Kas noticis","Aizsērējusi virtuves izlietne",1],["Kur","Ķengarags, Maskavas iela, 5. stāvs",3],["Kad","Šodien pēc 18:00",5]],"sms":"Aizsērējusi virtuves izlietne. Ķengarags, Maskavas iela, 5. stāvs. Mājās šodien pēc 18:00. Runā krieviski."},{"laiks":"13:15","kapec":"Jūs urbāt sienu.","tips":"jautajums","nr":"83","vards":"Pēteris","kas":"Vannasistabas remonta tāme","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Cik maksātu nomainīt visas caurules vannasistabā?"],["a","Cenu meistars nosaka pēc apskates. Cik liela ir vannasistaba?"],["z","Kādi četri kvadrātmetri, Teikā."],["a","Paldies. Meistars atzvanīs un sarunās apskati."]],"lauki":[["Jautājums","Cauruļu maiņa vannasistabā",1],["Platība","Ap 4 m², Teika",3]],"sms":"Tāme cauruļu maiņai vannasistabā, ap 4 m², Teika. Jāsarunā apskate."},{"laiks":"15:40","kapec":"Jūs bijāt ceļā.","tips":"nezina","nr":"70","vards":"Aivars","kas":"Vai uzstādāt gāzes katlus?","atzvanit":true,"runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Vai jūs uzstādāt arī gāzes katlus?"],["a","To es droši nezinu, tāpēc nesolīšu. Pajautāšu meistaram. Kad viņš var Jums atzvanīt?"],["z","Rīt no rīta."],["a","Labi, nodošu."]],"lauki":[["Jautājums","Gāzes katla uzstādīšana",1],["Kad zvanīt","Rīt no rīta",3]],"sms":"Jautājums Jums: vai uzstādām gāzes katlus? Asistents neko nesolīja. Atzvanīt rīt no rīta."},{"laiks":"19:10","kapec":"Jūs vakariņojāt.","tips":"darbs","nr":"25","vards":"Sandra","kas":"Tek tualetes pods","vieta":[36,68,"Āgenskalns"],"runa":[["a","Labvakar, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Visu laiku tek ūdens tualetes podā."],["a","Skaidrs. Kur Jūs atrodaties?"],["z","Āgenskalnā, pie tirgus."],["a","Kad varat uzņemt meistaru?"],["z","Rīt pēc desmitiem."],["a","Pierakstīju. Meistars Jums atzvanīs."]],"lauki":[["Kas noticis","Nepārtraukti tek tualetes pods",1],["Kur","Āgenskalns, pie tirgus",3],["Kad","Rīt pēc 10:00",5]],"sms":"Nepārtraukti tek tualetes pods. Āgenskalns, pie tirgus. Rīt pēc 10:00."}],"asistents":{"sveiciens":"Labdien, {V}, runā MI asistents. Kā varu palīdzēt?","komanda":["Aigars","Edvīns"],"tagad":"16:20","cenas":[["Izsaukums Rīgā",35],["Darba stunda",40],["Izlietnes tīrīšana",45],["Boilera nomaiņa",90],["Jaucējkrāna nomaiņa",40]],"atbildes":[["Vai braucat brīvdienās?","Avārijās braucam arī brīvdienās. Pārējos darbus plānojam darba dienās."],["Vai var maksāt ar karti?","Jā, pie meistara var maksāt ar karti vai skaidrā naudā."],["Vai dodat garantiju?","Jā, darbam dodam garantiju. Termiņu pateiks meistars."],["Vai paši atvedat materiālus?","Jā, meistars materiālus var atvest līdzi, tos rēķinam atsevišķi."],["Kur Jūs strādājat?","Strādājam Rīgā un Pierīgā."]],"laiks":[["08:00","19:00"],["08:00","19:00"],["08:00","19:00"],["08:00","19:00"],["08:00","19:00"],null,null],"jauta":[["Kas noticis",1],["Vai ūdens aizgriezts",1],["Adrese un stāvs",1],["Kad kāds ir mājās",1],["Durvju kods",0]],"steidzami":["plūst ūdens","pārplīsusi caurule","appludina kaimiņus"],"nedrikst":["Nesolīt precīzu ierašanās laiku","Nedot padomus par gāzi"],"maci":["Izlietnes tīrīšana tagad 50 €","24. decembrī strādājam līdz 14:00","Skursteņus netīrām"],"testi":["Cik maksā iztīrīt izlietni?","Vai sestdien strādājat?","Vai var maksāt ar karti?"],"jautPanelim":"Kas zvanīja par boileri?","atbildeNezina":"Gāzes katlus neuzstādām. Tam vajag sertificētu gāzes meistaru.","testNezina":"Vai uzstādāt gāzes katlus?","sakums":{"0":"gatavs","1":"planots|Šodien|17:30|Aigars"},"nedela":[1,0,1,0,0,1,2,5,7,6,5,5,4,4,5,5,6,8,8,7,5,3,2,1],"nedelaDarbi":44,"vakar":[{"laiks":"20:40","tips":"darbs","nr":"29","vards":"Ivars","kas":"Pil jaucējkrāns","runa":[["a","Labdien, {V}, runā MI asistents. Kā varu palīdzēt?"],["z","Virtuvē pil krāns, vajag nomainīt."],["a","Kur Jūs atrodaties, un kad esat mājās?"],["z","Zolitūdē, vakaros pēc sešiem."],["a","Paldies, meistars atzvanīs."]],"lauki":[["Kas noticis","Pil virtuves jaucējkrāns",1],["Kur","Zolitūde",3],["Kad","Vakaros pēc 18:00",3]],"sms":"Pil virtuves jaucējkrāns, jānomaina. Zolitūde, mājās vakaros pēc 18:00."}]}}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],J=JSON.stringify,cl=o=>JSON.parse(J(o));
+const e=s=>String(s??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const eur=n=>n.toLocaleString('lv-LV',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:n>=10000})+'\u00a0€';
+const pl=(n,a,b)=>n%10===1&&n%100!==11?a:b;
+const cap=s=>s?s[0].toLocaleUpperCase('lv')+s.slice(1):s;
+const sent=s=>{s=cap(s.trim());return /[.!?]$/.test(s)?s:s+'.'};
+const DN=['Pirmdiena','Otrdiena','Trešdiena','Ceturtdiena','Piektdiena','Sestdiena','Svētdiena'],DL=['Pirmdien','Otrdien','Trešdien','Ceturtdien','Piektdien','Sestdien','Svētdien'];
+const I={sod:'<path d="M4 11.500 12 5l8 6.500V20H4z"/><path d="M10 20v-5h4v5"/>',zv:'<path d="M6.500 3.500h3l1.500 4-2 1.600a12 12 0 0 0 5.900 5.900l1.600-2 4 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/>',dar:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="m3 6 .9 1L5.500 5M3 12l.9 1 1.600-2M3 18l.9 1 1.600-2"/>',as:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1zM19 19c0 1.500-2 2.500-5 2.500"/>',par:'<path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/>',iest:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.800"/><circle cx="8" cy="17" r="2.800"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',back:'<path d="M15 5l-7 7 7 7"/>',cal:'<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/>',up:'<path d="M9 5l7 7-7 7"/>',play:'<path d="M8 5v14l11-7z"/>',moon:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>',sun:'<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>',mes:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4 3.600-6 7.500-6s6.900 2 7.500 6"/>',mas:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/>',mbr:'<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const NAV=[['sod','Šodien'],['zv','Zvani'],['dar','Darbi'],['as','Asistents'],['par','Pārskats']];
+const KAS={evakuators:'šoferis',autoserviss:'meistars',frizetava:'salons',santehnikis:'meistars'};
+
+/* ---------- stāvoklis ---------- */
+const KEY='panelis-v3';let DB={k:ALL[0].id,per:{}};
+try{const d=window.parent===window&&JSON.parse(localStorage.getItem(KEY));if(d&&ALL.some(c=>c.id===d.k))DB=d}catch{}
+let C,S,U={v:'sod',sel:null,hit:null,fl:'visi',q:'',tab:'cenas',newId:null,h:null,foc:null,just:null,tabo:false},P=null,W=null,nid=Date.now();
+const id=()=>'n'+(nid++);
+const seed=c=>{const a=c.asistents;
+  const mk=(z,i,d)=>{const s=(d==='Šodien'&&a.sakums[i]||'').split('|');return{...cl(z),id:d[0]+i,d,kapec:undefined,back:d!=='Šodien'||s[0]==='gatavs',nez:false,note:'',job:z.tips==='darbs'?{st:d!=='Šodien'?'gatavs':s[0]||'jauns',kad:s[1]||'',laiks:s[2]||'',kas:s[3]||''}:null}};
+  return{nosaukums:c.nosaukums,krasa:c.krasa,cena:c.darbaCena,mode:'es',lidz:'',sek:20,log:[],chat:[],live:false,
+  sms:[{id:'s1',n:'Jūs',nr:'+371 2••• ••01',k:'visi',on:true,pan:true},{id:'s2',n:a.komanda[0],nr:'+371 2••• ••02',k:'steidz',on:true,pan:false}],
+  calls:[...c.zvani.slice(0,-1).map((z,i)=>mk(z,i,'Šodien')).reverse(),...a.vakar.map((z,i)=>mk(z,i,'Vakar'))],
+  know:{cenas:a.cenas.map((x,i)=>({id:'c'+i,n:x[0],c:x[1]})),atb:a.atbildes.map((x,i)=>({id:'a'+i,j:x[0],a:x[1]})),laiks:cl(a.laiks),izn:[],jauta:a.jauta.map(x=>({n:x[0],on:!!x[1]})),st:[...a.steidzami],ne:[...a.nedrikst],sv:a.sveiciens,balss:'v',val:{lv:true,ru:true,en:true}}}};
+const load=k=>{DB.k=k;C=ALL.find(c=>c.id===k);S=DB.per[k]||(DB.per[k]=seed(C))};
+const save=()=>{DB.per[DB.k]=S;if(window.parent===window)try{localStorage.setItem(KEY,J(DB))}catch{}};
+const A=()=>C.asistents,V=t=>String(t).replaceAll('{V}',S.nosaukums),kasa=()=>A().kas||KAS[C.id]||'meistars';
+const clock=()=>new Date().toLocaleTimeString('lv-LV',{hour:'2-digit',minute:'2-digit'});
+const commit=(w,fn,nm)=>{const snap=J(S.know);fn();S.log.unshift({id:id(),t:clock(),w,snap});S.log.length>30&&S.log.pop();U.newId=nm||null;save();render();toast(w,'undo')};
+const undo=()=>{const l=S.log.shift();if(!l)return;S.know=JSON.parse(l.snap);save();render();toast('Atsaukts: '+l.w)};
+
+/* ---------- valoda ---------- */
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const STOP=new Set('tagad cena cenas maksa maksas cik vai kas kad kur kurs kura kuri ir no par un ar uz pie lai jus jusu jums mums mes musu var varat varu varetu es man mans mana manu mani to tas ta pec lidz gan bet ja ne loti ludzu gribu gribetu vajag zvanija zvanit zvans zvani klients auto esat esam bus busiet klat tiek kadas kadi paradi atrodi mekle vel ari pats kads kada kadu tur te isti labdien sveiki paldies turpmak saki eiro eur'.split(' '));
+const GEN=['parved','uzstad','piedav','dar','tais','pardod','dod','nomain','samaks','izraks','atst','nak','brauc','strad','atved','iegad','izmaks','varesi'];
+const stem=w=>{const r=w.replace(/(ajiem|ajam|jiem|jam|jat|iem|ies|sanu|sana|sanas|anas|anu|ana|at|et|it|ot|am|em|im|as|es|is|us|os|ai|ei|ie|ij|a|e|i|u|o|s|m|t)$/,'');return(r.length>2?r:w).slice(0,6)};
+const st=s=>[...new Set(norm(s).split(' ').filter(w=>w.length>2&&!STOP.has(w)).map(stem))];
+const eq=(a,b)=>a===b||(Math.min(a.length,b.length)>3&&(a.startsWith(b)||b.startsWith(a)));
+const wt=w=>GEN.some(g=>eq(g,w)||g===w)?.4:1;
+const cover=(q,t)=>{const sum=x=>x.reduce((a,w)=>a+wt(w),0),h=q.filter(w=>t.some(x=>eq(w,x))),k=t.filter(w=>q.some(x=>eq(w,x)));return{q:q.length?sum(h)/sum(q):0,t:t.length?sum(k)/sum(t):0}};
+const best=(q,list,f)=>{let b=null;for(const x of list){const c=cover(q,st(f(x))),s=c.q+c.t;if(c.q&&(!b||s>b.s))b={x,s,...c}}return b};
+const hm=t=>t.replace(/^0(\d)/,'$1');
+const hours=()=>{const L=S.know.laiks;if(L.every(d=>d&&d[0]==='00:00'&&d[1]==='24:00'))return'Strādājam visu diennakti, arī brīvdienās.';
+  const g=[];L.forEach((d,i)=>{const k=J(d),l=g[g.length-1];l&&l.k===k?l.b=i:g.push({k,d,a:i,b:i})});
+  const nm=x=>x.a===0&&x.b===4?'darba dienās':x.a===5&&x.b===6?'brīvdienās':x.a===x.b?DL[x.a].toLowerCase()+'ās':DL[x.a].toLowerCase()+'ās līdz '+DL[x.b].toLowerCase()+'ām';
+  const on=g.filter(x=>x.d),off=g.filter(x=>!x.d);
+  return(on.length?cap(on.map(x=>`${nm(x)} strādājam no ${hm(x.d[0])} līdz ${hm(x.d[1])}`).join(', '))+'.':'')+(off.length?' '+cap(off.map(nm).join(' un '))+' nestrādājam.':'')};
+const sayPrice=x=>`${x.n} maksā ${eur(x.c)}. Galīgo cenu apstiprinās ${kasa()}.`;
+const reply=q=>{const n=norm(q),K=S.know,Q=st(q);
+  if(/[а-яё]/i.test(q))return{t:'Zvanā asistents atbild arī krieviski. Šajā demo rakstiet, lūdzu, latviski.'};
+  if(!Q.length&&/cena|maksa/.test(n)&&K.cenas.length)return{t:K.cenas.map((x,i)=>(i?x.n[0].toLowerCase()+x.n.slice(1):x.n)+' '+eur(x.c)).join(', ')+`. Galīgo cenu apstiprinās ${kasa()}.`,src:['cenas','Cenas']};
+  if(/robot|makslig|vai .*(cilveks|datori?s)/.test(n))return{t:'Es esmu MI asistents. Pieņemu zvanu, pierakstu visu svarīgo un nododu tālāk cilvēkam.',src:['sv','Sveiciens un balss']};
+  if(!Q.length&&/labdien|sveik|labrit|labvakar/.test(n))return{t:V(K.sv),src:['sv','Sveiciens un balss']};
+  const lg=/kriev/.test(n)?'ru':/angl/.test(n)?'en':'';if(lg&&/run|var|sarun|prot/.test(n))return K.val[lg]?{t:lg==='ru'?'Jā, varam runāt krieviski.':'Jā, varam runāt angliski.',src:['sv','Valodas']}:{t:'Atvainojiet, šajā valodā nerunāju. Pierakstīšu Jūsu numuru, un Jums atzvanīs.',src:['sv','Valodas']};
+  const iz=K.izn.find(x=>{const m=x.t.match(/\d{1,2}\./);if(m&&q.includes(m[0]))return true;const d=norm(x.t).match(/(pirmdien|otrdien|tresdien|ceturtdien|piektdien|sestdien|svetdien|rit|parit)/);return d&&n.includes(d[0])});
+  if(K.izn.length&&/svetk/.test(n))return{t:K.izn.map(x=>sent(x.t)).join(' '),src:['laiks','Darba laiks']};
+  const time=/strad|atvert|atversi|slegt|darba laik|cikos|brivdien|svetk|(pirm|otr|tres|ceturt|piekt|sest|svet)dien/.test(n);
+  if(S.mode==='br'&&time)return{t:'Šobrīd esam brīvdienā.'+(S.lidz?` Atkal strādājam no ${+S.lidz.slice(8)}.${S.lidz.slice(5,7)}.`:'')+' Pierakstīšu Jūsu zvanu, un Jums atzvanīs.',src:['laiks','Brīvdiena']};
+  if(iz&&time)return{t:sent(iz.t),src:['laiks','Darba laiks']};
+  const a=best(Q,K.atb,x=>x.j+(x.auto?' '+x.a.replace(/(^|\s)ne(?=\p{L}{4})/giu,'$1'):'')),pr=/maksa|cena|cik izmaks|cenas/.test(n),c=best(Q,K.cenas,x=>x.n);
+  if(a&&a.q>.9&&!pr)return{t:a.x.a,src:['atb',a.x.j,a.x.id]};
+  if(time){const d=DL.findIndex(x=>n.includes(norm(x))),h=d>=0?K.laiks[d]:null;
+    if(d>=0)return{t:h?(h[0]==='00:00'&&h[1]==='24:00'?`Jā, ${DL[d].toLowerCase()} strādājam visu diennakti.`:`Jā, ${DL[d].toLowerCase()} strādājam no ${hm(h[0])} līdz ${hm(h[1])}.`):`${DL[d]} nestrādājam. ${hours()}`,src:['laiks','Darba laiks']};
+    return{t:hours()+(K.izn[0]?' '+sent(K.izn[0].t):''),src:['laiks','Darba laiks']}}
+  if(c&&(pr?c.q>=.5:c.q>.7))return{t:sayPrice(c.x),src:['cenas',c.x.n,c.x.id]};
+  if(a&&a.q>(a.x.auto?.49:.55))return{t:a.x.a,src:['atb',a.x.j,a.x.id]};
+  if(/^kur\b/.test(n)&&Q.length<2){const k=K.atb.find(x=>/^kur\b/i.test(x.j));if(k)return{t:k.a,src:['atb',k.j,k.id]}}
+  const u=K.st.find(x=>{const k=cover(st(x),Q);return k.q>.6});
+  if(u)return{t:'Saprotu, tas ir steidzami. Pasakiet, lūdzu, kur Jūs atrodaties, un es uzreiz nododu ziņu.',src:['st','Steidzami: '+u]};
+  return{t:`To es droši nezinu, tāpēc nesolīšu. Nodošu Jūsu jautājumu, un ${kasa()==='salons'?'salons':kasa()} Jums atzvanīs.`,no:true}};
+
+const isAsk=t=>/\?\s*$/.test(t)||/^(kas|kurs|kura|kuri|kad|cik|kur|vai|paradi|atrodi|mekle)\b/.test(norm(t));
+const HAY=c=>[c.kas,c.vards,c.sms,...c.lauki.map(l=>l[1])].join(' ');
+const night=c=>{const h=parseInt(c.laiks);return h<8||h>=20};
+const ask=t=>{const n=norm(t),L=S.calls,td=L.filter(c=>c.d==='Šodien'),R=(txt,hits=[])=>({k:'ask',txt,hits});
+  if(/maksa\b|cena|strada|atvert/.test(n)||/^vai /.test(n)){go('as');chat(t);return null}
+  if(/nakt/.test(n)){const h=L.filter(night);return R(h.length?`Ārpus 8:00 līdz 20:00 ${pl(h.length,'bija','bija')} ${h.length} ${pl(h.length,'zvans','zvani')}.`:'Naktī neviens nezvanīja.',h)}
+  if(/steidz/.test(n)){const h=L.filter(c=>c.steidzami);return R(`${h.length} ${pl(h.length,'steidzams zvans','steidzami zvani')}.`,h)}
+  if(/atzvan|gaida/.test(n)){const h=L.filter(c=>c.atzvanit&&!c.back);return R(h.length?`Atzvanu gaida ${h.length} ${pl(h.length,'cilvēks','cilvēki')}.`:'Neviens negaida. Visiem ir atzvanīts.',h)}
+  if(/^cik/.test(n)&&/darb|izsaukum|pierakst/.test(n)){const h=td.filter(c=>c.job);return R(`Šodien ${h.length} ${pl(h.length,...C.darbs)}.`,h)}
+  if(/^cik/.test(n))return R(`Šodien asistents pieņēma ${td.length} ${pl(td.length,'zvanu','zvanus')}.`,td);
+  const Q=st(t),h=Q.length?L.map(c=>[cover(Q,st(HAY(c))).q,c]).filter(x=>x[0]>=.5).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):[];
+  return h.length?R(h.length===1?`${h[0].vards}, ${h[0].d.toLowerCase()} ${h[0].laiks}. ${sent(h[0].kas)}`:`Atradu ${h.length} ${pl(h.length,'zvanu','zvanus')}.`,h):R('Par to zvanos nekā nav. Pamēģiniet citu vārdu, piemēram, vārdu, ielu vai auto.')};
+const NEG=/(?:^| )(vairs ne\w*|ne\w+(?:dam|jam|nam|ram|vam|lam|sam|tam|zam|cam|kam|gam|bam|pam))(?= |$)/;
+const teach=t=>{t=t.trim();const n=norm(t),K=S.know;
+  const wd=DL.findIndex(d=>n.includes(norm(d)+'as'));
+  if(wd>=0&&!/€|eiro/.test(t)){const old=K.laiks[wd],T=[...t.matchAll(/(?:^|\s)(no|līdz)\s+(\d{1,2})(?:[:.](\d\d))?/gi)],g=k=>{const x=T.find(y=>y[1].toLowerCase()===k);return x&&x[2].padStart(2,'0')+':'+(x[3]||'00')};
+    const off=/nestrad|slegt|brivs/.test(n),h=off?null:T.length?[g('no')||old?.[0]||'09:00',g('līdz')||old?.[1]||'18:00']:undefined;
+    if(J(h)===J(old))return{k:'info',txt:`${DN[wd]} jau tāda ir. Nekas nav jāmaina.`};
+    if(h!==undefined&&(!h||h[0]<h[1])){const f=x=>x?`${hm(x[0])} līdz ${hm(x[1])}`:'slēgts',dd=DL[wd].toLowerCase();return{k:'t',g:'Mainīšu darba laiku',ch:`${DN[wd]} <s>${f(old)}</s> ${f(h)}`,say:h?`${DL[wd]} strādājam no ${hm(h[0])} līdz ${hm(h[1])}.`:`${DL[wd]} nestrādājam.`,w:`${DN[wd]}: ${f(h)}`,tab:'laiks',nm:'d'+wd,ap(){S.know.laiks[wd]=h}}}}
+  const m=t.match(/(\d+(?:[.,]\d{1,2})?)\s*(?:€|eiro|eur(?![\p{L}]))/iu);
+  if(m){const v=+m[1].replace(',','.');let nm=t.replace(m[0],' ').replace(/no rīt(dienas)?/iu,' ').replace(/jaun(s|a|ais) pakalpojum\S*/iu,' ');for(let i=0;i<2;i++)nm=nm.replace(/(^|[^\p{L}])(tagad|maksā|maksās|maksa|cena|cenu|no|ir|būs|par|jauna|jaunā|mūsu|turpmāk|mums|sākot|ar|nevis|mainām|maini|uz)(?=[^\p{L}]|$)/giu,'$1 ');
+    nm=cap(nm.replace(/[.,:;!?]+/g,' ').replace(/\s+/g,' ').trim());const b=best(st(nm),K.cenas,x=>x.n);
+    const chg=()=>({k:'t',g:'Mainīšu cenu',ch:`${e(b.x.n)} <s>${eur(b.x.c)}</s> ${eur(v)}`,say:sayPrice({...b.x,c:v}),w:`${b.x.n}: ${eur(b.x.c)} uz ${eur(v)}`,tab:'cenas',nm:b.x.id,ap(){S.know.cenas.find(x=>x.id===b.x.id).c=v}});
+    if(b&&b.t>.3&&b.q>.99){if(b.x.c===v)return{k:'info',txt:`${b.x.n} jau maksā ${eur(v)}. Nekas nav jāmaina.`};
+      return chg()}
+    if(!nm)return{k:'info',txt:'Kam ir šī cena? Uzrakstiet, piemēram: '+A().maci[0]};
+    const i=id();return{k:'t',g:'Pielikšu jaunu cenu',ch:`${e(nm)} ${eur(v)}`,say:sayPrice({n:nm,c:v}),w:`Jauna cena: ${nm}, ${eur(v)}`,tab:'cenas',nm:i,ap(){S.know.cenas.push({id:i,n:nm,c:v})},alt:b&&b.t>.45&&b.q>=.4&&{l:'Mainīt: '+b.x.n,f:chg}}}
+  if(/^(izdzes|dzes|nonem|aizmirsti)/.test(n)){const Q=st(t.replace(/^\S+/,'')),a=best(Q,[...K.cenas.map(x=>({...x,z:'cenas'})),...K.atb.map(x=>({...x,z:'atb'}))],x=>x.n||x.j);
+    if(!a||a.q<.5)return{k:'info',txt:'Neatradu, ko izdzēst. Uzrakstiet precīzāku nosaukumu.'};const nm=a.x.n||a.x.j;
+    return{k:'t',g:'Izdzēsīšu',ch:`<s>${e(nm)}</s>`,say:'Ja kāds par to jautās, es teikšu, ka atzvanīs cilvēks.',w:'Izdzēsts: '+nm,tab:a.x.z,ap(){S.know[a.x.z]=S.know[a.x.z].filter(x=>x.id!==a.x.id)}}}
+  if(/slegt|nestrada|brivdien|brivs|atvalin|stradajam|stradasim|svetk/.test(n)&&/\d|dien|rit\b|parit|sodien|nedel|janvar|februar|mart|april|maij|junij|julij|august|septembr|oktobr|novembr|decembr|svetk/.test(n)){const i=id();
+    return{k:'t',g:'Pielikšu izņēmumu darba laikam',ch:e(sent(t)),say:sent(t),w:'Izņēmums: '+sent(t),tab:'laiks',nm:i,ap(){S.know.izn.unshift({id:i,t:sent(t)})}}}
+  const ja=t.match(/^ja\s+(?:kāds\s+)?(?:jautā|prasa)(?:\s+par)?,?\s+(.+?),\s*(?:saki|teic|atbildi)(?:et)?,?\s*(?:ka\s+)?(.+)$/iu),i=id();
+  let j,a;if(ja){j=cap(ja[1]);a=sent(ja[2])}else{a=sent(t);const nn=n.match(NEG);
+    if(nn){const words=t.replace(/[.!]/g,'').split(/\s+/).filter(w=>!/^(vairs|mēs)$/i.test(w)&&!NEG.test(norm(w)));j=cap(words.join(' '))||cap(t);
+      const c=best(st(j),K.cenas,x=>x.n);if(c&&c.t>.6&&c.q>.6)return{k:'t',g:'Izņemšu no cenām un iemācīšu',ch:`<s>${e(c.x.n)} ${eur(c.x.c)}</s>`,say:a,w:'Vairs nepiedāvājat: '+c.x.n,tab:'atb',nm:i,ap(){S.know.cenas=S.know.cenas.filter(x=>x.id!==c.x.id);S.know.atb.unshift({id:i,j,a,auto:1})}}}
+    else j=t.replace(/[.!]$/,'').length>46?cap(t.slice(0,44).replace(/\s\S*$/,'')):cap(t.replace(/[.!]$/,''))}
+  if(st(t).length<1||t.length<6)return{k:'info',txt:'Uzrakstiet mazliet vairāk, piemēram: '+A().maci[0]};
+  const o=best(st(j),K.atb,x=>x.j);
+  if(o&&o.q>.75&&o.t>.6)return{k:'t',g:'Nomainīšu atbildi',ch:e(o.x.j),say:a,w:'Mainīta atbilde: '+o.x.j,tab:'atb',nm:o.x.id,ap(){S.know.atb.find(x=>x.id===o.x.id).a=a}};
+  return{k:'t',g:'Iemācīšu ko jaunu',ch:e(j),say:a,w:'Iemācīts: '+j,tab:'atb',nm:i,ap(){S.know.atb.unshift({id:i,j,a,auto:1})}}};
+
+/* ---------- darbības ---------- */
+const queue=()=>{const r=[];for(const c of S.calls){
+  if(c.tips==='nezina'&&!c.nez)r.push([1,'nez',c]);
+  else if(c.steidzami&&!c.back)r.push([0,'st',c]);
+  else if(c.atzvanit&&!c.back)r.push([2,'back',c]);
+  else if(c.job&&c.job.st==='jauns')r.push([3,'job',c])}
+  return r.sort((a,b)=>a[0]-b[0])};
+const call=i=>S.calls.find(c=>c.id===i);
+let tsT;const toast=(t,a)=>{const x=$('#ts');x.innerHTML=`<span>${e(t)}</span>${a?`<button data-a="${a}">Atsaukt</button>`:''}`;x.hidden=false;clearTimeout(tsT);tsT=setTimeout(()=>x.hidden=true,a?6000:3600)};
+const go=(v,o={})=>{$('#sug').hidden=true;$('#ts').hidden=true;Object.assign(U,{v,newId:null},o);render();const x=$('#v');x.scrollTop=0};
+const chat=q=>{$('#ts').hidden=true;const r=reply(q);S.chat.push({me:1,t:q},{t:r.t,src:r.src,no:r.no?q:0});S.chat=S.chat.slice(-16);save();render();scrollChat()};
+const scrollChat=()=>{const t=$('.try .tk');if(t)t.scrollTop=t.scrollHeight;if(innerWidth<861&&$('.try'))$('.try').scrollIntoView({block:'end'})};
+const fold=(i,fn0)=>{const fn=()=>{U.just=i;fn0()};const r=$(`[data-q="${i}"]`);if(r&&!matchMedia('(prefers-reduced-motion:reduce)').matches){r.classList.add('go');setTimeout(fn,220)}else fn()};
+const answer=(c,t)=>{t=t.trim();if(!t){toast('Uzrakstiet atbildi, ko asistents teiks');return}
+  fold(c.id,()=>commit('Asistents iemācījies atbildi',()=>{S.know.atb.unshift({id:id(),j:A().testNezina,a:sent(t)});c.nez=c.back=true}));setTimeout(()=>toast(`Iemācīts. ${c.vards} saņems atbildi īsziņā (demo).`),260)};
+const submit=t=>{t=t.trim();if(!t)return;P=isAsk(t)?ask(t):teach(t);$('#ci').value=P&&P.k==='info'?t:'';drawProp()};
+const apply=()=>{const p=P;P=null;drawProp();U.v='as';U.tab=p.tab;U.tabo=true;commit(p.w,p.ap,p.nm);const x=$('.new');x&&x.scrollIntoView({block:'center'})};
+
+
+/* ---------- debesis: katrai stundai sava krāsa ---------- */
+const SKY=['#0a0f2c','#0a0f2c','#0b1130','#0d1438','#141c4a','#20265e','#3a3274','#6a4384','#a9577d','#e07f66','#f5b56a','#c4dbe4','#92c6ec','#7dbaee','#7dbaee','#9ac6e4','#f0cd90','#f3a660','#df6e5e','#a54a7b','#613b81','#332c6a','#1a1f50','#0f1538'];
+const NIGHT='#0a0f2c',dark=h=>[1,3,5].reduce((a,p,i)=>a+Math.pow(parseInt(h.slice(p,p+2),16)/255,2.2)*[.2126,.7152,.0722][i],0)<.19;
+const tagad=()=>A().tagad||'17:00',HH=t=>/^\d/.test(t)?t:tagad(),hr=t=>Math.min(23,parseInt(HH(t))),mins=t=>{const[h,m]=HH(t).split(':');return+h*60+ +m};
+const sky=t=>{const h=SKY[hr(t)];return`--h:${h};--hf:${dark(h)?'#fff':NIGHT}`};
+const tb=(t,x='')=>`<time class="tb${x}" style="${sky(t)}">${e(t)}</time>`;
+const hd=(t,s,r='')=>`<header class="hd"><div><h1>${t}</h1><p>${s}</p></div>${r}</header>`;
+const ND={sod:'Kas jādara tagad',zv:'Visas sarunas',dar:'Diena, laiks, cilvēks',as:'Ko viņš zina un saka',par:'Zvani, darbi un nauda',iest:'Īsziņas un piekļuve'};
+const MODES=[['es','Es','Ja nepaceļu {S} sekundēs, atbild asistents.','Vispirms zvana Jums'],['as','Asistents','Asistents atbild uzreiz. Strādājiet mierīgi.','Atbild asistents'],['br','Brīvdiena','Asistents pasaka, kad būsiet atpakaļ, un visu pieraksta.','Brīvdiena']];
+
+const drawProp=()=>{const p=$('#prop');p.innerHTML=!P?'':P.k==='t'?`<div class="prop"><div><p class="g">${P.g}</p><p class="ch">${P.ch}</p><p class="sy"><span>Asistents turpmāk teiks</span>${e(P.say)}</p></div><div class="bs"><button class="btn w" data-a="apply">${ic('ok')}Saglabāt</button>${P.alt?`<button class="btn" data-a="alt">${e(P.alt.l)}</button>`:''}<button class="btn" data-a="noprop">Atcelt</button></div></div>`
+  :`<div class="prop"><div><p class="ch">${e(P.txt)}</p>${P.hits?.length?`<ul>${P.hits.slice(0,6).map(c=>`<li><button data-a="open" data-v="${c.id}">${tb(c.laiks)}<span><b>${e(c.vards)}</b>${e(c.kas)}</span></button></li>`).join('')}</ul>`:''}</div><div class="bs"><button class="btn" data-a="noprop">Aizvērt</button></div></div>`};
+
+/* ---------- viena rinda visam: ieteikumi, kamēr raksta ---------- */
+const PLC=[['Cenas','cenas cena pakalpojumi cenradis','as','cenas'],['Atbildes uz jautājumiem','atbildes jautajumi macit','as','atb'],['Darba laiks un svētki','darba laiks stundas svetki brivdienas','as','laiks'],['Ko asistents jautā zvanītājam','jauta noskaidro','as','jauta'],['Sveiciens, balss un valodas','sveiciens balss valoda valodas krievu anglu','as','sv'],['Kas ir steidzami','steidzami avarija','as','st'],['Ko asistents nedrīkst teikt','nedrikst aizliegts solit','as','ne'],['Izmaiņas un atsaukšana','izmainas vesture atsaukt','as','log'],['Kas ceļ klausuli','klausule brivdiena pauze ieslegt izslegt','sod'],['Visas sarunas','zvani sarunas ieraksti','zv'],['Nedēļas plāns','darbi plans kalendars nedela pieraksti','dar'],['Nauda un zvanu skaits','nauda atskaite parskats statistika nopelnits','par'],['Kas saņem īsziņas','iszinas sms numurs komanda','iest'],['Pāradresācijas kods','kods paradresacija sekundes','iest'],['Kas var atvērt paneli','piekluve lietotaji parole','iest']];
+let SG=[],SI=-1;
+const place=x=>{P=null;drawProp();x[3]?go('as',{tab:x[3],tabo:true}):go(x[2],x[2]==='zv'?{sel:U.sel||S.calls[0].id}:{});if(x[2]==='sod'){const w=$('#who');w.scrollIntoView({block:'center'});w.classList.add('new')}};
+const sugg=t=>{t=t.trim();const out=[];if(!t)return[...A().maci.map(m=>({k:'as',l:e(m),s:'Iemācīt',f:()=>submit(m)})),{k:'zv',l:e(A().jautPanelim),s:'Atrast zvanu',f:()=>submit(A().jautPanelim)}];
+  const n=norm(t),w=n.split(' '),PL=PLC.filter(p=>w.every(q=>q.length>2&&(p[1]+' '+norm(p[0])).split(' ').some(z=>z.startsWith(q.slice(0,Math.max(4,q.length-1)))))).slice(0,3).map(p=>({k:p[2],l:e(p[0]),s:'Atvērt',f:()=>place(p)}));
+  const Q=st(t),CL=Q.length?S.calls.map(c=>[cover(Q,st(HAY(c))).q,c]).filter(x=>x[0]>=.6).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([,c])=>({t:c.laiks,l:`${e(c.vards)}. ${e(c.kas)}`,s:'Zvans',f:()=>ACT.open(c.id)})):[];
+  if(isAsk(t))return[{k:'zv',l:e(t),s:'Atrast atbildi',f:()=>submit(t)},...CL,...PL];
+  const p=t.length>5?teach(t):null,T=p?.k==='t'?[{k:'as',l:p.ch,s:p.g,big:1,f:()=>{P=p;drawProp()}}]:[];
+  const sure=/\d/.test(t)||w.length>3;return sure?[...T,...PL,...CL]:[...PL,...CL,...T]};
+const drawS=()=>{const b=$('#sug'),i=$('#ci');SG=document.activeElement===i&&!W?sugg(i.value):[];if(SI>=SG.length)SI=-1;b.hidden=!SG.length;i.setAttribute('aria-expanded',!!SG.length);
+  b.innerHTML=(i.value.trim()?'':'<p>Uzrakstiet savā valodā. Piemēram:</p>')+SG.map((x,j)=>`<button type="button" role="option" id="sg${j}" aria-selected="${j===SI}" data-s="${j}"${x.big?' class="big"':''}>${x.t?tb(x.t):`<i>${ic(x.k)}</i>`}<b>${x.l}</b><span>${x.s}</span></button>`).join('')};
+const runS=j=>{const x=SG[j];$('#ci').value='';SI=-1;$('#ci').blur();$('#sug').hidden=true;x.f()};
+
+/* ---------- Šodien ---------- */
+const lab={nez:'Asistents nezināja atbildi',st:'Steidzami',back:'Gaida, ka atzvanīsiet',job:'Jauns darbs, vajag laiku'};
+const say1=c=>{const r=c.runa.filter(r=>r[0]==='z').map(r=>r[2]||r[1]);return r.find(x=>x.length>22)||r[0]};
+const DAYS=()=>{const t=new Date().getDay();return['Šodien','Rīt',...[2,3,4,5,6].map(i=>DL[(t+6+i)%7])]};
+const dix=k=>{const i=['Šodien','Rīt'].indexOf(k),t=(new Date().getDay()+6)%7;return i>=0?i:(DL.indexOf(k)-t+7)%7};
+const band=q=>{const L=S.calls.filter(c=>c.d==='Šodien').sort((a,b)=>mins(a.laiks)-mins(b.laiks)),wq=new Map(q.map(([,k,c])=>[c.id,k])),nw=mins(tagad())/14.4,lv={},put=[],w=(innerWidth>860?100:88)/(innerWidth-(innerWidth>860?272:0))*100,ps=L.filter(c=>wq.has(c.id)).map(c=>mins(c.laiks)/14.4);
+  /* katrs karodziņš izvēlas brīvo pusi un augstumu */
+  for(const c of L)if(wq.has(c.id)){const x=mins(c.laiks)/14.4;let b=null;for(const l of innerWidth>860?[0,1]:[0,1,2])for(const r of[0,1]){const a=r?x-w:x,z=a+w,k=(a<0||z>100?20:0)+put.filter(p=>p.l===l&&a<p.z-.2&&z>p.a+.2).length*10+(a<nw-.2&&z>nw+.2?1:0)+(l?ps.filter(p=>p>a+.2&&p<z-.2).length*2:0)+l*.3+r*.1;if(!b||k<b.k)b={k,l,r,a,z}}put.push(b);lv[c.id]=b}
+  return`<section class="band" aria-label="Šodienas zvani pa stundām"><div class="sl" aria-hidden="true">${SKY.map(h=>`<i style="background:${h}"></i>`).join('')}<div class="fut" style="left:${nw}%"></div></div>
+  <div class="pins">${L.map(c=>{const x=mins(c.laiks)/14.4,k=wq.get(c.id);return k?`<button class="pin l${lv[c.id].l}${k==='st'?' u':''}${lv[c.id].r?' r':''}${U.foc===c.id?' on':''}" style="left:${x}%" data-a="foc" data-v="${c.id}"><span><b>${e(c.laiks)}</b>${e(c.vards)}</span></button>`:`<button class="pin d${U.just===c.id?' jd':''}" style="left:clamp(20px,${x}%,calc(100% - 20px))" data-a="open" data-v="${c.id}" aria-label="${e(c.laiks)} ${e(c.vards)}, paveikts" title="${e(c.laiks)} ${e(c.vards)}: ${e(c.kas)}">${ic('ok')}</button>`}).join('')}<div class="now" style="left:${nw}%"><span>Tagad ${tagad()}</span></div></div>
+  <div class="hx" aria-hidden="true">${[0,3,6,9,12,15,18,21].map(h=>`<span style="left:${h/.24}%">${h}:00</span>`).join('')}</div></section>`};
+const foc=([,k,c])=>`<article class="foc" data-q="${c.id}" style="${sky(c.laiks)}"><div class="ft"><span class="k${k==='st'?' u':''}">${lab[k]}</span><span>${c.laiks==='Tikko'?'Tikko':e(c.d+' '+c.laiks)}</span></div>
+  <h2><button data-a="open" data-v="${c.id}">${e(k==='nez'?A().testNezina:c.kas)}</button></h2><p class="qt"><b>${e(c.vards)}</b> teica: „${e(say1(c))}“</p>
+  ${k==='nez'?`<form class="ans" data-f="ans" data-v="${c.id}"><label for="an-${c.id}">Atbildiet vienreiz, un asistents to zinās vienmēr</label><div><input id="an-${c.id}" placeholder="Jūsu atbilde"><button class="btn f">Iemācīt</button></div></form>`
+  :`<dl>${c.lauki.filter(l=>l[1]!==c.kas).slice(0,4).map(l=>`<div><dt>${e(l[0])}</dt><dd>${e(l[1])}</dd></div>`).join('')}</dl>`}
+  <div class="a">${k==='nez'?'':k==='job'?`<button class="btn f" data-a="plan" data-v="${c.id}">${ic('cal')}Ielikt laiku</button><button class="btn g" data-a="tel" data-v="${c.id}">${ic('zv')}Zvanīt</button>`:`<button class="btn f" data-a="tel" data-v="${c.id}">${ic('zv')}Zvanīt</button><button class="btn g" data-a="back" data-v="${c.id}">${ic('ok')}Atzvanīju</button>`}<button class="btn g" data-a="open" data-v="${c.id}">Visa saruna</button></div></article>`;
+const vSod=()=>{const q=queue(),td=S.calls.filter(c=>c.d==='Šodien'),ni=td.filter(night).length,jt=td.filter(c=>c.job).length,cur=q.find(x=>x[2].id===U.foc)||q[0];U.foc=cur?.[2].id;
+  const rest=q.filter(x=>x!==cur),up=S.calls.filter(c=>c.job?.st==='planots').sort((a,b)=>dix(a.job.kad)*2000+mins(a.job.laiks)-dix(b.job.kad)*2000-mins(b.job.laiks)),md=MODES.find(m=>m[0]===S.mode);
+  return hd(q.length?`Jūs gaida ${q.length} ${pl(q.length,'lieta','lietas')}`:'Viss izdarīts',`Asistents šodien pieņēma ${td.length} ${pl(td.length,'zvanu','zvanus')}${ni?`, ${ni} no tiem pirms 8:00 vai pēc 20:00`:''}.${q.length?' Karodziņi rāda, kas vēl gaida.':''}`)+band(q)+
+  `<div class="two"><div>${cur?foc(cur):`<article class="foc" style="${sky(tagad())}"><div class="ft"><span class="k">Šodien noķerts</span></div><p class="mega">${eur(jt*S.cena)}</p><p class="qt">Aplēse: ${jt} ${pl(jt,...C.darbs)}, ja viens vidēji maksā ${S.cena} €. Asistents turpina pacelt klausuli, un nākamais zvans parādīsies šeit.</p><div class="a"><button class="btn f" data-a="live">${ic('zv')}Izmēģināt zvanu</button></div></article>`}
+  ${rest.length?`<h3 class="hh">Pēc tam</h3><ul class="nx">${rest.map(([,k,c])=>`<li data-q="${c.id}"><button data-a="foc" data-v="${c.id}">${tb(c.laiks)}<span><b>${e(k==='nez'?A().testNezina:c.kas)}</b><small class="${k==='st'?'red':''}">${lab[k]}, ${e(c.vards)}</small></span>${ic('up')}</button></li>`).join('')}</ul>`:''}
+  <p class="mob" style="margin-top:22px;gap:8px;flex-wrap:wrap"><button class="btn p" data-a="live">${ic('zv')}Izmēģināt zvanu</button><button class="btn" data-a="show">${ic('play')}Parādīt, ko te var</button></p></div>
+  <aside class="side"><section id="who"><h3>Kas ceļ klausuli</h3><div class="sw3 m${MODES.indexOf(md)}" role="radiogroup" aria-label="Kas ceļ klausuli">${MODES.map(m=>`<button role="radio" aria-checked="${S.mode===m[0]}" data-a="mode" data-v="${m[0]}">${ic('m'+m[0])}${m[1]}</button>`).join('')}</div><p class="mut">${md[2].replace('{S}',S.sek)}</p>
+  ${S.mode==='br'?`<label class="sm" style="display:block;margin-top:12px;font-weight:700">Strādāju atkal no<select id="lidz" style="margin-top:5px;font-weight:400">${[...Array(21)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);const v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return`<option value="${v}"${v===S.lidz?' selected':''}>${DL[(d.getDay()+6)%7]}, ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}.</option>`}).join('')}</select></label>`:''}</section>
+  <section><h3>Nākamie darbi</h3>${up.length?`<ul class="nx sm2">${up.slice(0,4).map(c=>`<li><button data-a="plan" data-v="${c.id}">${tb(c.job.laiks)}<span><b>${e(c.kas)}</b><small>${e(c.job.kad)}, ${e(c.job.kas)}</small></span></button></li>`).join('')}</ul>`:'<p class="mut">Vēl nekas nav ieplānots.</p>'}<button class="lnk" data-a="go" data-v="dar">Visa nedēļa</button></section></aside></div>`};
+
+/* ---------- Zvani ---------- */
+const FL=[['visi','Visi'],['atz','Jāatzvana'],['steidz','Steidzami'],['nakts','Agri un vēlu'],['ru','Krieviski']];
+const flt=(f=U.fl)=>S.calls.filter(c=>({visi:1,atz:c.atzvanit&&!c.back,steidz:c.steidzami,nakts:night(c),ru:c.valoda==='ru'})[f]&&(!U.q||norm(HAY(c)+' '+c.nr).includes(norm(U.q))));
+const stat=c=>c.steidzami&&!c.back?'<span class="red">Steidzami</span>':c.tips==='nezina'&&!c.nez?'<b class="blu">Asistents nezināja</b>':c.atzvanit&&!c.back?'<b class="blu">Gaida atzvanu</b>':c.job?({jauns:'<b class="blu">Jauns darbs</b>',planots:`Ieplānots ${e(c.job.kad.toLowerCase())} ${e(c.job.laiks)}`,gatavs:'<span class="grn">Izdarīts</span>'})[c.job.st]:'<span class="grn">Atbildēts</span>';
+const rows=()=>{let d='';const L=flt();return L.map(c=>(c.d!==d?`<p class="day">${d=c.d}</p>`:'')+`<button class="row" data-a="open" data-v="${c.id}" aria-current="${U.sel===c.id}">${tb(c.laiks)}<span><b>${e(c.kas)}</b><small>${e(c.vards)}. ${stat(c)}</small></span></button>`).join('')||'<p class="day">Nekas neatbilst. Pamēģiniet citu vārdu vai filtru.</p>'};
+const vZv=()=>{const c=call(U.sel);return`<div class="split"><div class="lst"><div class="h"><h1>Zvani</h1><label class="vh" for="zq">Meklēt zvanos</label><input id="zq" type="search" placeholder="Meklēt vārdu, ielu, auto" value="${e(U.q)}"><div class="fl">${FL.map(f=>{const n=flt(f[0]).length;return f[0]==='visi'||n||U.fl===f[0]?`<button aria-pressed="${U.fl===f[0]}" data-a="fl" data-v="${f[0]}">${f[1]} <i>${n}</i></button>`:''}).join('')}</div></div><div id="rows">${rows()}</div></div>
+  <div class="det${c&&U.op?' op':''}">${c?det(c):'<p class="mut" style="padding:30px">Izvēlieties zvanu sarakstā.</p>'}</div></div>`};
+const det=c=>`<div class="dh" style="${sky(c.laiks)}"><button class="lnk back" data-a="shut">${ic('back')}Visi zvani</button><p>${c.laiks==='Tikko'?'Tikko':e(c.d+' '+c.laiks)}${c.valoda==='ru'?', runāja krieviski':''}</p><h2>${e(c.kas)}</h2><p><b>${e(c.vards)}</b>, +371 2••• ••${e(c.nr)}</p>
+  <div class="a"><button class="btn f" data-a="tel" data-v="${c.id}">${ic('zv')}Zvanīt</button><button class="btn g" data-a="wa" data-v="${c.id}">${ic('msg')}WhatsApp</button>${c.job&&c.job.st!=='gatavs'?`<button class="btn g" data-a="plan" data-v="${c.id}">${ic('cal')}${c.job.st==='planots'?'Mainīt laiku':'Ielikt laiku'}</button>`:''}${c.atzvanit&&!c.back?`<button class="btn g" data-a="back" data-v="${c.id}">${ic('ok')}Atzvanīju</button>`:''}</div></div>
+  <div class="cols"><section><div class="hr2"><h3>Saruna</h3><button class="btn" data-a="replay" data-v="${c.id}">${ic('play')}Izspēlēt sarunu</button></div><div class="talk">${c.runa.map((r,i)=>`<p id="r${i}" class="${r[0]==='a'?'as':''}${U.hit===i?' hit':''}">${e(V(r[1]))}${r[2]?`<small>${e(r[2])}</small>`:''}</p>`).join('')}</div></section>
+  <section><h3>Ko asistents pierakstīja</h3><p class="mut sm">Pieskarieties, un iedegsies teikums, kurā tas pateikts.</p><div class="fc">${c.lauki.map(l=>`<button data-a="hit" data-v="${l[2]}" data-l="${e(l[0])}" aria-pressed="${U.hit===l[2]&&U.hl===l[0]}"><span>${e(l[0])}</span><b>${e(l[1])}</b></button>`).join('')}</div>
+  <div class="blk"><h3>Īsziņa, ko saņēmāt</h3><p class="sms">${e(c.sms)}</p></div>
+  <div class="blk"><label for="note"><h3>Piezīme</h3></label><textarea id="note" data-v="${c.id}" placeholder="Redzat tikai Jūs un komanda" style="margin-top:10px">${e(c.note)}</textarea></div>
+  <div class="blk"><h3>Citreiz jāatbild citādi?</h3><form class="add" data-f="fix" data-v="${c.id}" style="margin-top:10px"><label class="vh" for="fx">Labāka atbilde</label><input id="fx" placeholder="Citreiz saki, ka..."><button class="btn">Iemācīt</button></form></div></section></div>`;
+
+/* ---------- Darbi: nedēļa ---------- */
+const vDar=()=>{const L=S.calls.filter(c=>c.job),N=L.filter(c=>c.job.st==='jauns'),G=L.filter(c=>c.job.st==='gatavs'),D=DAYS(),dt=i=>{const d=new Date();d.setDate(d.getDate()+i);return d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'};
+  return hd('Nedēļas plāns',innerWidth>860?'Velciet jaunu darbu uz dienu vai uzspiediet uz tā.':'Uzspiediet uz darba, lai ieliktu dienu, laiku un cilvēku.')+
+  `<section class="tray${N.length?'':' no'}"><h3>${N.length?`Vēl bez laika: ${N.length}`:'Visiem darbiem ir laiks'}</h3><div>${N.map(c=>`<button class="tc" draggable="true" data-d="${c.id}" data-a="plan" data-v="${c.id}">${tb(c.laiks)}<span><b>${e(c.kas)}</b><small>${e(c.vards)}. ${e(c.lauki[1]?.[1]||'')}</small></span></button>`).join('')}</div></section>
+  <div class="wk">${D.map((d,i)=>{const X=L.filter(c=>c.job.st==='planots'&&dix(c.job.kad)===i).sort((a,b)=>mins(a.job.laiks)-mins(b.job.laiks));return`<section data-day="${d}" class="${X.length?'':'mt'}"><h3>${d}<span>${dt(i)}</span></h3>${X.map(c=>`<button class="jb" draggable="true" data-d="${c.id}" data-a="plan" data-v="${c.id}" style="${sky(c.job.laiks)}"><time>${e(c.job.laiks)}</time><b>${e(c.kas)}</b><span>${e(c.job.kas)}</span></button>`).join('')||'<p class="mut">Brīvs</p>'}</section>`}).join('')}</div>
+  ${G.length?`<h3 class="hh">Izdarīti: ${G.length}</h3><ul class="nx dn">${G.map(c=>`<li><button data-a="open" data-v="${c.id}">${tb(c.laiks)}<span><b>${e(c.kas)}</b><small>${e(c.d)}, ${e(c.vards)}</small></span>${ic('ok')}</button></li>`).join('')}</ul>`:''}`};
+
+/* ---------- Asistents ---------- */
+const nw=i=>U.newId===i?' new':'';
+const TB={cenas:['Cenas','Ko atbild, kad jautā „cik maksā“',()=>S.know.cenas.length],atb:['Atbildes','Jautājumi, ko klienti uzdod bieži',()=>S.know.atb.length],laiks:['Darba laiks','Dienas, stundas un svētki',()=>S.know.laiks.filter(Boolean).length+' d.'],sv:['Sveiciens un balss','Pirmais teikums, balss, valodas',()=>S.know.balss==='v'?'Vīrieša':'Sievietes'],jauta:['Ko jautā','Ko noskaidro katrā zvanā',()=>S.know.jauta.filter(x=>x.on).length],st:['Steidzami','Vārdi, kas zvanu liek saraksta augšā',()=>S.know.st.length],ne:['Nedrīkst teikt','Ko asistents nekad nesola',()=>S.know.ne.length],log:['Izmaiņas','Kas mainīts, un poga „Atsaukt“',()=>S.log.length]};
+const TG=[['Ko viņš zina',['cenas','atb','laiks']],['Kā viņš runā',['sv','jauta']],['Robežas',['st','ne']],['Vēsture',['log']]];
+const CHK=()=>{const o=[];for(const q of[A().testNezina,...A().testi,'Cikos Jūs strādājat?','Vai strādājat svētdienās?','Vai runājat krieviski?','Vai varat izrakstīt rēķinu uzņēmumam?','Kur Jūs atrodaties?','Vai dodat garantiju?'])if(!o.some(x=>norm(x)===norm(q)))o.push(q);return o.map(q=>({q,ok:!reply(q).no}))};
+const lst=(k,ph)=>`${S.know[k].map((x,i)=>`<div class="li"><span>${e(x)}</span><button class="ic" data-a="lx" data-k="${k}" data-v="${i}" aria-label="Izdzēst: ${e(x)}">${ic('x')}</button></div>`).join('')}<form class="add" data-f="ladd" data-k="${k}"><label class="vh" for="la">Pielikt</label><input id="la" placeholder="${ph}"><button class="btn">Pielikt</button></form>`;
+const TV={
+  cenas:()=>S.know.cenas.map(x=>`<div class="pr${nw(x.id)}"><input data-c="cn" data-v="${x.id}" id="n-${x.id}" aria-label="Pakalpojums" value="${e(x.n)}"><label><span class="vh">Cena</span><input data-c="cc" data-v="${x.id}" id="p-${x.id}" inputmode="decimal" value="${String(x.c).replace('.',',')}"></label><button class="ic" data-a="kx" data-k="cenas" data-v="${x.id}" aria-label="Izdzēst: ${e(x.n)}">${ic('x')}</button></div>`).join('')+`<form class="add" data-f="padd"><label class="vh" for="pn">Pakalpojums</label><input id="pn" placeholder="Jauns pakalpojums"><label class="n"><span class="vh">Cena</span><input id="pc" inputmode="decimal" placeholder="Cena €"></label><button class="btn">Pielikt</button></form><p class="mut sm" style="margin-top:18px">Cenas ir orientējošas. Asistents vienmēr piebilst, ka galīgo cenu apstiprinās ${kasa()}.</p>`,
+  atb:()=>S.know.atb.map(x=>`<div class="qa${nw(x.id)}"><input data-c="aj" data-v="${x.id}" id="j-${x.id}" aria-label="Jautājums" value="${e(x.j)}"><button class="ic" data-a="kx" data-k="atb" data-v="${x.id}" aria-label="Izdzēst: ${e(x.j)}">${ic('x')}</button><textarea data-c="aa" data-v="${x.id}" id="t-${x.id}" aria-label="Atbilde" rows="1">${e(x.a)}</textarea></div>`).join('')+`<form data-f="aadd" class="add" style="display:grid"><label class="vh" for="aj">Jautājums</label><input id="aj" placeholder="Ko klients jautā?"><label class="vh" for="aa">Atbilde</label><input id="aa" placeholder="Ko asistents atbild?"><button class="btn" style="justify-self:start">Pielikt</button></form>`,
+  laiks:()=>{const o=(v,s)=>Array.from({length:49},(_,i)=>String(i>>1).padStart(2,'0')+(i%2?':30':':00')).map(t=>`<option${t===v?' selected':''}>${t}</option>`).join('');
+    return S.know.izn.map(x=>`<div class="li${nw(x.id)}"><span><b>${e(x.t)}</b></span><button class="ic" data-a="kx" data-k="izn" data-v="${x.id}" aria-label="Izdzēst izņēmumu">${ic('x')}</button></div>`).join('')+DN.map((d,i)=>{const h=S.know.laiks[i];return`<div class="hr${nw('d'+i)}"><b>${d}</b><button class="sw" role="switch" aria-checked="${!!h}" data-a="dayx" data-v="${i}" aria-label="${d}"><i></i></button><div class="tm">${h?`<label class="vh" for="h${i}a">No</label><select id="h${i}a" data-c="h0" data-v="${i}">${o(h[0])}</select> līdz <label class="vh" for="h${i}b">Līdz</label><select id="h${i}b" data-c="h1" data-v="${i}">${o(h[1])}</select>`:'<span class="mut">Slēgts</span>'}</div></div>`}).join('')+`<p class="mut sm" style="margin-top:18px">Svētkus un izņēmumus vienkārši ierakstiet augšā, piemēram: ${e(A().maci[1])}.</p>`},
+  jauta:()=>`<p class="mut">Katrā zvanā asistents noskaidro ieslēgtos punktus, pirms beidz sarunu.</p>`+S.know.jauta.map((x,i)=>`<div class="li"><span>${e(x.n)}</span><span style="display:flex;gap:6px"><button class="sw" role="switch" aria-checked="${x.on}" data-a="jx" data-v="${i}" aria-label="${e(x.n)}"><i></i></button><button class="ic" data-a="lx" data-k="jauta" data-v="${i}" aria-label="Izdzēst: ${e(x.n)}">${ic('x')}</button></span></div>`).join('')+`<form class="add" data-f="ladd" data-k="jauta"><label class="vh" for="la">Pielikt</label><input id="la" placeholder="Ko vēl noskaidrot?"><button class="btn">Pielikt</button></form>`,
+  sv:()=>{const v=S.know.val;return`<label for="sv"><h3>Pirmais teikums</h3></label><textarea id="sv" data-c="sv" class="say" style="margin-top:10px;padding:14px">${e(V(S.know.sv))}</textarea><p class="mut sm" style="margin-top:8px">Zvanītājam jāzina, ka runā asistents, tāpēc šis vārds paliek.</p><div class="blk"><h3>Balss</h3><div class="seg"><button aria-pressed="${S.know.balss==='v'}" data-a="bal" data-v="v">Vīrieša balss</button><button aria-pressed="${S.know.balss==='s'}" data-a="bal" data-v="s">Sievietes balss</button></div></div><div class="blk"><h3>Valodas</h3>${[['lv','Latviešu'],['ru','Krievu'],['en','Angļu']].map(l=>`<div class="li"><span>${l[1]}</span><button class="sw" role="switch" aria-checked="${v[l[0]]}" data-a="val" data-v="${l[0]}" aria-label="${l[1]}"><i></i></button></div>`).join('')}<p class="mut sm" style="margin-top:12px">Kopsavilkumu vienmēr saņemat latviski.</p></div>`},
+  st:()=>'<p class="mut">Ja zvanītājs piemin kaut ko no šī, īsziņa sākas ar STEIDZAMI un zvans ir saraksta augšā.</p>'+lst('st','Kas vēl ir steidzams?'),
+  ne:()=>'<p class="mut">To asistents nedara, arī ja zvanītājs uzstāj.</p>'+lst('ne','Ko vēl nedrīkst teikt vai solīt?'),
+  log:()=>S.log.length?S.log.map((l,i)=>`<div class="li"><span><b>${e(l.w)}</b><br><span class="mut sm">Šodien ${e(l.t)}</span></span>${i?'':'<button class="btn" data-a="undo">Atsaukt</button>'}</div>`).join(''):'<p class="mut">Vēl nekas nav mainīts. Katra izmaiņa parādīsies šeit, un to varēs atsaukt.</p>'};
+const vAs=()=>{const K=CHK(),ok=K.filter(x=>x.ok).length,t=TB[U.tab];
+  return`<div class="as3${U.tabo?' op':''}"><div class="mn"><h1>Asistents</h1><nav aria-label="Asistenta sadaļas">${TG.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<button data-a="tab" data-v="${k}"${U.tab===k?' aria-current="true"':''}><span><b>${TB[k][0]}</b><small>${TB[k][1]}</small></span><em>${TB[k][2]()}</em></button>`).join('')}`).join('')}</nav></div>
+  <div class="kn"><button class="lnk back" data-a="tabx">${ic('back')}Asistents</button><h2>${t[0]}</h2><p class="mut">${t[1]}</p><div class="tv">${TV[U.tab]()}</div></div>
+  <div class="try"><div class="h"><h2>Pajautājiet kā klients</h2><div class="lamps" role="group" aria-label="Pārbaudes jautājumi">${K.map((x,i)=>`<button class="${x.ok?'y':''}" data-a="lamp" data-v="${i}" aria-label="${e(x.q)} ${x.ok?'Zina':'Nezina'}" title="${e(x.q)}"></button>`).join('')}</div><p>${ok===K.length?`Zina visas ${K.length} pārbaudes atbildes.`:`Zina ${ok} no ${K.length} pārbaudes jautājumiem. <button data-a="lamp" data-v="${K.findIndex(x=>!x.ok)}">Parādīt, ko nezina</button>`}</p></div><div class="tk" aria-live="polite">${S.chat.length?S.chat.map((m,i)=>`<p class="${m.me?'me':''}">${e(m.t)}</p>${m.src?`<button class="src" data-a="src" data-v="${i}">Ņemts no: ${e(m.src[1])}</button>`:''}${m.no?`<button class="btn w" data-a="learn" data-v="${i}">Iemācīt atbildi</button>`:''}`).join(''):`<p>${e(V(S.know.sv))}</p>`}</div>
+  <div class="sg">${A().testi.map((t,i)=>`<button data-a="sug" data-v="${i}">${e(t)}</button>`).join('')}</div><form data-f="chat"><label class="vh" for="cq">Jautājums</label><input id="cq" placeholder="Jūsu jautājums"><button class="btn w">Jautāt</button></form></div></div>`};
+
+/* ---------- Pārskats ---------- */
+const open24=()=>S.know.laiks[0]&&S.know.laiks[0][0]==='00:00'&&S.know.laiks[0][1]==='24:00';
+const WH=()=>{const L=S.know.laiks[0];return open24()||!L?[8,20]:[parseInt(L[0]),parseInt(L[1])]},outH=h=>{const w=WH();return h<w[0]||h>=w[1]};
+const vPar=()=>{const N=A().nedela,T=N.reduce((a,b)=>a+b,0),O=N.reduce((a,b,h)=>a+(outH(h)?b:0),0),mx=Math.max(...N),pk=N.indexOf(mx),D=A().nedelaDarbi,w=WH();
+  return hd('Pēdējās 7 dienas','Ko asistents noķēra un cik tas ir vērts.',`<div class="np bs"><button class="btn" data-a="print">Drukāt</button><button class="btn" data-a="csv">Lejupielādēt</button></div>`)+
+  `<div class="mny"><div><b id="est">${eur(D*S.cena)}</b><p>Aplēse: ${D} ${pl(D,...C.darbs)}, ja viens vidēji maksā <label class="vh" for="avg">Vidējā cena</label><input id="avg" data-c="avg" inputmode="numeric" value="${S.cena}"> €</p></div><div><b>${T}</b><p>${pl(T,'zvans','zvani')}, ko pieņēma asistents</p></div><div><b>${O}</b><p>no tiem ${open24()?'pirms 8:00 vai pēc 20:00':'ārpus darba laika'}</p></div></div>
+  <h2 style="margin-top:44px">Visvairāk zvana ap ${pk}:00</h2>
+  <div class="gr"><div class="bars">${N.map((n,h)=>`<button data-h="${h}" data-n="${n}" aria-label="${h}:00 līdz ${h+1}:00, ${n} ${pl(n,'zvans','zvani')}"><i style="height:${n/mx*100}%;background:${SKY[h]}"></i></button>`).join('')}</div><div class="hx">${[0,3,6,9,12,15,18,21].map(h=>`<span style="left:${h/.24}%">${h}:00</span>`).join('')}</div><div class="wh"><span style="left:${w[0]/.24}%;width:${(w[1]-w[0])/.24}%">${open24()?'Diena':'Jūsu darba laiks'}</span></div><div class="tip" id="tip" hidden></div></div>`};
+
+const vIe=()=>hd('Iestatījumi','Īsziņas, piekļuve un zvanu pāradresācija.')+`<div class="stg"><section class="fl2"><h2>Kas saņem īsziņas</h2>${S.sms.map(s=>`<div class="li"><span><b>${e(s.n)}</b><br><span class="mut sm">${e(s.nr)}</span></span><span style="display:flex;gap:6px;align-items:center"><select data-c="sk" data-v="${s.id}" aria-label="Kādas īsziņas saņem ${e(s.n)}" style="width:auto"><option value="visi"${s.k==='visi'?' selected':''}>Visi zvani</option><option value="steidz"${s.k==='steidz'?' selected':''}>Tikai steidzamie</option></select><button class="sw" role="switch" aria-checked="${s.on}" data-a="so" data-v="${s.id}" aria-label="Īsziņas: ${e(s.n)}"><i></i></button></span></div>`).join('')}<form class="add" data-f="sadd"><label class="vh" for="sn">Vārds</label><input id="sn" placeholder="Vārds"><label class="vh" for="sr">Numurs</label><input id="sr" inputmode="tel" placeholder="Telefona numurs"><button class="btn">Pielikt</button></form></section>
+  <section class="fl2"><h2>Kas var atvērt paneli</h2>${S.sms.map((s,i)=>`<div class="li"><span>${e(s.n)}</span>${i?`<button class="sw" role="switch" aria-checked="${!!s.pan}" data-a="pan" data-v="${s.id}" aria-label="Var atvērt paneli: ${e(s.n)}"><i></i></button>`:'<span class="mut">Īpašnieks</span>'}</div>`).join('')}</section>
+  <section class="fl2"><h2>Pēc cik ilga laika atbild asistents</h2><label class="vh" for="sek">Sekundes</label><input type="range" id="sek" min="5" max="30" step="5" value="${S.sek}"><p><b id="sekt">${S.sek} sekundes</b></p><p class="mut" style="margin-top:10px">Lai to ieslēgtu, vienreiz ievadiet savā telefonā šo kodu un nospiediet zvanīt.</p><p style="margin-top:6px"><code id="kods">**61*+37160000000**${S.sek}#</code></p></section>
+  <section class="fl2"><h2>Dati</h2><p class="mut" style="margin-top:8px">Sarunas glabājam 30 dienas, tad tās izdzēšas pašas.</p><div class="acts" style="margin-bottom:0"><button class="btn" data-a="csv">Lejupielādēt zvanus</button></div></section>
+  <section class="fl2"><h2>Demo</h2><div class="acts" style="margin:12px 0 0"><button class="btn p" data-a="show">Parādīt, ko te var</button><button class="btn" data-a="live">Izmēģināt zvanu</button><button class="btn" data-a="cust">Pielāgot uzņēmumu</button><button class="btn" data-a="reset">Sākt no jauna</button><button class="btn" data-a="offer">Kā dabūt šādu paneli</button></div></section></div>`;
+const VW={sod:vSod,zv:vZv,dar:vDar,as:vAs,par:vPar,iest:vIe};
+let lastV='',lastF='';
+const render=()=>{const q=queue().length,v=$('#v'),kp={};if(lastV===U.v)for(const s of['.kn','.lst','.mn','.try .tk']){const x=$(s);if(x)kp[s]=x.scrollTop}const top=lastV===U.v?v.scrollTop:0;
+  const r=document.documentElement,h=S.krasa;r.dataset.th=DB.th||'l';r.style.setProperty('--c',h);r.style.setProperty('--ci',dark(h)?'#fff':NIGHT);
+  $('#co').innerHTML=`<i>${e(S.nosaukums[0]||'?')}</i><span><b>${e(S.nosaukums)}</b><span>${e(C.nozare)}</span></span>`;$('#co').setAttribute('aria-label',S.nosaukums+', pielāgot');
+  const m=MODES.find(m=>m[0]===S.mode);$('#ln').innerHTML=`${ic('m'+m[0])}<span><small>Kas ceļ klausuli</small>${m[3]}</span>`;
+  const cnt={sod:q,dar:S.calls.filter(c=>c.job?.st==='jauns').length,as:S.calls.filter(c=>c.tips==='nezina'&&!c.nez).length};
+  $('#nav').innerHTML=[...NAV,['iest','Iestatījumi']].map(n=>`<button class="nv n-${n[0]}" data-a="go" data-v="${n[0]}"${U.v===n[0]?' aria-current="page"':''}>${ic(n[0])}<span>${n[1]}<small>${ND[n[0]]}</small></span>${cnt[n[0]]?`<em>${cnt[n[0]]}</em>`:''}</button>`).join('');
+  $('#th').innerHTML=ic(DB.th==='d'?'sun':'moon')+`<span>${DB.th==='d'?'Gaišs':'Tumšs'}</span>`;
+  $('#ci').placeholder=innerWidth<700?'Kas mainījies? Ko meklējat?':'Pasakiet, kas mainījies, vai pajautājiet jebko';
+  v.className=U.v==='zv'||U.v==='as'?'fix':'';v.innerHTML=VW[U.v]();v.dataset.v=U.v;if(lastV!==U.v)v.classList.add('en');else if(U.v==='sod'&&lastF!==U.foc)$('.foc')?.classList.add('fsw');
+  v.scrollTop=top;for(const k in kp){const x=$(k);if(x)x.scrollTop=kp[k]}lastV=U.v;lastF=U.foc;U.just=null;fit()};
+const fit=()=>{if(!CSS.supports('field-sizing','content'))$$('.qa textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'})};
+
+
+/* ---------- logi ---------- */
+const dlg=$('#dlg'),of=$('#of');
+const plan=(c,day)=>{const days=DAYS(),k=day||(c.job.kad?days[dix(c.job.kad)]:'Rīt');
+  dlg.innerHTML=`<form method="dialog" data-f="plan" data-v="${c.id}"><h2>${e(c.kas)}</h2><p class="mut">${e(c.vards)}. ${e(c.lauki.at(-1)[1])}</p><label>Diena<select id="pd">${days.map(d=>`<option${d===k?' selected':''}>${d}</option>`).join('')}</select></label><label>Laiks<select id="pt">${(()=>{const o=[];for(let h=0;h<24;h++)for(const m of['00','30'])o.push(String(h).padStart(2,'0')+':'+m);const v=c.job.laiks||'10:00';if(!o.includes(v)){o.push(v);o.sort()}return o.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')})()}</select></label><label>Kas dara<select id="pk">${[...A().komanda,'Es'].map(n=>`<option${n===c.job.kas?' selected':''}>${n}</option>`).join('')}</select></label><div class="acts"><button class="btn p">Saglabāt</button>${c.job.st==='planots'?`<button class="btn" type="button" data-a="done" data-v="${c.id}">Izdarīts</button>`:''}<button class="btn" type="button" data-a="open" data-v="${c.id}">Atvērt zvanu</button><button class="btn" type="button" data-a="cx">Atcelt</button></div></form>`;dlg.showModal()};
+const COL=['#ffb000','#5ec8f2','#ff9e8a','#4fd6b0','#c5e84a','#e8e8ee','#d63a2f','#1f7a4d'];
+const cust=()=>{dlg.innerHTML=`<form method="dialog" data-f="cust"><h2>Pielāgot sarunai</h2><label>Nozare<select id="xk">${ALL.map(c=>`<option value="${c.id}"${c.id===DB.k?' selected':''}>${e(c.nozare)}</option>`).join('')}</select></label><label>Uzņēmuma nosaukums<input id="xn" value="${e(S.nosaukums)}" maxlength="40" required></label><label>Uzņēmuma krāsa</label><div class="sws">${[...new Set([S.krasa.toLowerCase(),...COL])].map(c=>`<button type="button" data-a="col" data-v="${c}" style="background:${c}" aria-label="Krāsa ${c}" aria-pressed="${c===S.krasa.toLowerCase()}"></button>`).join('')}</div><label>Viena darba vidējā cena, €<input id="xc" inputmode="numeric" value="${S.cena}"></label><div class="acts"><button class="btn p">Saglabāt</button><button class="btn" type="button" data-a="cx">Atcelt</button><button class="btn" type="button" data-a="reset">Sākt no jauna</button></div></form>`;dlg.dataset.c=S.krasa;dlg.showModal();
+  $('#xk').onchange=x=>{const c=ALL.find(c=>c.id===x.target.value),s=DB.per[c.id];$('#xn').value=s?s.nosaukums:c.nosaukums;$('#xc').value=s?s.cena:c.darbaCena;dlg.dataset.c=s?s.krasa:c.krasa;$$('.sws button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===dlg.dataset.c.toLowerCase()))}};
+const offer=()=>{of.innerHTML=`<h2>Šādu paneli uztaisām uzņēmumam ${e(S.nosaukums)}</h2><ul><li>Jūsu nosaukums un krāsas</li><li>Asistents, ko mācāt pats</li><li>Zvani, sarunas un piezīmes</li><li>Darbi ar laiku un cilvēku</li><li>Īsziņas visai komandai</li><li>Atskaite katru nedēļu</li></ul><a class="tel" href="tel:+37120921114">+371 2092 1114</a><p>Ņikita, 2FOLD. Šis ir demo, zvani tajā ir izdomāti.</p><div class="acts"><button class="btn w" data-a="ofx">Atpakaļ uz paneli</button></div>`;of.showModal()};
+const reset=()=>{const k=DB.k,o={nosaukums:S.nosaukums,krasa:S.krasa,cena:S.cena};S=seed(C);Object.assign(S,o);DB.per[k]=S;P=null;Object.assign(U,{v:'sod',sel:null,hit:null,fl:'visi',q:'',tab:'cenas',newId:null,op:false,foc:null,tabo:false});save();drawProp();render()};
+
+/* ---------- zvans pilnā ekrānā: saruna kreisajā pusē, pieraksts top labajā ---------- */
+let LT,FN=null;const stg=$('#stage');
+const stage=(z,o)=>{clearInterval(LT);let i=0,sec=0;const n=z.runa.length;
+  stg.innerHTML=`<div class="sgw"><header><div><p>${o.live?'Zvana klients':'Saruna vēlreiz'}</p><h2>${e(o.live?'+371 2••• ••'+z.nr:z.vards)}</h2></div><div class="wv" aria-hidden="true">${SKY.concat(SKY).map((h,j)=>`<i style="--i:${j};background:${j%24<5||j%24>20?'#4b56a8':h}"></i>`).join('')}</div><b class="tm">0:00</b><button class="btn g" data-a="stx">Aizvērt</button></header>
+  <div class="sb"><section><div class="tk" aria-live="polite"></div></section><section class="nt"><h3>Asistents pieraksta</h3><dl>${z.lauki.map(l=>`<div><dt>${e(l[0])}</dt><dd>${e(l[1])}</dd></div>`).join('')}</dl><div class="ph" hidden><small>Īsziņa Jums, tikko</small><p>${e(z.sms)}</p></div><div class="fin" hidden></div></section></div></div>`;
+  if(!stg.open)stg.showModal();const t=stg.querySelector('.tk'),F=[...stg.querySelectorAll('dl>div')],wv=stg.querySelector('.wv');
+  const end=()=>{clearInterval(LT);FN=null;wv.classList.add('off');stg.querySelector('.ph').hidden=false;const f=stg.querySelector('.fin');f.hidden=false;
+    if(o.live){S.calls.unshift({...cl(z),id:'live',d:'Šodien',laiks:'Tikko',back:false,nez:false,note:'',job:z.tips==='darbs'?{st:'jauns',kad:'',laiks:'',kas:''}:null});S.live=true;U.foc='live';save();render();f.innerHTML=`<button class="btn w" data-a="stx">Parādīt sarakstā</button>${z.tips==='darbs'?'<button class="btn g" data-a="stplan">Ielikt laiku</button>':''}`}
+    else f.innerHTML=`<button class="btn w" data-a="stx">Atpakaļ uz zvanu</button>`;f.scrollIntoView({block:'nearest'})};
+  const step=()=>{if(i>=n)return end();const r=z.runa[i],p=document.createElement('p');p.textContent=V(r[1]);if(r[2]){const s=document.createElement('small');s.textContent=r[2];p.append(s)}if(r[0]==='a')p.className='me';wv.classList.toggle('as',r[0]==='a');t.append(p);t.scrollTop=1e5;
+    z.lauki.forEach((l,j)=>{if(l[2]===i)setTimeout(()=>F[j].classList.add('on'),420+j%3*160)});i++;sec+=4+Math.round(r[1].length/14);stg.querySelector('.tm').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};FN=o.live?end:null;step();LT=setInterval(step,o.ms||1500)};
+const live=()=>{if(S.live){S.calls=S.calls.filter(c=>c.id!=='live');S.live=false}go('sod');stage(C.zvani.at(-1),{live:1})};
+/* aizver agrāk: zvans tāpat nonāk sarakstā */
+const stx=()=>{FN&&FN();stg.open&&stg.close()};
+stg.addEventListener('close',()=>{clearInterval(LT);FN&&FN()});
+
+/* ---------- vadīta izrāde ---------- */
+let TT=[];const later=(f,ms)=>TT.push(setTimeout(f,ms));
+const typ=(el,t,cb)=>{const x=$(el);if(!x)return cb&&cb();let i=0;const s=()=>{const y=$(el);if(!y)return;y.value=t.slice(0,++i);i<t.length?later(s,24):cb&&later(cb,350)};s()};
+const nez=()=>S.calls.find(c=>c.tips==='nezina');
+const ST=[
+ ['Jūsu diena vienā skatā','Katrs karodziņš ir zvans. Krāsa rāda stundu. Kas izdarīts, tas nolaižas.',()=>go('sod')],
+ ['Uzrakstiet vienu teikumu, un cena mainās','Panelis parāda, kas mainīsies un ko asistents teiks.',()=>{go('sod');typ('#ci',A().maci[0],()=>submit(A().maci[0]))}],
+ ['Asistents to zina uzreiz','Pajautājiet kā klients, un dzirdēsiet jauno cenu.',()=>{const p=teach(A().maci[0]);if(p.k==='t'){P=p;apply()}else go('as');later(()=>chat(A().testi[0]),500)}],
+ ['Ko asistents nezina, to iemācāt vienreiz','Klients saņem atbildi, un nākamajam asistents atbildēs pats.',()=>{const c=nez();U.foc=c.id;go('sod');later(()=>$('.foc')?.scrollIntoView({block:'nearest'}),100);typ('#an-'+c.id,A().atbildeNezina,()=>answer(c,A().atbildeNezina))}],
+ ['Tas pats jautājums, tagad ar atbildi','Asistents neizdomā. Zem atbildes redzams, no kurienes tā ir.',()=>{const c=nez();if(!c.nez){S.know.atb.unshift({id:id(),j:A().testNezina,a:sent(A().atbildeNezina)});c.nez=c.back=true;save()}go('as',{tab:'atb',tabo:true});later(()=>chat(A().testNezina),400)}],
+ ['Svētku darba laiks','Uzrakstāt vienreiz, un asistents to pasaka visiem.',()=>{go('as',{tab:'laiks',tabo:true});typ('#ci',A().maci[1],()=>{submit(A().maci[1]);later(()=>{if(P?.k==='t'){apply();later(()=>chat('Cikos strādājat svētkos?'),400)}},1300)})}],
+ ['Redzat, ko klients tiešām teica','Pieskarieties adresei vai problēmai, un iedegas īstais teikums.',()=>{const c=S.calls.find(c=>c.valoda==='ru')||S.calls[0];U.op=true;go('zv',{sel:c.id,hit:null,fl:'visi',q:''});later(()=>{const l=c.lauki[1];U.hit=l[2];U.hl=l[0];render()},900)}],
+ ['Pajautājiet panelim','Nav jāmeklē sarakstā.',()=>{U.op=false;go('sod');typ('#ci',A().jautPanelim,()=>submit(A().jautPanelim))}],
+ ['Nedēļa ar visiem darbiem','Velkat darbu uz dienu, ieliekat laiku un cilvēku.',()=>{P=null;drawProp();go('dar')}],
+ ['Izvēlaties, kas ceļ klausuli','Jūs, asistents vai brīvdiena. Viens pieskāriens.',()=>{go('sod');S.mode='as';save();render();$('#who').scrollIntoView({block:'nearest'})}],
+ ['Cik tas ir vērts','Ierakstāt sava darba vidējo cenu un redzat aplēsi. Un stundas, kad Jums zvana.',()=>go('par')],
+ ['Īsziņas saņem arī komanda','Katram savs: visi zvani vai tikai steidzamie.',()=>go('iest')],
+ ['Un tagad zvana klients','Asistents runā, un pieraksts top pats.',()=>live()]];
+const box=$('#show');
+const stopT=()=>{TT.forEach(clearTimeout);TT=[];stx();$('#ts').hidden=true};
+const show=i=>{stopT();if(i>=ST.length){endShow();offer();return}if(i<0)return;
+  if(!W){reset();W={snap:[]}}
+  if(W.snap[i]){S=JSON.parse(W.snap[i]);DB.per[DB.k]=S}else W.snap[i]=J(S);
+  W.i=i;P=null;drawProp();$('#ci').value='';U.op=false;const s=ST[i];document.body.classList.add('on-show');box.hidden=false;$('#sug').hidden=true;
+  box.innerHTML=`<div aria-live="polite"><b>${s[0]}</b><p>${s[1]}</p></div><div class="bs"><span class="n">${i+1} no ${ST.length}</span><button class="btn" data-a="shx">Beigt</button><button class="btn" data-a="shb"${i?'':' disabled style="opacity:.4"'}>Atpakaļ</button><button class="btn p" data-a="shn" id="shn">${i===ST.length-1?'Pabeigt':'Tālāk'}</button></div>`;
+  s[2]();document.documentElement.style.setProperty('--sh',box.offsetHeight+'px')};
+const endShow=()=>{stopT();W=null;box.hidden=true;document.body.classList.remove('on-show')};
+
+/* ---------- notikumi ---------- */
+const csv=()=>{const q=s=>'"'+String(s).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"',t='\ufeff'+[['Diena','Laiks','Vārds','Par ko','Kopsavilkums'],...S.calls.map(c=>[c.d,c.laiks,c.vards,c.kas,c.sms])].map(r=>r.map(q).join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='zvani.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);toast('Zvani lejupielādēti failā zvani.csv')};
+const ACT={
+ go:v=>{U.op=false;U.tabo=false;go(v,v==='zv'&&innerWidth>860&&!U.sel?{sel:S.calls[0].id,hit:null}:{})},
+ open:v=>{$('#ts').hidden=true;dlg.open&&dlg.close();P=null;drawProp();U.op=true;if(U.v==='zv'){U.sel=v;U.hit=null;render();const d=$('.det');if(d)d.scrollTop=0}else go('zv',{sel:v,hit:null,fl:'visi',q:''})},
+ shut:()=>{U.op=false;render()},fl:v=>{U.fl=v;const L=flt();if(innerWidth>860&&L.length&&!L.some(c=>c.id===U.sel)){U.sel=L[0].id;U.hit=null}render()},
+ hit:(v,b)=>{const same=U.hit===+v&&U.hl===b.dataset.l;U.hit=same?null:+v;U.hl=b.dataset.l;const d=$('.det'),t=d.scrollTop;render();$('.det').scrollTop=t;const h=$('.hit');h&&h.scrollIntoView({block:'nearest'})},
+ tel:v=>toast(`Demo: šeit sāktos zvans, ${call(v).vards}`),wa:v=>toast(`Demo: šeit atvērtos WhatsApp, ${call(v).vards}`),
+ back:v=>fold(v,()=>{call(v).back=true;save();render();toast('Atzīmēts: atzvanīts')}),plan:v=>plan(call(v)),done:v=>{dlg.open&&dlg.close();const c=call(v);c.job.st='gatavs';c.back=true;save();render();toast('Darbs izdarīts')},
+ mode:v=>{S.mode=v;save();render();const z=$('#lidz');if(z&&S.lidz!==z.value){S.lidz=z.value;save()}toast({es:'Klausuli ceļat Jūs, asistents palīdz',as:'Asistents atbild uzreiz',br:'Brīvdiena ieslēgta'}[v])},
+ tab:v=>{U.tab=v;U.tabo=true;U.newId=null;render();const k=$('.kn');if(k)k.scrollTop=0;if(innerWidth<861)$('#v').scrollTop=0},tabx:()=>{U.tabo=false;render()},
+ foc:v=>{U.foc=v;render();$('.foc')?.scrollIntoView({block:'nearest'})},replay:v=>stage(call(v),{ms:1100}),stx,stplan:()=>{stx();plan(call('live'))},th:()=>{DB.th=DB.th==='d'?'l':'d';save();render()},line:()=>{go('sod');$('#who').scrollIntoView({block:'center'});$('#who').classList.add('new')},lamp:v=>chat(CHK()[v].q),apply,alt:()=>{P=P.alt.f();drawProp()},noprop:()=>{P=null;drawProp()},undo,
+ kx:(v,b)=>{const k=b.dataset.k,x=S.know[k].find(x=>x.id===v);commit('Izdzēsts: '+(x.n||x.j||x.t),()=>{S.know[k]=S.know[k].filter(y=>y.id!==v)})},
+ lx:(v,b)=>{const k=b.dataset.k,x=S.know[k][v];commit('Izdzēsts: '+(x.n||x),()=>S.know[k].splice(v,1))},
+ jx:v=>{const x=S.know.jauta[v];commit((x.on?'Vairs nejautā: ':'Jautās: ')+x.n,()=>{S.know.jauta[v].on=!x.on})},
+ dayx:v=>commit(DN[v]+(S.know.laiks[v]?': slēgts':': atvērts'),()=>{S.know.laiks[v]=S.know.laiks[v]?null:['09:00','18:00']}),
+ bal:v=>v!==S.know.balss&&commit(v==='v'?'Vīrieša balss':'Sievietes balss',()=>{S.know.balss=v}),
+ val:v=>{if(v==='lv')return toast('Latviešu valoda paliek vienmēr ieslēgta');commit('Mainītas valodas',()=>{S.know.val[v]=!S.know.val[v]})},
+ sug:v=>chat(A().testi[v]),src:v=>{const s=S.chat[v].src;U.tab=s[0];U.tabo=true;U.newId=s[2]||null;render();const x=$('.new')||$('.kn');x.scrollIntoView({block:'center'})},
+ learn:v=>{const q=S.chat[v].no;U.tab='atb';U.tabo=true;render();$('#aj').value=cap(q);$('#aa').focus()},
+ so:v=>{const s=S.sms.find(x=>x.id===v);s.on=!s.on;save();render()},pan:v=>{const s=S.sms.find(x=>x.id===v);s.pan=!s.pan;save();render()},
+ totry:()=>$('.try').scrollIntoView({block:'end'}),print:()=>window.print(),csv,live:()=>live(),cust,cx:()=>dlg.close(),col:v=>{dlg.dataset.c=v;$$('.sws button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))},
+ reset:()=>{dlg.open&&dlg.close();stopT();if(W)endShow();const k=dlg.dataset.c;S.nosaukums=C.nosaukums;S.krasa=C.krasa;S.cena=C.darbaCena;reset();toast('Demo sākts no jauna')},offer,ofx:()=>of.close(),
+ show:()=>{W=null;show(0)},shx:endShow,shb:()=>show(W.i-1),shn:()=>show(W.i+1)};
+document.addEventListener('click',x=>{const b=x.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset.v,b)});
+const num=s=>{const n=parseFloat(String(s).replace(',','.').replace(/[^\d.]/g,''));return isFinite(n)&&n>=0?Math.round(n*100)/100:null};
+document.addEventListener('submit',x=>{const f=x.target,k=f.dataset.f,v=f.dataset.v,g=i=>$('#'+i).value.trim();x.preventDefault();
+ if(f.id==='cmd'){if(!$('#sug').hidden&&SG.length&&$('#ci').value.trim())return runS(SI<0?0:SI);$('#sug').hidden=true;return submit($('#ci').value)}
+ if(k==='ans')answer(call(v),$('#an-'+v).value);
+ if(k==='chat'){const q=g('cq');if(q){chat(q);innerWidth>860&&$('#cq').focus()}}
+ if(k==='fix'){const t=g('fx').replace(/^citreiz\s+(saki|teic)[, ]*(ka\s+)?/i,'');if(t.length>3){const c=call(v),i=id();commit('Iemācīts: '+c.kas,()=>S.know.atb.unshift({id:i,j:c.kas,a:sent(t),auto:1}))}else toast('Uzrakstiet, ko asistentam teikt')}
+ if(k==='padd'){const n=g('pn'),c=num(g('pc'));if(!n||c===null)return toast('Vajag nosaukumu un cenu');const i=id();commit(`Jauna cena: ${n}, ${eur(c)}`,()=>S.know.cenas.push({id:i,n:cap(n),c}),i)}
+ if(k==='aadd'){const j=g('aj'),a=g('aa');if(!j||!a)return toast('Vajag jautājumu un atbildi');const i=id();commit('Iemācīts: '+j,()=>S.know.atb.push({id:i,j:cap(j),a:sent(a)}),i)}
+ if(k==='ladd'){const t=g('la'),z=f.dataset.k;if(t)commit('Pielikts: '+t,()=>S.know[z].push(z==='jauta'?{n:cap(t),on:true}:t))}
+ if(k==='sadd'){const n=g('sn'),r=g('sr');if(!n||r.replace(/\D/g,'').length<8)return toast('Vajag vārdu un telefona numuru');S.sms.push({id:id(),n,nr:r,k:'visi',on:true});save();render();toast(n+' saņems īsziņas')}
+ if(k==='plan'){const c=call(v);c.job={st:'planots',kad:g('pd'),laiks:g('pt'),kas:g('pk')};if(!c.steidzami)c.back=true;dlg.close();fold(v,()=>{save();render();toast(`Ieplānots: ${c.job.kad.toLowerCase()} ${c.job.laiks}, ${c.job.kas}`)})}
+ if(k==='cust'){const k2=g('xk'),n=g('xn'),c=num(g('xc'));if(k2!==DB.k){load(k2);Object.assign(U,{v:'sod',sel:null,hit:null,tab:'cenas'});P=null;drawProp()}S.nosaukums=n||C.nosaukums;S.krasa=dlg.dataset.c;if(c)S.cena=c;dlg.close();if(W)endShow();save();render()}});
+document.addEventListener('change',x=>{const t=x.target,c=t.dataset.c,v=t.dataset.v,K=S.know;
+ if(t.id==='note'){call(v).note=t.value;save();toast('Piezīme saglabāta')}
+ if(t.id==='lidz'){S.lidz=t.value;save()}
+ if(c==='sk'){S.sms.find(x=>x.id===v).k=t.value;save();toast('Saglabāts')}
+ if(c==='cn'||c==='cc'){const p=K.cenas.find(y=>y.id===v),n=t.value.trim(),z=num(n);if(c==='cc'){if(z===null){t.value=p.c;return toast('Cenai jābūt skaitlim')}if(z!==p.c)commit(`${p.n}: ${eur(p.c)} uz ${eur(z)}`,()=>{p.c=z})}else if(n&&n!==p.n)commit('Pārsaukts: '+n,()=>{p.n=n});else t.value=p.n}
+ if(c==='aj'||c==='aa'){const p=K.atb.find(y=>y.id===v),n=t.value.trim(),f=c==='aj'?'j':'a';if(n&&n!==p[f])commit('Mainīta atbilde: '+(f==='j'?n:p.j),()=>{p[f]=n});else t.value=p[f]}
+ if(c==='h0'||c==='h1'){const h=[...K.laiks[v]];h[+c[1]]=t.value;if(h[0]>=h[1]){render();return toast('Sākumam jābūt pirms beigām')}commit(`${DN[v]}: ${h[0]} līdz ${h[1]}`,()=>{K.laiks[v]=h})}
+ if(c==='sv'){const n=t.value.trim();if(!/asistent/i.test(n)){t.value=V(K.sv);return toast('Vārdam asistents jāpaliek, lai zvanītājs zina, ar ko runā')}if(n!==V(K.sv))commit('Mainīts sveiciens',()=>{K.sv=n.replaceAll(S.nosaukums,'{V}')})}
+ if(c==='avg'){const z=num(t.value);if(z){S.cena=z;save();$('#est').textContent=eur(A().nedelaDarbi*z)}else t.value=S.cena}});
+const ci=$('#ci');ci.addEventListener('focus',drawS);ci.addEventListener('blur',()=>setTimeout(()=>{$('#sug').hidden=true},140));
+$('#sug').addEventListener('pointerdown',x=>x.preventDefault());$('#sug').addEventListener('click',x=>{const b=x.target.closest('[data-s]');b&&runS(+b.dataset.s)});
+ci.addEventListener('keydown',x=>{if(x.key==='ArrowDown'||x.key==='ArrowUp'){if(!SG.length)return;x.preventDefault();SI=(SI+(x.key==='ArrowDown'?1:-1)+SG.length)%SG.length;drawS();ci.setAttribute('aria-activedescendant','sg'+SI)}if(x.key==='Escape')$('#sug').hidden=true});
+/* vilkšana uz dienu */
+let DG=null;document.addEventListener('dragstart',x=>{const b=x.target.closest?.('[data-d]');if(!b)return;DG=b.dataset.d;x.dataTransfer.setData('text/plain',DG);x.dataTransfer.effectAllowed='move';b.classList.add('dg')});
+const dz=x=>DG&&x.target.closest?.('[data-day]');document.addEventListener('dragover',x=>{const z=dz(x);$$('.wk .ov').forEach(y=>y!==z&&y.classList.remove('ov'));if(z){x.preventDefault();z.classList.add('ov')}});
+document.addEventListener('drop',x=>{const z=dz(x);if(z){x.preventDefault();plan(call(DG),z.dataset.day)}});document.addEventListener('dragend',()=>{DG=null;$$('.ov,.dg').forEach(y=>y.classList.remove('ov','dg'))});
+document.addEventListener('input',x=>{const t=x.target;if(t===ci){SI=-1;drawS()}if(t.id==='zq'){U.q=t.value;$('#rows').innerHTML=rows()}if(t.id==='sek'){S.sek=+t.value;save();$('#sekt').textContent=S.sek+' sekundes';$('#kods').textContent=`**61*+37160000000**${S.sek}#`}});
+const tip=b=>{const t=$('#tip');if(!t)return;if(!b){t.hidden=true;return}const p=b.parentElement.getBoundingClientRect(),r=b.getBoundingClientRect(),n=+b.dataset.n,h=+b.dataset.h;t.textContent=`${h}:00 līdz ${h+1}:00, ${n} ${pl(n,'zvans','zvani')}`;t.hidden=false;const w=t.offsetWidth/2;t.style.left=Math.min(p.width-w,Math.max(w,r.left-p.left+r.width/2))+'px'};
+document.addEventListener('pointerover',x=>tip(x.target.closest('.bars button')));document.addEventListener('focusin',x=>x.target.closest('.bars button')&&tip(x.target));
+document.addEventListener('keydown',x=>{if((x.ctrlKey||x.metaKey)&&x.key.toLowerCase()==='k'){x.preventDefault();ci.focus()}if(x.key==='Escape'&&!dlg.open&&!of.open&&!stg.open){if(P){P=null;drawProp()}else if(W)endShow()}
+ if(!W||dlg.open||of.open||(/INPUT|TEXTAREA|SELECT/.test(x.target.tagName)&&x.target.value))return;if(x.key==='ArrowRight'){x.preventDefault();show(W.i+1)}if(x.key==='ArrowLeft'){x.preventDefault();show(W.i-1)}});
+let RW=innerWidth;addEventListener('resize',()=>{if(RW!==innerWidth&&(U.v==='sod'||U.v==='dar')&&!document.activeElement?.closest?.('#v')){RW=innerWidth;render()}});
+load(DB.k);render();window.PAN={U,CHK,sugg,plan,stage,get S(){return S},load:k=>{load(k);render()},reply,teach,ask,submit,apply,show,go,reset,undo,chat,queue,live};
+/* lapa */
+if(window.parent!==window){DB.th='l';render();addEventListener('message',x=>{if(x.source!==window.parent||!x.data||typeof x.data!=='object')return;const {k,v,zvans}=x.data;
+ if(ALL.some(c=>c.id===k)&&k!==DB.k){dlg.open&&dlg.close();stg.open&&stg.close();if(W)endShow();load(k);Object.assign(U,{v:'sod',sel:null,hit:null,tab:'cenas'});P=null;drawProp();render()}
+ if(VW[v])go(v);if(zvans)live()})}
+
+}
+</script></body></html>
