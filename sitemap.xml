@@ -1,11 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://2folddigital.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://2folddigital.com/partneri/</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/ai-zvanu-atbildetajs/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/ai-zvanu-atbildetajs/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ai-zvanu-atbildetajs/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/ai-zvanu-atbildetajs/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/ai-zvanu-atbildetajs/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ai-zvanu-atbildetajs/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/ai-zvanu-atbildetajs/ru/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/ai-zvanu-atbildetajs/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ai-zvanu-atbildetajs/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/neatbildets-zvans/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/neatbildets-zvans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/neatbildets-zvans/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/neatbildets-zvans/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/neatbildets-zvans/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/neatbildets-zvans/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/neatbildets-zvans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/neatbildets-zvans/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/neatbildets-zvans/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/neatbildets-zvans/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/neatbildets-zvans/ru/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/neatbildets-zvans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/neatbildets-zvans/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/neatbildets-zvans/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/neatbildets-zvans/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/evakuatoriem/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/evakuatoriem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/evakuatoriem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/evakuatoriem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/evakuatoriem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/evakuatoriem/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/evakuatoriem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/evakuatoriem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/evakuatoriem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/evakuatoriem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/evakuatoriem/ru/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/evakuatoriem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/evakuatoriem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/evakuatoriem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/evakuatoriem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/autoservisiem/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/autoservisiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/autoservisiem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/autoservisiem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/autoservisiem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/autoservisiem/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/autoservisiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/autoservisiem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/autoservisiem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/autoservisiem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/autoservisiem/ru/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/autoservisiem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/autoservisiem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/autoservisiem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/autoservisiem/"/>
   </url>
 </urlset>

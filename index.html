@@ -14,8 +14,8 @@
      the policy in site/_headers. A new outside service (analytics, a chat
      widget, an embedded map) must be added here too, or the browser blocks it. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://chat-assistant-production.up.railway.app https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://formspree.io https://chat-assistant-production.up.railway.app; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
-<title data-lv="2FOLD — automatizācija vietējiem uzņēmumiem Rīgā un Latvijā" data-en="2FOLD — automation for local businesses in Riga and Latvia" data-ru="2FOLD — автоматизация для местного бизнеса в Риге и Латвии">2FOLD — automatizācija vietējiem uzņēmumiem Rīgā un Latvijā</title>
-<meta name="description" content="Neatbildēts zvans? Klients uzreiz saņem īsziņu, un MI atbild zvaniem un mājaslapā. Uzstādām nedēļā, pirmā nedēļa bez maksas.">
+<title data-lv="2FOLD: AI zvanu atbildētājs uzņēmumiem Rīgā un Latvijā" data-en="2FOLD: AI phone answering for businesses in Riga and Latvia" data-ru="2FOLD: ИИ-автоответчик на звонки для бизнеса в Риге и Латвии">2FOLD: AI zvanu atbildētājs uzņēmumiem Rīgā un Latvijā</title>
+<meta name="description" content="AI asistents atbild uz zvaniem jūsu uzņēmuma vārdā un atsūta īsziņu: kas zvanīja un ko vajag. No 39 € mēnesī, pirmā nedēļa bez maksas. Rīga un visa Latvija.">
 <!-- Google Search Console ownership proof for https://2folddigital.com.
      Leave it in place: Google re-checks it, and removing it unverifies the
      site. It is public by design and grants nothing on its own. -->
@@ -74,7 +74,7 @@
       "@type": "Organization",
       "@id": "https://2folddigital.com/#org",
       "name": "2FOLD",
-      "alternateName": ["TwoFold", "2FOLD Digital"],
+      "alternateName": ["2folddigital", "2folddigital.com", "TwoFold", "2FOLD Digital"],
       "legalName": "Ņikita Kuzminskis",
       "taxID": "25050924764",
       "url": "https://2folddigital.com/",
@@ -84,7 +84,7 @@
       "telephone": "+37120921114",
       "address": {"@type": "PostalAddress", "addressLocality": "Rīga", "addressCountry": "LV"},
       "areaServed": [{"@type": "City", "name": "Rīga"}, {"@type": "Country", "name": "Latvia"}],
-      "description": "Mazas, strādājošas automatizācijas uzņēmumiem Rīgā un visā Latvijā: automātiska īsziņa uz neatbildētu zvanu, mājaslapas tērzētavas asistents un MI zvanu atbildētājs.",
+      "description": "Mazas, strādājošas automatizācijas uzņēmumiem Rīgā un visā Latvijā: automātiska īsziņa uz neatbildētu zvanu, mājaslapas tērzētavas asistents un AI zvanu atbildētājs.",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
@@ -104,6 +104,7 @@
     {
       "@type": "Service",
       "name": "Automātiska atbilde uz nepieņemtu zvanu",
+      "url": "https://2folddigital.com/neatbildets-zvans/",
       "alternateName": "Missed-call text-back",
       "description": "Tiklīdz zvans paliek bez atbildes, zvanītājs automātiski saņem īsziņu.",
       "provider": {"@id": "https://2folddigital.com/#org"},
@@ -163,7 +164,8 @@
     },
     {
       "@type": "Service",
-      "name": "MI zvanu atbildētājs",
+      "name": "AI zvanu atbildētājs",
+      "url": "https://2folddigital.com/ai-zvanu-atbildetajs/",
       "alternateName": "AI phone answering",
       "description": "Balss atbild uz tālruni dienu un nakti, atbild uz jautājumiem un pieņem ziņas.",
       "provider": {"@id": "https://2folddigital.com/#org"},
@@ -2615,6 +2617,8 @@
 
   /* ── trades strip ── */
   .trades{max-width:1320px; margin:0 auto; padding:0 32px clamp(20px, 3vw, 40px); display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px;}
+  .trades-list a{color:inherit; text-decoration:underline; text-decoration-color:rgba(110,136,255,.7); text-underline-offset:4px; display:inline-block; padding:6px 0;}
+  .trades-list a:hover{text-decoration-color:currentColor;}
   .trades-k{margin:0; font-size:0.98rem; color:#D6D8E2;}
   .trades-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px;}
   .trades-list li{
@@ -3314,7 +3318,7 @@
         <span class="line line-problem"><span class="line-in" data-lv="Jūs strādājat." data-en="You work." data-ru="Вы работаете.">Jūs strādājat.</span></span>
         <span class="line line-solution"><span class="line-in" data-lv="Mēs atbildam." data-en="We answer." data-ru="Мы отвечаем.">Mēs atbildam.</span></span>
       </h1>
-      <p class="subhead" data-lv="MI asistents atbild uz zvaniem jūsu uzņēmuma vārdā, kad jūs nevarat pacelt, un uzreiz atsūta jums īsziņu: kas zvanīja un ko vajag." data-en="An AI assistant answers calls in your business's name when you can't pick up, and texts you right away: who called and what they need." data-ru="ИИ-ассистент отвечает на звонки от имени вашей компании, когда вы не можете взять трубку, и сразу присылает вам SMS: кто звонил и что нужно.">MI asistents atbild uz zvaniem jūsu uzņēmuma vārdā, kad jūs nevarat pacelt, un uzreiz atsūta jums īsziņu: kas zvanīja un ko vajag.</p>
+      <p class="subhead" data-lv="AI asistents atbild uz zvaniem jūsu uzņēmuma vārdā, kad jūs nevarat pacelt, un uzreiz atsūta jums īsziņu: kas zvanīja un ko vajag." data-en="An AI assistant answers calls in your business's name when you can't pick up, and texts you right away: who called and what they need." data-ru="ИИ-ассистент отвечает на звонки от имени вашей компании, когда вы не можете взять трубку, и сразу присылает вам SMS: кто звонил и что нужно.">AI asistents atbild uz zvaniem jūsu uzņēmuma vārdā, kad jūs nevarat pacelt, un uzreiz atsūta jums īsziņu: kas zvanīja un ko vajag.</p>
       <div class="hero-actions">
         <span class="cta-wrap"><button type="button" class="cta" id="openContact"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult" data-ru="Записаться на бесплатную консультацию">Pieteikties bezmaksas konsultācijai</span></button></span>
         <a class="cta-ghost" id="heroPricing" href="#pricing" data-lv="Skatīt cenas" data-en="See pricing" data-ru="Посмотреть цены">Skatīt cenas</a>
@@ -3336,7 +3340,8 @@
 <div class="trades">
   <p class="trades-k" data-lv="Der uzņēmumiem, kur telefons zvana visu dienu:" data-en="Made for businesses whose phone rings all day:" data-ru="Для компаний, где телефон звонит весь день:">Der uzņēmumiem, kur telefons zvana visu dienu:</p>
   <ul class="trades-list">
-    <li><span aria-hidden="true">🔧</span><span data-lv="Autoservisi" data-en="Car services" data-ru="Автосервисы">Autoservisi</span></li>
+    <li><span aria-hidden="true">🔧</span><a href="/autoservisiem/"><span data-lv="Autoservisi" data-en="Car services" data-ru="Автосервисы">Autoservisi</span></a></li>
+    <li><span aria-hidden="true">🚚</span><a href="/evakuatoriem/"><span data-lv="Evakuatori" data-en="Tow trucks" data-ru="Эвакуаторы">Evakuatori</span></a></li>
     <li><span aria-hidden="true">✂️</span><span data-lv="Frizētavas" data-en="Hair salons" data-ru="Парикмахерские">Frizētavas</span></li>
     <li><span aria-hidden="true">🦷</span><span data-lv="Zobārstniecības" data-en="Dental clinics" data-ru="Стоматологии">Zobārstniecības</span></li>
     <li><span aria-hidden="true">💅</span><span data-lv="Skaistumkopšana" data-en="Beauty salons" data-ru="Салоны красоты">Skaistumkopšana</span></li>
@@ -3369,7 +3374,7 @@
     <li class="dl-item"><a class="service-link dl-link" href="#service-ai-phone">
       <span class="dl-time"><b>08:14</b> <span data-lv="zvans" data-en="a call" data-ru="звонок">zvans</span></span>
       <span class="dl-node" aria-hidden="true"><svg class="dl-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M21 19v1a3 3 0 01-3 3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-      <span class="dl-body"><span class="dl-name"><span data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</span></span>
+      <span class="dl-body"><span class="dl-name"><span data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</span></span>
       <span class="dl-text" data-lv="Balss, kas atbild uz jūsu tālruni dienu un nakti un pieņem ziņu." data-en="A voice that answers your line day and night and takes a message." data-ru="Голос, который отвечает на ваш телефон днём и ночью и принимает сообщение.">Balss, kas atbild uz jūsu tālruni dienu un nakti un pieņem ziņu.</span>
       <span class="dl-more"><span data-lv="Uzzināt vairāk" data-en="Learn more" data-ru="Подробнее">Uzzināt vairāk</span> <i aria-hidden="true">→</i></span></span>
     </a></li>
@@ -3465,7 +3470,7 @@
     <span class="try-ring" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span>
     <span class="try-copy">
       <span class="try-k" data-lv="Tagad izmēģiniet paši" data-en="Now try it yourself" data-ru="Теперь попробуйте сами">Tagad izmēģiniet paši</span>
-      <span class="try-t" data-lv="Piezvaniet mūsu MI asistentam" data-en="Call our AI assistant" data-ru="Позвоните нашему ИИ-ассистенту">Piezvaniet mūsu MI asistentam</span>
+      <span class="try-t" data-lv="Piezvaniet mūsu AI asistentam" data-en="Call our AI assistant" data-ru="Позвоните нашему ИИ-ассистенту">Piezvaniet mūsu AI asistentam</span>
       <span class="try-p" data-lv="Parunājiet ar to kā klients. Pēc zvana redzēsiet, cik vienkārši tas strādā." data-en="Talk to it like a customer would. After the call you'll see how simple it is." data-ru="Поговорите с ним как клиент. После звонка вы увидите, как просто это работает.">Parunājiet ar to kā klients. Pēc zvana redzēsiet, cik vienkārši tas strādā.</span>
     </span>
     <span class="try-end">
@@ -3654,7 +3659,7 @@
       <p class="fo-k"><span data-lv="Dibinātāju piedāvājums · līdz 28. februārim" data-en="Founding-client offer · until 28 February" data-ru="Предложение для первых клиентов · до 28 февраля">Dibinātāju piedāvājums · līdz 28. februārim</span></p>
       <h2 id="foundingTitle" class="fo-title"><span data-lv="Pirmajiem 5 uzņēmumiem" data-en="For the first 5 businesses" data-ru="Для первых 5 компаний">Pirmajiem 5 uzņēmumiem</span> <span class="key" data-lv="cena, kas nemainās." data-en="a price that never goes up." data-ru="цена, которая не меняется.">cena, kas nemainās.</span></h2>
       <div class="fo-prices">
-        <p class="fo-price"><span class="fo-what" data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</span><span class="fo-amt"><b data-lv="99&nbsp;€" data-en="€99" data-ru="99&nbsp;€">99&nbsp;€</b> <s data-lv="150&nbsp;€" data-en="€150" data-ru="150&nbsp;€">150&nbsp;€</s> <small data-lv="mēnesī" data-en="a month" data-ru="в месяц">mēnesī</small></span></p>
+        <p class="fo-price"><span class="fo-what" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</span><span class="fo-amt"><b data-lv="99&nbsp;€" data-en="€99" data-ru="99&nbsp;€">99&nbsp;€</b> <s data-lv="150&nbsp;€" data-en="€150" data-ru="150&nbsp;€">150&nbsp;€</s> <small data-lv="mēnesī" data-en="a month" data-ru="в месяц">mēnesī</small></span></p>
         <p class="fo-price"><span class="fo-what" data-lv="Atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back" data-ru="Ответ на пропущенный звонок">Atbilde uz nepieņemtu zvanu</span><span class="fo-amt"><b data-lv="39&nbsp;€" data-en="€39" data-ru="39&nbsp;€">39&nbsp;€</b> <s data-lv="60&nbsp;€" data-en="€60" data-ru="60&nbsp;€">60&nbsp;€</s> <small data-lv="mēnesī" data-en="a month" data-ru="в месяц">mēnesī</small></span></p>
       </div>
       <p class="fo-perks" data-lv="Uzstādīšana bez maksas · pirmā nedēļa bez maksas · cena nemainās, kamēr esat klients" data-en="Free setup · first week free · your price never goes up" data-ru="Настройка бесплатно · первая неделя бесплатно · цена не меняется, пока вы наш клиент">Uzstādīšana bez maksas · pirmā nedēļa bez maksas · cena nemainās, kamēr esat klients</p>
@@ -3770,7 +3775,7 @@
         <span class="fk-line" aria-hidden="true"><i class="fk-fill"></i></span>
         <h4 data-lv="Ar 2FOLD" data-en="With 2FOLD" data-ru="С 2FOLD">Ar 2FOLD</h4>
         <ol class="fk-list">
-          <li><time>14:32</time><p data-lv="MI asistents atbild frizētavas vārdā un pasaka, ka piektdien strādājat līdz 19:00." data-en="The AI assistant answers in the salon's name and says you work until 7pm on Friday." data-ru="ИИ-ассистент отвечает от имени парикмахерской и говорит, что в пятницу вы работаете до 19:00.">MI asistents atbild frizētavas vārdā un pasaka, ka piektdien strādājat līdz 19:00.</p></li>
+          <li><time>14:32</time><p data-lv="AI asistents atbild frizētavas vārdā un pasaka, ka piektdien strādājat līdz 19:00." data-en="The AI assistant answers in the salon's name and says you work until 7pm on Friday." data-ru="ИИ-ассистент отвечает от имени парикмахерской и говорит, что в пятницу вы работаете до 19:00.">AI asistents atbild frizētavas vārdā un pasaka, ka piektdien strādājat līdz 19:00.</p></li>
           <li><time>14:33</time><p data-lv="Jums īsziņa: Laura, +371 2••• ••17, piektdien pēc 17:00." data-en="A text for you: Laura, +371 2••• ••17, Friday after 5pm." data-ru="Вам SMS: Лаура, +371 2••• ••17, в пятницу после 17:00.">Jums īsziņa: Laura, +371 2••• ••17, piektdien pēc 17:00.</p></li>
           <li><time>14:41</time><p data-lv="Starp klientiem atzvanāt. Saruna ilgst vienu minūti." data-en="Between clients you call back. The call takes one minute." data-ru="Между клиентами вы перезваниваете. Разговор длится одну минуту.">Starp klientiem atzvanāt. Saruna ilgst vienu minūti.</p></li>
           <li><time data-lv="Piektdien, 17:30" data-en="Friday, 17:30" data-ru="Пятница, 17:30">Piektdien, 17:30</time><p data-lv="Laura sēž jūsu krēslā." data-en="Laura is in your chair." data-ru="Лаура сидит в вашем кресле.">Laura sēž jūsu krēslā.</p></li>
@@ -3885,7 +3890,7 @@
       <h2 class="footer-title"><span data-lv="Parunāsim par" data-en="Let's talk about" data-ru="Поговорим о">Parunāsim par</span> <span class="key" data-lv="jūsu uzņēmumu." data-en="your business." data-ru="вашей компании.">jūsu uzņēmumu.</span></h2>
       <p class="footer-sub"><strong class="key-text" data-lv="Bezmaksas konsultācija" data-en="A free consult" data-ru="Бесплатная консультация">Bezmaksas konsultācija</strong><span data-lv=" bez saistībām. Pastāstiet, kur zaudējat klientus, un mēs parādīsim, ko var automatizēt." data-en=", no strings attached. Tell us where you're losing customers and we'll show you what can be automated." data-ru=" без обязательств. Расскажите, где вы теряете клиентов, и мы покажем, что можно автоматизировать."> bez saistībām. Pastāstiet, kur zaudējat klientus, un mēs parādīsim, ko var automatizēt.</span></p>
       <div class="footer-actions"><span class="cta-wrap"><button type="button" class="cta" id="footerCta"><span data-lv="Pieteikties bezmaksas konsultācijai" data-en="Book a free consult" data-ru="Бесплатная консультация">Pieteikties bezmaksas konsultācijai</span><svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M9 4.5L12.5 8 9 11.5"/></svg></button></span>
-      <a class="hero-call footer-call" href="tel:+37167889202"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span><span class="hc-txt"><small data-lv="Vai paklausieties MI asistentu" data-en="Or hear the AI assistant" data-ru="Или послушайте ИИ-ассистента">Vai paklausieties MI asistentu</small><b>+371 6788 9202</b></span></a></div>
+      <a class="hero-call footer-call" href="tel:+37167889202"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5c-1.4 0-2.5 1.1-2.5 2.5 0 7.7 6.3 14 14 14 1.4 0 2.5-1.1 2.5-2.5v-2c0-.7-.5-1.3-1.1-1.5l-3-.9c-.6-.2-1.2 0-1.6.4l-1 1c-2-1-3.6-2.6-4.6-4.6l1-1c.4-.4.6-1 .4-1.6l-.9-3C9.3 4 8.7 3.5 8 3.5H6.5z"/></svg></span><span class="hc-txt"><small data-lv="Vai paklausieties AI asistentu" data-en="Or hear the AI assistant" data-ru="Или послушайте ИИ-ассистента">Vai paklausieties AI asistentu</small><b>+371 6788 9202</b></span></a></div>
     </div>
     <!-- The contact details, in a card of their own. A large copy of the
          mark stood here until 2026-10-11; the owner did not like it just
@@ -3905,6 +3910,8 @@
       <a class="footer-legal-link" href="#privacy" data-goto-legal="privacy" data-lv="Privātuma politika" data-en="Privacy policy" data-ru="Политика конфиденциальности">Privātuma politika</a>
       <a class="footer-legal-link" href="#terms" data-goto-legal="terms" data-lv="Lietošanas noteikumi" data-en="Terms of service" data-ru="Условия использования">Lietošanas noteikumi</a>
       <a class="footer-legal-link" href="/partneri/" data-lv="Partneru programma" data-en="Partner programme" data-ru="Партнёрская программа">Partneru programma</a>
+      <a class="footer-legal-link" href="/ai-zvanu-atbildetajs/" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</a>
+      <a class="footer-legal-link" href="/neatbildets-zvans/" data-lv="Īsziņa pēc neatbildēta zvana" data-en="Missed-call text" data-ru="SMS после пропущенного звонка">Īsziņa pēc neatbildēta zvana</a>
     </div>
     <!-- Who the business is, as the privacy policy (section 1) already
          states it. Keep the two in step. -->
@@ -3994,7 +4001,7 @@
           <option value="unsure" data-lv="Vēl neesmu izlēmis" data-en="Not sure yet" data-ru="Ещё не решил">Vēl neesmu izlēmis</option>
           <option value="missed-call" data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back" data-ru="Автоответ на пропущенный звонок">Automātiska atbilde uz nepieņemtu zvanu</option>
           <option value="chat-assistant" data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant" data-ru="Чат-ассистент для сайта">Mājaslapas tērzētavas asistents</option>
-          <option value="ai-phone" data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</option>
+          <option value="ai-phone" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</option>
           <option value="reminders" data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders" data-ru="Напоминания о записи">Atgādinājumi par pierakstiem</option>
           <option value="summary" data-lv="Dienas kopsavilkums" data-en="Daily summary" data-ru="Итоги дня">Dienas kopsavilkums</option>
           <option value="bundle-standard" data-lv="Standarta komplekts" data-en="Standard bundle" data-ru="Стандартный комплект">Standarta komplekts</option>
@@ -4039,7 +4046,8 @@
 
   <div class="body-copy">
     <p><span data-lv="Kad zvans uz jūsu uzņēmuma numuru paliek neatbildēts — esat aizņemts, ārpus darba laika, vai vienkārši nepaguvāt pacelt klausuli — zvanītājs uzreiz saņem īsziņu jūsu uzņēmuma vārdā. Nekādas jaunas ierīces, nekāda jauna numura: viss darbojas uz jūsu esošā biznesa tālruņa." data-en="When a call to your business number goes unanswered — you're busy, it's after hours, or you just couldn't get to the phone — the caller gets a text back immediately, sent as your business. No new device, no new number: it runs on the phone line you already use." data-ru="Когда звонок на номер вашей компании остаётся без ответа — вы заняты, рабочий день закончился или вы просто не успели взять трубку — звонящий сразу получает SMS от имени вашей компании. Никаких новых устройств, никакого нового номера: всё работает на вашем существующем рабочем телефоне.">Kad zvans uz jūsu uzņēmuma numuru paliek neatbildēts — esat aizņemts, ārpus darba laika, vai vienkārši nepaguvāt pacelt klausuli — zvanītājs uzreiz saņem īsziņu jūsu uzņēmuma vārdā. Nekādas jaunas ierīces, nekāda jauna numura: viss darbojas uz jūsu esošā biznesa tālruņa.</span></p>
-    <p><span data-lv="Ziņas teksts ir pielāgots jūsu uzņēmumam: īss paldies par zvanu, apstiprinājums, ka drīz sazināsieties, un veids, kā klients var uzreiz uzrakstīt atpakaļ. Jūs redzat katru sarunu vienuviet un varat pārņemt to jebkurā brīdī." data-en="The text is written for your business: a short acknowledgment, a promise that you'll follow up, and a way for the customer to write back right away. You see every conversation in one place and can jump in whenever you want." data-ru="Текст сообщения подстроен под вашу компанию: короткое спасибо за звонок, подтверждение, что вы скоро свяжетесь, и способ сразу написать в ответ. Вы видите каждый разговор в одном месте и можете подключиться в любой момент.">Ziņas teksts ir pielāgots jūsu uzņēmumam: īss paldies par zvanu, apstiprinājums, ka drīz sazināsieties, un veids, kā klients var uzreiz uzrakstīt atpakaļ. Jūs redzat katru sarunu vienuviet un varat pārņemt to jebkurā brīdī.</span></p>
+    <p><span data-lv="Ziņas teksts ir pielāgots jūsu uzņēmumam: ka zvans ir pamanīts un ka drīz atzvanīsiet. Uz šo automātisko īsziņu klients atbildēt nevar, tāpēc tekstā var ielikt numuru vai saiti, kur jums rakstīt." data-en="The text is written for your business: that you noticed the call and will call back soon. The customer can't reply to this automatic text, so it can include a number or a link where they can write to you." data-ru="Текст подстроен под вашу компанию: что звонок замечен и вы скоро перезвоните. Ответить на это автоматическое SMS нельзя, поэтому в текст можно добавить номер или ссылку, куда вам написать.">Ziņas teksts ir pielāgots jūsu uzņēmumam: ka zvans ir pamanīts un ka drīz atzvanīsiet. Uz šo automātisko īsziņu klients atbildēt nevar, tāpēc tekstā var ielikt numuru vai saiti, kur jums rakstīt.</span></p>
+    <p><a href="/neatbildets-zvans/" style="color:inherit;font-weight:700;text-underline-offset:4px" data-lv="Piemēri, cena un jautājumi" data-en="Examples, price and questions" data-ru="Примеры, цена и вопросы">Piemēri, cena un jautājumi</a></p>
   </div>
 
   <ol class="mini-steps">
@@ -4052,8 +4060,8 @@
       <p data-lv="Dažu sekunžu laikā, ar jūsu uzņēmuma vārdā parakstītu ziņu." data-en="Within seconds, sent under your business's name." data-ru="За несколько секунд, с сообщением от имени вашей компании.">Dažu sekunžu laikā, ar jūsu uzņēmuma vārdā parakstītu ziņu.</p>
     </div></li>
     <li><span class="num">3</span><div>
-      <h4 data-lv="Jūs redzat un pārņemat" data-en="You see it and take over" data-ru="Вы видите и подключаетесь">Jūs redzat un pārņemat</h4>
-      <p data-lv="Visa sarunu vēsture pieejama vienuviet — atbildiet, kad jums ērti." data-en="The whole thread is there when you're ready to reply." data-ru="Вся история переписки в одном месте — отвечайте, когда вам удобно.">Visa sarunu vēsture pieejama vienuviet — atbildiet, kad jums ērti.</p>
+      <h4 data-lv="Jūs atzvanāt" data-en="You call back" data-ru="Вы перезваниваете">Jūs atzvanāt</h4>
+      <p data-lv="Kad jums ērti. Klients jau zina, ka zvanīsiet." data-en="When it suits you. The customer already knows you will call." data-ru="Когда вам удобно. Клиент уже знает, что вы позвоните.">Kad jums ērti. Klients jau zina, ka zvanīsiet.</p>
     </div></li>
   </ol>
 
@@ -4081,7 +4089,7 @@
     <p class="k" data-lv="Citi pakalpojumi" data-en="Other services" data-ru="Другие услуги">Citi pakalpojumi</p>
     <ul>
       <li><button type="button" class="link-btn" data-goto="chat-assistant" data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant" data-ru="Чат-ассистент для сайта">Mājaslapas tērzētavas asistents</button></li>
-      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</button></li>
+      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</button></li>
       <li><button type="button" class="link-btn" data-goto="reminders" data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders" data-ru="Напоминания о записи">Atgādinājumi par pierakstiem</button></li>
       <li><button type="button" class="link-btn" data-goto="summary" data-lv="Dienas kopsavilkums" data-en="Daily summary" data-ru="Итоги дня">Dienas kopsavilkums</button></li>
     </ul>
@@ -4150,7 +4158,7 @@
     <p class="k" data-lv="Citi pakalpojumi" data-en="Other services" data-ru="Другие услуги">Citi pakalpojumi</p>
     <ul>
       <li><button type="button" class="link-btn" data-goto="missed-call" data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back" data-ru="Автоответ на пропущенный звонок">Automātiska atbilde uz nepieņemtu zvanu</button></li>
-      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</button></li>
+      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</button></li>
       <li><button type="button" class="link-btn" data-goto="reminders" data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders" data-ru="Напоминания о записи">Atgādinājumi par pierakstiem</button></li>
       <li><button type="button" class="link-btn" data-goto="summary" data-lv="Dienas kopsavilkums" data-en="Daily summary" data-ru="Итоги дня">Dienas kopsavilkums</button></li>
     </ul>
@@ -4222,7 +4230,7 @@
       <li><button type="button" class="link-btn" data-goto="missed-call" data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back" data-ru="Автоответ на пропущенный звонок">Automātiska atbilde uz nepieņemtu zvanu</button></li>
       <li><button type="button" class="link-btn" data-goto="chat-assistant" data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant" data-ru="Чат-ассистент для сайта">Mājaslapas tērzētavas asistents</button></li>
       <li><button type="button" class="link-btn" data-goto="summary" data-lv="Dienas kopsavilkums" data-en="Daily summary" data-ru="Итоги дня">Dienas kopsavilkums</button></li>
-      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</button></li>
+      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</button></li>
     </ul>
   </div>
 </main>
@@ -4292,7 +4300,7 @@
       <li><button type="button" class="link-btn" data-goto="missed-call" data-lv="Automātiska atbilde uz nepieņemtu zvanu" data-en="Missed-call text-back" data-ru="Автоответ на пропущенный звонок">Automātiska atbilde uz nepieņemtu zvanu</button></li>
       <li><button type="button" class="link-btn" data-goto="chat-assistant" data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant" data-ru="Чат-ассистент для сайта">Mājaslapas tērzētavas asistents</button></li>
       <li><button type="button" class="link-btn" data-goto="reminders" data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders" data-ru="Напоминания о записи">Atgādinājumi par pierakstiem</button></li>
-      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</button></li>
+      <li><button type="button" class="link-btn" data-goto="ai-phone" data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</button></li>
     </ul>
   </div>
 </main>
@@ -4312,13 +4320,14 @@
   <button type="button" class="back service-back" data-lv="&larr; Atpakaļ uz sākumu" data-en="&larr; Back to home" data-ru="&larr; Назад на главную">&larr; Atpakaļ uz sākumu</button>
 
   <p class="eyebrow"><span data-lv="Pakalpojums 05" data-en="Service 05" data-ru="Услуга 05">Pakalpojums 05</span></p>
-  <h1 data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</h1>
+  <h1 data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</h1>
   <p class="detail-subhead"><span data-lv="Balss, kas atbild uz jūsu tālruni, kad jūs nevarat —" data-en="A voice that answers your line when you can't —" data-ru="Голос, который отвечает на ваш телефон, когда вы не можете —">Balss, kas atbild uz jūsu tālruni, kad jūs nevarat —</span> <strong class="key-text" data-lv="dienu vai nakti." data-en="day or night." data-ru="днём или ночью.">dienu vai nakti.</strong></p>
 
   <div class="body-copy">
-    <p><span data-lv="MI balss atbild uz zvaniem jūsu numurā, atbild uz biežāk uzdotajiem jautājumiem un pieņem ziņu ar zvanītāja vārdu, numuru un jautājumu, ko jūs uzreiz saņemat īsziņā — bez cilvēka klātbūtnes otrā galā." data-en="An AI voice answers calls to your number, handles common questions and takes a message with the caller's name, number and question, which reaches you by text right away — with no one standing by on the other end." data-ru="ИИ-голос отвечает на звонки на ваш номер, отвечает на частые вопросы и принимает сообщение с именем звонящего, номером и вопросом, которое вы сразу получаете в SMS — без человека на другом конце.">MI balss atbild uz zvaniem jūsu numurā, atbild uz biežāk uzdotajiem jautājumiem un pieņem ziņu ar zvanītāja vārdu, numuru un jautājumu, ko jūs uzreiz saņemat īsziņā — bez cilvēka klātbūtnes otrā galā.</span></p>
+    <p><span data-lv="AI balss atbild uz zvaniem jūsu numurā, atbild uz biežāk uzdotajiem jautājumiem un pieņem ziņu ar zvanītāja vārdu, numuru un jautājumu, ko jūs uzreiz saņemat īsziņā — bez cilvēka klātbūtnes otrā galā." data-en="An AI voice answers calls to your number, handles common questions and takes a message with the caller's name, number and question, which reaches you by text right away — with no one standing by on the other end." data-ru="ИИ-голос отвечает на звонки на ваш номер, отвечает на частые вопросы и принимает сообщение с именем звонящего, номером и вопросом, которое вы сразу получаете в SMS — без человека на другом конце.">AI balss atbild uz zvaniem jūsu numurā, atbild uz biežāk uzdotajiem jautājumiem un pieņem ziņu ar zvanītāja vārdu, numuru un jautājumu, ko jūs uzreiz saņemat īsziņā — bez cilvēka klātbūtnes otrā galā.</span></p>
     <p><span data-lv="Mērķis ir tas pats, kas pārējiem 2FOLD rīkiem: neviens zvanītājs nepaliek bez atbildes, un jūs saglabājat kontroli pār to, ko sistēma drīkst un nedrīkst apsolīt klienta vārdā." data-en="The goal is the same as with every 2FOLD tool: no caller goes unanswered, and you stay in control of exactly what the system is allowed to promise on your behalf." data-ru="Цель та же, что и у остальных инструментов 2FOLD: ни один звонящий не остаётся без ответа, а вы сохраняете контроль над тем, что система может и не может обещать от имени клиента.">Mērķis ir tas pats, kas pārējiem 2FOLD rīkiem: neviens zvanītājs nepaliek bez atbildes, un jūs saglabājat kontroli pār to, ko sistēma drīkst un nedrīkst apsolīt klienta vārdā.</span></p>
     <p><span data-lv="Zvani, uz kuriem atbild asistents, tiek ierakstīti un pārrakstīti tekstā, lai jūs saņemtu sarunas kopsavilkumu. Sīkāk par to — privātuma politikā." data-en="Calls the assistant answers are recorded and transcribed, so that you get a summary of each one. The privacy policy has the details." data-ru="Звонки, на которые отвечает ассистент, записываются и переводятся в текст, чтобы вы получили краткое содержание разговора. Подробнее — в политике конфиденциальности.">Zvani, uz kuriem atbild asistents, tiek ierakstīti un pārrakstīti tekstā, lai jūs saņemtu sarunas kopsavilkumu. Sīkāk par to — privātuma politikā.</span></p>
+    <p><a href="/ai-zvanu-atbildetajs/" style="color:inherit;font-weight:700;text-underline-offset:4px" data-lv="Piemēri, cena un jautājumi" data-en="Examples, price and questions" data-ru="Примеры, цена и вопросы">Piemēri, cena un jautājumi</a></p>
   </div>
 
   <ol class="mini-steps">
@@ -4452,7 +4461,7 @@
   <p class="eyebrow" data-lv="Visi pakalpojumi" data-en="All services" data-ru="Все услуги">Visi pakalpojumi</p>
   <h1 data-lv="Pakalpojumi un cenas" data-en="Services &amp; Pricing" data-ru="Услуги и цены">Pakalpojumi un cenas</h1>
   <p class="pricing-intro" data-lv="Katrs pakalpojums — viena vienreizēja uzstādīšanas maksa, un pēc tam neliela ikmēneša maksa par uzturēšanu. Pirmā nedēļa ir bez maksas; kā notiek apmaksa, skatiet zemāk. Visas cenas ir galīgās, PVN netiek piemērots." data-en="Every service — one setup fee, then a small monthly fee to keep it running. The first week is free; how payment works is set out below. All prices are final, no VAT is charged." data-ru="Каждая услуга — одна разовая плата за настройку, а затем небольшая ежемесячная плата за обслуживание. Первая неделя бесплатна; как происходит оплата, смотрите ниже. Все цены окончательные, НДС не применяется.">Katrs pakalpojums — viena vienreizēja uzstādīšanas maksa, un pēc tam neliela ikmēneša maksa par uzturēšanu. Pirmā nedēļa ir bez maksas; kā notiek apmaksa, skatiet zemāk. Visas cenas ir galīgās, PVN netiek piemērots.</p>
-  <p class="pricing-founding" id="pricingFounding" data-lv="❄ Ziemas dibinātāju piedāvājums: pirmajiem 5 uzņēmumiem līdz 28. februārim MI zvanu atbildētājs 99 € mēnesī (parasti 150 €) un automātiska atbilde uz nepieņemtu zvanu 39 € mēnesī (parasti 60 €), uzstādīšana bez maksas. Cena paliek, kamēr esat klients." data-en="❄ Winter founding-client offer: for the first 5 businesses until 28 February, AI phone answering for €99 a month (normally €150) and missed-call text-back for €39 a month (normally €60), with free setup. The price stays for as long as you are a client." data-ru="❄ Зимнее предложение для первых клиентов: для первых 5 компаний до 28 февраля ИИ-автоответчик 99 € в месяц (обычно 150 €) и автоответ на пропущенный звонок 39 € в месяц (обычно 60 €), настройка бесплатно. Цена сохраняется, пока вы наш клиент.">❄ Ziemas dibinātāju piedāvājums: pirmajiem 5 uzņēmumiem līdz 28. februārim MI zvanu atbildētājs 99 € mēnesī (parasti 150 €) un automātiska atbilde uz nepieņemtu zvanu 39 € mēnesī (parasti 60 €), uzstādīšana bez maksas. Cena paliek, kamēr esat klients.</p>
+  <p class="pricing-founding" id="pricingFounding" data-lv="❄ Ziemas dibinātāju piedāvājums: pirmajiem 5 uzņēmumiem līdz 28. februārim AI zvanu atbildētājs 99 € mēnesī (parasti 150 €) un automātiska atbilde uz nepieņemtu zvanu 39 € mēnesī (parasti 60 €), uzstādīšana bez maksas. Cena paliek, kamēr esat klients." data-en="❄ Winter founding-client offer: for the first 5 businesses until 28 February, AI phone answering for €99 a month (normally €150) and missed-call text-back for €39 a month (normally €60), with free setup. The price stays for as long as you are a client." data-ru="❄ Зимнее предложение для первых клиентов: для первых 5 компаний до 28 февраля ИИ-автоответчик 99 € в месяц (обычно 150 €) и автоответ на пропущенный звонок 39 € в месяц (обычно 60 €), настройка бесплатно. Цена сохраняется, пока вы наш клиент.">❄ Ziemas dibinātāju piedāvājums: pirmajiem 5 uzņēmumiem līdz 28. februārim AI zvanu atbildētājs 99 € mēnesī (parasti 150 €) un automātiska atbilde uz nepieņemtu zvanu 39 € mēnesī (parasti 60 €), uzstādīšana bez maksas. Cena paliek, kamēr esat klients.</p>
 
   <!-- The two bundles, side by side above the single tools (2026-10-15).
        Standarta: missed-call text-back + chat + reminders + summary.
@@ -4509,9 +4518,9 @@
             <span class="bundle-kicker" data-lv="Komplekts" data-en="Bundle" data-ru="Комплект">Komplekts</span>
           </div>
           <h3 class="bundle-title" data-lv="Premium komplekts" data-en="Premium bundle" data-ru="Премиум-комплект">Premium komplekts</h3>
-          <p class="bundle-desc" data-lv="Tas pats, bet zvanus pieņem MI balss, kas atbild pati — arī tad, kad jūs nevarat pacelt klausuli. Īsziņa uz neatbildētu zvanu vairs nav vajadzīga." data-en="The same, but the calls are taken by an AI voice that answers by itself, even when you cannot pick up. A text for missed calls is no longer needed." data-ru="То же самое, но звонки принимает ИИ-голос, который отвечает сам — даже когда вы не можете взять трубку. SMS на пропущенный звонок больше не нужно.">Tas pats, bet zvanus pieņem MI balss, kas atbild pati — arī tad, kad jūs nevarat pacelt klausuli. Īsziņa uz neatbildētu zvanu vairs nav vajadzīga.</p>
+          <p class="bundle-desc" data-lv="Tas pats, bet zvanus pieņem AI balss, kas atbild pati — arī tad, kad jūs nevarat pacelt klausuli. Īsziņa uz neatbildētu zvanu vairs nav vajadzīga." data-en="The same, but the calls are taken by an AI voice that answers by itself, even when you cannot pick up. A text for missed calls is no longer needed." data-ru="То же самое, но звонки принимает ИИ-голос, который отвечает сам — даже когда вы не можете взять трубку. SMS на пропущенный звонок больше не нужно.">Tas pats, bet zvanus pieņem AI balss, kas atbild pati — arī tad, kad jūs nevarat pacelt klausuli. Īsziņa uz neatbildētu zvanu vairs nav vajadzīga.</p>
           <ul class="bundle-includes">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M21 19v1a3 3 0 01-3 3h-3"/></svg><span data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M21 19v1a3 3 0 01-3 3h-3"/></svg><span data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z"/><path d="M8.7 11.5h.01M12.5 11.5h.01M16.3 11.5h.01"/></svg><span data-lv="Mājaslapas tērzētavas asistents" data-en="Website chat assistant" data-ru="Чат-ассистент для сайта">Mājaslapas tērzētavas asistents</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3"/><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 15l2 2 4-4"/></svg><span data-lv="Atgādinājumi par pierakstiem" data-en="Appointment reminders" data-ru="Напоминания о записи">Atgādinājumi par pierakstiem</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg><span data-lv="Dienas kopsavilkums" data-en="Daily summary" data-ru="Итоги дня">Dienas kopsavilkums</span></li>
@@ -4625,7 +4634,7 @@
             <rect x="17" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
             <path d="M21 19v1a3 3 0 01-3 3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <h3 data-lv="MI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">MI zvanu atbildētājs</h3>
+          <h3 data-lv="AI zvanu atbildētājs" data-en="AI phone answering" data-ru="ИИ-автоответчик на звонки">AI zvanu atbildētājs</h3>
         </div>
         <!-- "Pieejams" since 2026-10-15: the owner says the AI phone answering
              is ready (it was "Drīzumā" from 2026-10-14). -->
@@ -4900,7 +4909,7 @@
       'view-service-chat-assistant': ['Mājaslapas tērzētavas asistents — 2FOLD', 'Website chat assistant — 2FOLD', 'Чат-ассистент для сайта — 2FOLD'],
       'view-service-reminders': ['Atgādinājumi par pierakstiem — 2FOLD', 'Appointment reminders — 2FOLD', 'Напоминания о записи — 2FOLD'],
       'view-service-summary': ['Dienas kopsavilkums — 2FOLD', 'Daily summary — 2FOLD', 'Итоги дня — 2FOLD'],
-      'view-service-ai-phone': ['MI zvanu atbildētājs — 2FOLD', 'AI phone answering — 2FOLD', 'ИИ-автоответчик на звонки — 2FOLD']
+      'view-service-ai-phone': ['AI zvanu atbildētājs — 2FOLD', 'AI phone answering — 2FOLD', 'ИИ-автоответчик на звонки — 2FOLD']
     };
     function paintTitle(){
       var t = TITLES[activeView()];
@@ -5679,17 +5688,17 @@
 
     var CONVOS = [
       fromMarkup(),
-      { name: ['2FOLD MI · Autoserviss', '2FOLD AI · Car service'], avatar: 'A', tone: 'blue', time: '09:14', msgs: [
-        {k: 'sys',  t: ['Zvans 09:14 · atbildēja MI asistents', 'Call 09:14 · answered by the AI assistant']},
+      { name: ['2FOLD AI · Autoserviss', '2FOLD AI · Car service'], avatar: 'A', tone: 'blue', time: '09:14', msgs: [
+        {k: 'sys',  t: ['Zvans 09:14 · atbildēja AI asistents', 'Call 09:14 · answered by the AI assistant']},
         {k: 'in',   t: ['Jauns zvans: Andris, +371 2••• ••48. Mašīna neiedarbojas, vajag šodien. Lūdz atzvanīt.', 'New call: Andris, +371 2••• ••48. His car will not start, needs it today. Please call back.'],
-                    tag: ['2FOLD MI · 09:15', '2FOLD AI · 09:15']},
+                    tag: ['2FOLD AI · 09:15', '2FOLD AI · 09:15']},
         {k: 'sys',  t: ['Jūs atzvanījāt · 09:52', 'You called back · 09:52']},
         {k: 'done', t: ['✓ Remonts šodien 13:00', '✓ Repair booked today, 1pm']}
       ]},
-      { name: ['2FOLD MI · Zobārstniecība', '2FOLD AI · Dental clinic'], avatar: 'Z', tone: 'paper', time: '21:47', msgs: [
-        {k: 'sys',  t: ['Zvans 21:47 · atbildēja MI asistents', 'Call 21:47 · answered by the AI assistant']},
+      { name: ['2FOLD AI · Zobārstniecība', '2FOLD AI · Dental clinic'], avatar: 'Z', tone: 'paper', time: '21:47', msgs: [
+        {k: 'sys',  t: ['Zvans 21:47 · atbildēja AI asistents', 'Call 21:47 · answered by the AI assistant']},
         {k: 'in',   t: ['Jauns zvans: Inese, +371 2••• ••05. Sāp zobs, grib vizīti pēc iespējas ātrāk. Lūdz atzvanīt no rīta.', 'New call: Inese, +371 2••• ••05. Toothache, wants an appointment as soon as possible. Please call back in the morning.'],
-                    tag: ['2FOLD MI · 21:48', '2FOLD AI · 21:48']},
+                    tag: ['2FOLD AI · 21:48', '2FOLD AI · 21:48']},
         {k: 'sys',  t: ['Jūs atzvanījāt · 08:05', 'You called back · 08:05']},
         {k: 'done', t: ['✓ Vizīte šodien 11:00', '✓ Appointment today, 11:00']}
       ]}
@@ -7753,6 +7762,11 @@
     io.observe(wp);
   }
 })();
+</script>
+<script>
+(function(){ var P = /^\/(autoservisiem|evakuatoriem|ai-zvanu-atbildetajs|neatbildets-zvans)\//;
+  function go(e){ var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var m = (a.getAttribute('href') || '').match(P); if (!m) return; var l = document.documentElement.lang; a.setAttribute('href', '/' + m[1] + '/' + (l === 'en' || l === 'ru' ? l + '/' : '')); }
+  ['pointerdown', 'focusin', 'click'].forEach(function(t){ document.addEventListener(t, go, true); }); })();
 </script>
 </body>
 </html>
