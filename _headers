@@ -9,8 +9,9 @@
 # Formspree. Images may also come from the missed-call server (callers' photos
 # on /b/, 30 Nov 2026). 'unsafe-inline' is needed because the page's own scripts and
 # styles are written inline; the page shows no user-supplied content, and
-# every external script source stays blocked. frame-ancestors 'none' stops
-# other sites from embedding this one in a frame (clickjacking).
+# every external script source stays blocked. frame-ancestors 'self' stops
+# other sites from embedding this one in a frame (clickjacking). It is 'self', not
+# 'none', because /pults/ shows its own demo page in a frame (22 Dec 2026).
 #
 # Cloudflare Web Analytics (cookieless, 10 Dec 2026): Cloudflare Pages adds
 # its beacon script from static.cloudflareinsights.com, which reports to
@@ -21,10 +22,10 @@
 # block it. tools/serve.mjs shows exactly that error in the console.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://chat-assistant-production.up.railway.app https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://missed-call-production-1689.up.railway.app http://localhost:3000; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://formspree.io https://chat-assistant-production.up.railway.app https://missed-call-production-1689.up.railway.app http://localhost:3000; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://chat-assistant-production.up.railway.app https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://missed-call-production-1689.up.railway.app http://localhost:3000; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://formspree.io https://chat-assistant-production.up.railway.app https://missed-call-production-1689.up.railway.app http://localhost:3000; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
-  X-Frame-Options: DENY
+  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
