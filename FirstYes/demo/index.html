@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>FirstYes demo</title>
+<meta name="claude:search" content="Interaktīvs paraugs latviešu, angļu un krievu valodā: darba maiņu grafiks, kurā nospiež uz cilvēka, kas nevar nākt, un MI pa telefonu atrod aizvietotāju. Redzami zvani, noteikumi, kam drīkst zvanīt, un īsziņa vadītājam. Shift replacement demo, sick call cover, staff schedule board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(/assets/fonts/Archivo-normal-ext-7301cde3.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(/assets/fonts/Archivo-normal-latin-65449f16.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light;--ink:#0A0B10;--ink2:#171A25;--paper:#F3F1EA;--balts:#FFFDF7;--blue:#6E88FF;--blue2:#4259D9;--bars:#D6DDFB;--green:#3DDC97;--sark:#C93A22;--lin:#D9D5C8;--pel:#5C6072;--g:max(20px,4vw)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.debess :focus-visible,.zvani :focus-visible{outline-color:var(--green)}
+.w{max-width:1320px;margin:0 auto;padding-inline:var(--g)}
+
+.debess{background:var(--ink);color:var(--paper);transition:background-color .6s linear}
+.augsa{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:18px}
+.vards{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto}
+.vards span{font-weight:400;opacity:.75;letter-spacing:0;font-size:16px}
+.izv{display:flex;background:rgba(243,241,234,.13);border-radius:12px;padding:4px}
+.izv button{padding:0 16px;min-height:44px;border-radius:9px;font-weight:600;font-size:15px}
+.izv button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.galva{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;padding-block:clamp(10px,2vw,26px) clamp(26px,3.4vw,46px)}
+.pulkst{font-weight:700;font-size:clamp(72px,14vw,190px);line-height:.8;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(27px,3.5vw,48px);line-height:1.06;letter-spacing:-.035em;font-weight:700;text-wrap:balance;word-spacing:.07em}
+.galva p{font-size:17px;margin-top:12px;max-width:56ch;color:rgba(243,241,234,.86)}
+
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);max-width:1320px;margin:0 auto}
+.dela{padding:30px var(--g) 44px}
+h2{word-spacing:.05em;font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.rinda{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px}
+.jauns{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);font-weight:600;font-size:15px}
+.jauns:hover{background:var(--ink);color:var(--paper)}
+.ass{position:relative;height:22px;margin-top:22px;font-size:13px;color:var(--pel);font-variant-numeric:tabular-nums}
+.ass span{position:absolute;transform:translateX(-50%)}
+.tikls{position:relative;background-image:linear-gradient(90deg,var(--lin) 1px,transparent 1px);background-size:calc(100%/9.5) 100%;border-right:1px solid var(--lin);padding-bottom:10px}
+.tagad{position:absolute;inset:0 auto 0 0;width:2px;background:var(--blue2);pointer-events:none}
+.loma{font-weight:700;font-size:15px;padding:16px 0 5px}
+.loma span{background:var(--paper);padding-right:10px;position:relative;z-index:1}
+.josla{position:relative;height:52px;margin-bottom:5px}
+.c{position:absolute;inset-block:0;border-radius:9px;padding:5px 12px;background:var(--bars);display:flex;flex-direction:column;justify-content:center;line-height:1.2;overflow:hidden;transition:background-color .2s}
+.c b{font-size:16px;font-weight:700}.c small{font-size:13px;color:#33384C}
+button.c:hover{background:var(--blue)}button.c:hover small{color:var(--ink)}
+button.c:disabled{cursor:default;background:var(--bars)}
+.c.tukss{background:var(--balts);border:2px dashed var(--sark);color:var(--sark)}.c.tukss small{color:var(--sark)}
+.c.jauna,button.c.jauna:disabled{background:var(--green)}.c.jauna small{color:#0B3A27}
+.noteik{border-top:1px solid var(--lin);margin-top:28px;padding-top:22px}
+.noteik ul{list-style:none;padding:0;margin-top:12px;columns:2;column-gap:36px}
+.noteik li{break-inside:avoid;padding:7px 0;font-size:15.5px}
+
+.zvani{background:var(--ink2);color:var(--paper);padding:30px var(--g) 44px clamp(20px,2.4vw,34px);margin-right:calc((100vw - min(100vw,1320px))/-2);padding-right:calc((100vw - min(100vw,1320px))/2 + var(--g))}
+.iest{display:grid;gap:12px;margin:18px 0 22px}
+.iest>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+.iest .izv button{padding:0 13px}
+.tukssaraksts{color:#B9BED0;max-width:40ch}
+.z{padding:14px 0;border-top:1px solid rgba(243,241,234,.16)}
+.z header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.z b{font-size:17px}.z em{font-style:normal;font-size:14.5px;color:#B9BED0;text-align:right}
+.z.ja em{color:var(--green);font-weight:700}.z.zvana em{color:#AEBBFF;font-weight:600}
+.z p{font-size:15px;margin-top:7px;padding-left:14px;color:#D5D8E4}.z p.v{color:var(--paper);font-weight:600;padding-left:34px}
+.atb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.atb button{min-height:44px;padding:0 15px;border-radius:10px;font-weight:600;font-size:15px;background:rgba(243,241,234,.14)}
+.atb button:hover{background:rgba(243,241,234,.26)}.atb .j{background:var(--green);color:var(--ink)}.atb .j:hover{background:#6BE8B3}
+details{border-top:1px solid rgba(243,241,234,.16);padding-top:4px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
+summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400}details[open] summary::after{content:"\2212"}
+details li{list-style:none;display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding:6px 0;color:#B9BED0}
+details ul{padding:0 0 10px}details li b{color:var(--paper);font-weight:600}details li span{text-align:right}
+.tel{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;margin-top:24px}
+.tel h3{font-size:15px;font-weight:700}
+.sms{background:var(--balts);border:1px solid var(--lin);border-radius:4px 14px 14px;padding:12px 14px;margin-top:10px;font-size:15.5px}
+.sms time{display:block;font-size:13px;color:var(--pel);margin-top:5px}
+.tel .atb button{background:var(--ink);color:var(--paper)}.tel .atb button+button{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.kluss{color:var(--pel);font-size:15px;margin-top:8px}
+footer{background:var(--ink);color:#B9BED0;font-size:14.5px;padding-block:22px}
+html[lang=ru] body{font-family:system-ui,"Segoe UI",Roboto,sans-serif}html[lang=ru] .pulkst{font-family:Archivo,system-ui,sans-serif}html[lang=ru] h1{letter-spacing:-.025em;word-spacing:0}#valoda button{padding:0 13px;min-width:44px}.kluss2{color:#B9BED0;font-size:14.5px;padding-bottom:12px}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}.zvani{margin:0;padding:28px var(--g) 36px}}
+@media(max-width:600px){.galva{grid-template-columns:minmax(0,1fr);gap:20px}.noteik ul{columns:1}#vietas{width:100%}#vietas button{flex:1;text-align:center;padding:0 4px}.c{padding:4px 8px}.c small{white-space:nowrap}.c b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="debess" id="debess">
+  <div class="w">
+    <div class="augsa">
+      <div class="vards">FirstYes <span data-t="no">no 2FOLD</span></div>
+      <div class="izv" id="valoda" role="group" aria-label="Valoda, language, язык"></div>
+      <div class="izv" id="vietas" role="group" aria-label="Uzņēmuma veids"></div>
+    </div>
+    <div class="galva">
+      <div class="pulkst" id="pulkst" aria-label="Laiks paraugā">5.40</div>
+      <div aria-live="polite"><h1 id="virsr"></h1><p id="apaks"></p></div>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="dela" aria-labelledby="gr">
+    <div class="rinda"><h2 id="gr" data-t="gr">Šodienas maiņas</h2><button class="jauns" id="jauns" data-t="jauns">Sākt no jauna</button></div>
+    <div class="ass" id="ass" aria-hidden="true"></div>
+    <div class="tikls" id="tikls"></div>
+    <div class="noteik">
+      <h2 data-t="nt">Kam FirstYes drīkst zvanīt</h2>
+      <ul id="noteikumi">
+        <li>Tikai tiem, kuri paši piekrituši šādiem zvaniem.</li>
+        <li>Tikai tiem, kuri ir apmācīti šim darbam.</li>
+        <li>Ja starp maiņām sanāk vismaz 12 stundu atpūta.</li>
+        <li>Virs 40 stundām nedēļā tikai tad, ja atļauj vadītājs un cilvēks piekrīt rakstiski.</li>
+        <li>Pirmajam tam, kuram visilgāk nav zvanīts.</li>
+        <li>Slimības iemeslu neprasa un cilvēkus nevērtē.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="zvani" id="zvani" aria-labelledby="zv">
+    <h2 id="zv" data-t="zv">Zvani</h2>
+    <div class="iest">
+      <div><span data-t="reize">Cik cilvēkiem zvanīt reizē</span><div class="izv" id="reize" role="group" aria-label="Cik cilvēkiem zvanīt reizē"></div></div>
+      <div><span data-t="kurs">Kurš atbild kolēģu vietā</span><div class="izv" id="kurs" role="group" aria-label="Kurš atbild kolēģu vietā"></div></div>
+    </div>
+    <div id="saraksts"></div>
+    <div class="tel"><h3 data-t="tel">Vadītāja telefons</h3><div id="sms" aria-live="polite"></div></div>
+  </section>
+</main>
+<footer><div class="w" data-t="kaj">Paraugs. Uzņēmumi un cilvēki ir izdomāti, un šī lapa nevienam nezvana. Laiks šeit rit 20 reizes ātrāk.</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), gaidi=ms=>new Promise(r=>setTimeout(r,ms));
+let L='lv';
+/* ---------- Valodas ---------- */
+const skaits=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const st=h=>L==='lv'?h+'.00':h+':00';
+const laiks=m=>Math.floor(m/60)%24+(L==='lv'?'.':':')+String(Math.floor(m%60)).padStart(2,'0');
+/* Vārds krieviski: [kas, kā]. Ja otrā nav, vārdu nelocī */
+const RU={Anna:['Анна','Анны'],Inese:['Инесе'],Olga:['Ольга','Ольги'],Zane:['Зане'],Igors:['Игорь','Игоря'],'Māris':['Марис','Мариса'],Andrejs:['Андрей','Андрея'],'Līga':['Лига','Лиги'],Kristaps:['Кристапс','Кристапса'],Dace:['Даце'],Svetlana:['Светлана','Светланы'],'Jānis':['Янис','Яниса'],Ilze:['Илзе'],Laura:['Лаура','Лауры'],'Pēteris':['Петерис','Петериса'],Marta:['Марта','Марты'],Viktors:['Виктор','Виктора'],'Elīna':['Элина','Элины'],Roberts:['Робертс','Робертса'],Edgars:['Эдгарс','Эдгарса'],Valdis:['Валдис','Валдиса'],Sandra:['Сандра','Сандры'],'Artūrs':['Артурс','Артурса'],Vita:['Вита','Виты'],Baiba:['Байба','Байбы'],'Kristīne':['Кристине'],Rita:['Рита','Риты'],Juris:['Юрис','Юриса'],'Natālija':['Наталья','Натальи'],Gatis:['Гатис','Гатиса'],Dainis:['Дайнис','Дайниса'],Evija:['Эвия','Эвии'],'Mārtiņš':['Мартиньш','Мартиньша'],Gunta:['Гунта','Гунты'],Linda:['Линда','Линды'],Andris:['Андрис','Андриса'],Santa:['Санта','Санты'],Agnese:['Агнесе'],'Jeļena':['Елена','Елены'],Ieva:['Иева','Иевы']};
+const sieviete=n=>/[ae]$/.test(n);
+const kas=(n,l=L)=>l==='ru'?RU[n][0]:n;
+const ka=n=>L==='ru'?RU[n][1]||RU[n][0]:L==='en'?n+(/s$/.test(n)?"'":"'s")
+  :sieviete(n)?n+'s':/nis$/.test(n)?n.slice(0,-3)+'ņa':/is$/.test(n)?n.slice(0,-2)+'a':n.slice(0,-1)+'a';
+const uzruna=(n,l)=>l==='lv'&&!sieviete(n)?n.slice(0,-1):kas(n,l);
+
+const T={
+lv:{no:'no 2FOLD',gr:'Šodienas maiņas',jauns:'Sākt no jauna',nt:'Kam FirstYes drīkst zvanīt',zv:'Zvani',reize:'Cik cilvēkiem zvanīt reizē',kurs:'Kurš atbild kolēģu vietā',par:'Paraugs',es:'Es pats',tel:'Vadītāja telefons',
+ not:['Tikai tiem, kuri paši piekrituši šādiem zvaniem.','Tikai tiem, kuri ir apmācīti šim darbam.','Ja starp maiņām sanāk vismaz 12 stundu atpūta.','Virs 40 stundām nedēļā tikai tad, ja atļauj vadītājs un cilvēks piekrīt rakstiski.','Pirmajam tam, kuram visilgāk nav zvanīts.','Slimības iemeslu neprasa un cilvēkus nevērtē.'],
+ kaj:'Paraugs. Uzņēmumi un cilvēki ir izdomāti, un šī lapa nevienam nezvana. Laiks šeit rit 20 reizes ātrāk.',
+ tuks:'Te parādīsies katrs zvans un tas, ko cilvēks atbildēja.',kluss:'Pagaidām kluss. Īsziņa atnāks tikai tad, kad viss būs nokārtots vai vajadzēs lēmumu.',val:'Ar katru runā viņa valodā.',
+ nezv:n=>`Šiem nezvanīju: ${n}`,poga:['Jā, varu','Nevaru','Nepaceļ'],ot:['Atļaut virsstundas','Nokārtošu pats'],
+ lidz:(a,b)=>`${a} līdz ${b}`,vieta:n=>`${ka(n)} vieta`,tuksa:'vēl tukša',vieta2:n=>`${ka(n)} vietā`,atz:'Atzīmēt, ka nevar nākt',
+ sak:()=>['Kurš šodien nevar nākt?','Uzspied uz cilvēka grafikā. FirstYes pieņems zvanu un sameklēs, kas nāks viņa vietā.'],
+ mek:(v,l,m)=>[`${v} nevar nākt. Meklēju aizvietotāju.`,`${l[0]}, no ${st(m.no)} līdz ${st(m.lidz)}.`],
+ virs:(v,l,m)=>[`Virsstundas atļautas. Meklēju ${ka(v)} vietā.`,`${l[0]}, no ${st(m.no)} līdz ${st(m.lidz)}.`],
+ ok:(v,j,min,cik,gul)=>[`${kas(j)} nāk ${ka(v)} vietā.`,`Aizpildīts ${min===1?'vienā minūtē':min+' minūtēs'}. ${cik===1?'Pietika ar vienu zvanu':'Zvanīts '+cik+' cilvēkiem'}${gul?', un vadītājs varēja gulēt':''}.`],
+ tukss:v=>[`${ka(v)} vieta vēl ir tukša.`,'Neviens, kam drīkst zvanīt, šodien nevar. Tālāk izlemj vadītājs.'],pats:'Vadītājs to nokārtos pats.',
+ smsOk:(v,j,l,m)=>`${v} šodien nevar nākt. ${ka(v)} vietā ${l[1]} no ${st(m.no)} līdz ${st(m.lidz)} strādās ${j}. Jums nekas nav jādara.`,
+ smsNe:(v,c)=>`${v} šodien nevar nākt. ${c===1?'Zvanīju vienam cilvēkam, bet nesanāca':c?'Zvanīju '+c+' cilvēkiem, bet neviens nevar':'Nav neviena, kam drīkst zvanīt'}. Vajag jūsu lēmumu.`,
+ st:{zvana:'zvana',gaida:'gaida atbildi',runa:'runā',ja:'nāks',ne:'nevar',klus:'nepacēla, nosūtīta īsziņa',vel:'maiņa jau aizpildīta'},pz:s=>s?'pati piezvanīja':'pats piezvanīja',
+ iem:{atv:()=>'atvaļinājumā',prot:(s)=>(s?'nav apmācīta':'nav apmācīts')+' šim darbam',nezv:(s)=>(s?'nav piekritusi':'nav piekritis')+' zvaniem',atp:(s,h)=>`atpūta būtu tikai ${h} stundas`,ned:(s,h)=>`nedēļā sanāktu ${h} stundas`},
+ r:{hi:['Labrīt','Labdien','Labvakar'],sl:(s,h)=>`${h}, esmu ${s?'slima':'slims'}, šodien nevarēšu atnākt.`,sa:'Skaidrs, pierakstīju. Iemeslu man nevajag. Meklēju, kas var jūs aizvietot.',
+  j:(h,u,v,l,m)=>`${h}, ${u}! Zvana ${v} MI asistents. Šodien no ${st(m.no)} līdz ${st(m.lidz)} vajag cilvēku ${l[1]}. Vai varat nākt?`,ja:'Jā, varu.',ne:'Nē, šodien nevaru.',pj:'Paldies! Pierakstīju, laiku nosūtīšu īsziņā.',pv:'Paldies! Tās būs virsstundas, nosūtīšu īsziņu, atbildiet uz to ar JĀ.',pn:'Skaidrs, paldies. Jauku dienu!',vel:'Paldies, bet maiņu tikko paņēma cits kolēģis.'}},
+en:{no:'by 2FOLD',gr:"Today's shifts",jauns:'Start again',nt:'Who FirstYes may call',zv:'Calls',reize:'People to call at once',kurs:'Who answers for the colleagues',par:'Example',es:'Me',tel:"Manager's phone",
+ not:['Only people who agreed to get these calls.','Only people trained for the job.','Only if they get at least 12 hours of rest between shifts.','Over 40 hours a week only if the manager allows it and the worker agrees in writing.','First the person who has gone longest without a call.','It never asks what the illness is and never rates people.'],
+ kaj:'Example. The companies and people are made up, and this page calls no one. Time here runs 20 times faster.',
+ tuks:'Every call will show here, with what the person said.',kluss:'Quiet for now. An SMS arrives only when everything is solved or a decision is needed.',val:'Each person is called in their own language. Here you read it in English.',
+ nezv:n=>`Not called: ${n}`,poga:['Yes, I can',"I can't",'No answer'],ot:['Allow overtime',"I'll handle it"],
+ lidz:(a,b)=>`${a} to ${b}`,vieta:n=>`${ka(n)} shift`,tuksa:'still empty',vieta2:n=>`for ${n}`,atz:"Mark as can't come",
+ sak:()=>["Who can't come in today?",'Tap a person in the schedule. FirstYes will take the call and find someone to cover the shift.'],
+ mek:(v,l,m)=>[`${v} can't come in. Finding cover.`,`${l[0]}, ${st(m.no)} to ${st(m.lidz)}.`],
+ virs:(v,l,m)=>[`Overtime allowed. Finding cover for ${v}.`,`${l[0]}, ${st(m.no)} to ${st(m.lidz)}.`],
+ ok:(v,j,min,cik,gul)=>[`${kas(j)} is covering for ${v}.`,`Filled in ${min===1?'one minute':min+' minutes'}. ${cik===1?'One call was enough':cik+' people called'}${gul?', and the manager could sleep':''}.`],
+ tukss:v=>[`${ka(v)} shift is still empty.`,'No one who may be called is free today. The manager decides what happens next.'],pats:'The manager will handle it.',
+ smsOk:(v,j,l,m)=>`${v} can't come in today. ${j} will work ${l[1]} instead, ${st(m.no)} to ${st(m.lidz)}. You don't need to do anything.`,
+ smsNe:(v,c)=>`${v} can't come in today. ${c===1?"I called one person, but it didn't work out":c?`I called ${c} people, but nobody can come`:'There is nobody I may call'}. I need your decision.`,
+ st:{zvana:'ringing',gaida:'waiting for an answer',runa:'talking',ja:'coming',ne:"can't come",klus:'no answer, SMS sent',vel:'shift already filled'},pz:()=>'called in sick',
+ iem:{atv:()=>'on holiday',prot:()=>'not trained for this job',nezv:()=>'has not agreed to calls',atp:(s,h)=>`would get only ${h} hours of rest`,ned:(s,h)=>`would reach ${h} hours this week`},
+ r:{hi:['Good morning','Hello','Good evening'],sl:(s,h)=>`${h}, I'm sick and can't come in today.`,sa:"Understood, I've noted it. I don't need the reason. I'll find someone to cover for you.",
+  j:(h,u,v,l,m)=>`${h}, ${u}! This is ${v} AI assistant. We need someone ${l[1]} today from ${st(m.no)} to ${st(m.lidz)}. Can you come in?`,ja:'Yes, I can.',ne:"No, I can't today.",pj:"Thank you! You're down for the shift. I'll send the time by SMS.",pv:"Thank you! This will be overtime. I'll send you an SMS, please reply YES to it.",pn:'Understood, thank you. Have a nice day!',vel:'Thank you, but a colleague has just taken the shift.'}},
+ru:{no:'от 2FOLD',gr:'Смены на сегодня',jauns:'Начать заново',nt:'Кому FirstYes может звонить',zv:'Звонки',reize:'Скольким звонить сразу',kurs:'Кто отвечает за коллег',par:'Пример',es:'Я сам',tel:'Телефон руководителя',
+ not:['Только тем, кто сам согласился на такие звонки.','Только тем, кто обучен этой работе.','Если между сменами выходит не меньше 12 часов отдыха.','Больше 40 часов в неделю только если разрешил руководитель и человек согласен письменно.','Сначала тому, кому дольше всех не звонили.','Не спрашивает, чем человек болен, и не оценивает людей.'],
+ kaj:'Пример. Компании и люди вымышлены, эта страница никому не звонит. Время здесь идёт в 20 раз быстрее.',
+ tuks:'Здесь появится каждый звонок и ответ человека.',kluss:'Пока тихо. СМС придёт, только когда всё решено или нужно ваше решение.',val:'С каждым говорят на его языке. Здесь всё показано на русском.',
+ nezv:n=>`Кому не звонили: ${n}`,poga:['Да, смогу','Не смогу','Не берёт трубку'],ot:['Разрешить сверхурочные','Решу сам'],
+ lidz:(a,b)=>`с ${a} до ${b}`,vieta:n=>`Смена ${ka(n)}`,tuksa:'пока пустая',vieta2:n=>`вместо ${ka(n)}`,atz:'Отметить, что не сможет выйти',
+ sak:()=>['Кто сегодня не сможет выйти?','Нажмите на человека в графике. FirstYes примет звонок и найдёт, кто выйдет вместо него.'],
+ mek:(v,l,m)=>[`${kas(v)} не сможет выйти. Ищу замену.`,`${l[0]}, с ${st(m.no)} до ${st(m.lidz)}.`],
+ virs:(v,l,m)=>[`Сверхурочные разрешены. Ищу замену для ${ka(v)}.`,`${l[0]}, с ${st(m.no)} до ${st(m.lidz)}.`],
+ ok:(v,j,min,cik,gul)=>[`${kas(j)} выйдет вместо ${ka(v)}.`,`Замена найдена за ${min===1?'одну минуту':min+' '+skaits(min,'минуту','минуты','минут')}. ${cik===1?'Хватило одного звонка':'Звонков: '+cik}${gul?'. Руководитель мог спать':''}.`],
+ tukss:v=>[`Смена ${ka(v)} пока пустая.`,'Никто из тех, кому можно звонить, сегодня не может. Дальше решает руководитель.'],pats:'Руководитель решит это сам.',
+ smsOk:(v,j,l,m)=>`${kas(v)} сегодня не сможет выйти. Вместо ${ka(v)} ${l[2]} с ${st(m.no)} до ${st(m.lidz)} будет работать ${kas(j)}. Вам ничего делать не нужно.`,
+ smsNe:(v,c)=>`${kas(v)} сегодня не сможет выйти. ${c===1?'Один звонок, но не получилось':c?'Звонков: '+c+', но никто не может':'Нет никого, кому можно звонить'}. Нужно ваше решение.`,
+ st:{zvana:'звоним',gaida:'ждём ответа',runa:'разговор',ja:'выйдет',ne:'не может',klus:'нет ответа, отправлена СМС',vel:'смена уже занята'},pz:s=>s?'позвонила сама':'позвонил сам',
+ iem:{atv:()=>'в отпуске',prot:s=>(s?'не обучена':'не обучен')+' этой работе',nezv:s=>(s?'не согласилась':'не согласился')+' на звонки',atp:(s,h)=>`отдых был бы всего ${h} ${skaits(h,'час','часа','часов')}`,ned:(s,h)=>`за неделю вышло бы ${h} ${skaits(h,'час','часа','часов')}`},
+ r:{hi:['Доброе утро','Добрый день','Добрый вечер'],sl:(s,h)=>`${h}, я ${s?'заболела':'заболел'}, сегодня не смогу выйти.`,sa:'Понятно, записал. Причина мне не нужна. Ищу, кто сможет вас заменить.',
+  j:(h,u,v,l,m)=>`${h}, ${u}! Звонит ИИ-ассистент ${v}. Сегодня с ${st(m.no)} до ${st(m.lidz)} нужен человек ${l[1]}. Сможете выйти?`,ja:'Да, смогу.',ne:'Нет, сегодня не смогу.',pj:'Спасибо! Записал, время пришлю в СМС.',pv:'Спасибо! Это сверхурочные, пришлю СМС, ответьте на него «ДА».',pn:'Понятно, спасибо. Хорошего дня!',vel:'Спасибо, но смену только что взял другой коллега.'}}
+};
+/* ---------- Uzņēmumi. Kolēģi: vārds, prot, vakar beidza, stundas nedēļā, cik dienas nav zvanīts, atbilde paraugā, papildus ---------- */
+const VIETAS={
+ veikals:{n:{lv:'Veikals',en:'Shop',ru:'Магазин'},v:{lv:'veikala',en:"the shop's",ru:'магазина'},
+  lomas:{kase:{lv:['Kase','kasē'],en:['Checkout','at the checkout'],ru:['Касса','на кассу','на кассе']},maize:{lv:['Maiznīca','maiznīcā'],en:['Bakery','in the bakery'],ru:['Пекарня','в пекарню','в пекарне']},nol:{lv:['Noliktava','noliktavā'],en:['Stockroom','in the stockroom'],ru:['Склад','на склад','на складе']},zale:{lv:['Tirdzniecības zāle','tirdzniecības zālē'],en:['Shop floor','on the shop floor'],ru:['Торговый зал','в торговый зал','в торговом зале']}},
+  strada:[['Anna','kase',7,15],['Inese','kase',9,17],['Olga','kase',14,22],['Zane','maize',6,14],['Igors','maize',10,18],['Māris','nol',7,15],['Andrejs','nol',14,22],['Līga','zale',7,15],['Kristaps','zale',12,20]],
+  brivi:[['Dace',['kase'],0,24,21,'klus'],['Svetlana',['kase','zale'],0,24,18,'ne',{ru:1}],['Jānis',['kase','zale'],0,24,15,'ja'],['Ilze',['kase','maize'],22,16,14,'ja'],['Laura',['maize','zale'],0,32,13,'klus'],['Pēteris',['nol','zale'],0,32,12,'ne'],['Marta',['maize'],0,24,11,'ja'],['Viktors',['nol','kase'],0,16,9,'ja',{ru:1}],['Elīna',['zale','kase'],0,36,8,'ja'],['Roberts',['nol'],0,16,30,'ja',{nezv:1}],['Edgars',['nol','kase'],0,0,40,'ja',{atv:1}]]},
+ razotne:{n:{lv:'Ražotne',en:'Factory',ru:'Завод'},v:{lv:'ražotnes',en:"the factory's",ru:'завода'},
+  lomas:{lin:{lv:['Ražošanas līnija','pie ražošanas līnijas'],en:['Production line','on the production line'],ru:['Производственная линия','на производственную линию','на производственной линии']},iep:{lv:['Iepakošana','iepakošanā'],en:['Packing','in packing'],ru:['Упаковка','на упаковку','на упаковке']},kval:{lv:['Kvalitātes kontrole','kvalitātes kontrolē'],en:['Quality control','in quality control'],ru:['Контроль качества','на контроль качества','на контроле качества']},krav:{lv:['Autoiekrāvējs','uz autoiekrāvēja'],en:['Forklift','on the forklift'],ru:['Погрузчик','на погрузчик','на погрузчике']}},
+  strada:[['Valdis','lin',6,14],['Sandra','lin',6,14],['Artūrs','lin',14,22],['Vita','iep',6,14],['Baiba','iep',14,22],['Kristīne','kval',7,15],['Rita','kval',14,22],['Juris','krav',7,15],['Edgars','krav',13,21]],
+  brivi:[['Natālija',['lin','iep'],0,24,20,'klus',{ru:1}],['Gatis',['lin','krav'],22,24,19,'ja'],['Dainis',['lin','iep'],0,24,17,'ne'],['Evija',['iep','kval'],0,24,15,'ja'],['Mārtiņš',['lin','krav'],0,16,14,'ja'],['Gunta',['kval'],0,32,12,'klus'],['Viktors',['krav'],0,24,10,'ne',{ru:1}],['Linda',['kval','iep'],0,24,9,'ja'],['Andris',['krav','lin'],0,38,7,'ja'],['Santa',['iep'],0,16,33,'ja',{nezv:1}],['Roberts',['lin','krav'],0,0,41,'ja',{atv:1}]]},
+ viesnica:{n:{lv:'Viesnīca',en:'Hotel',ru:'Гостиница'},v:{lv:'viesnīcas',en:"the hotel's",ru:'гостиницы'},
+  lomas:{reg:{lv:['Reģistratūra','reģistratūrā'],en:['Reception','at reception'],ru:['Ресепшен','на ресепшен','на ресепшен']},uzk:{lv:['Istabu uzkopšana','istabu uzkopšanā'],en:['Housekeeping','in housekeeping'],ru:['Уборка номеров','на уборку номеров','на уборке номеров']},virt:{lv:['Virtuve','virtuvē'],en:['Kitchen','in the kitchen'],ru:['Кухня','на кухню','на кухне']},brok:{lv:['Brokastu zāle','brokastu zālē'],en:['Breakfast room','in the breakfast room'],ru:['Зал завтраков','в зал завтраков','в зале завтраков']}},
+  strada:[['Agnese','reg',7,15],['Kristaps','reg',14,22],['Jeļena','uzk',8,16],['Gunta','uzk',9,17],['Ieva','uzk',9,17],['Artūrs','virt',6,14],['Juris','virt',13,21],['Santa','brok',6,13],['Linda','brok',6,13]],
+  brivi:[['Sandra',['uzk','brok'],0,24,22,'klus'],['Natālija',['uzk'],0,24,19,'ne',{ru:1}],['Mārtiņš',['reg'],0,24,17,'klus'],['Baiba',['uzk','brok'],0,16,16,'ja'],['Dainis',['virt'],0,24,14,'ne'],['Laura',['reg','brok'],0,24,12,'ja'],['Vita',['uzk'],22,16,11,'ja'],['Valdis',['virt','brok'],0,24,10,'ja'],['Evija',['reg'],0,38,6,'ja'],['Andris',['virt'],0,16,31,'ja',{nezv:1}],['Rita',['uzk','reg'],0,0,44,'ja',{atv:1}]]}
+};
+const NO=4,LIDZ=23,pl=h=>(h-NO)/(LIDZ-NO)*100;
+let vieta='veikals',reize=3,pats=false,V,strada,brivi,zv,izlaisti,zinas,pulk,darbs,partija=0,virsr;
+
+/* Viss, kas redzams, glabājas kā dati un tekstu saliek zīmējot. Tāpēc valodu var mainīt arī zvanu laikā. */
+function sakt(){
+  partija++;V=VIETAS[vieta];
+  strada=V.strada.map(([n,loma,no,lidz],id)=>({id,n,loma,no,lidz}));
+  brivi=V.brivi.map(([n,prot,beidza,stundas,dienas,atb,x])=>({n,prot,beidza,stundas,dienas,atb,...x}));
+  zv=[];izlaisti=[];zinas=[];pulk=340;darbs=false;virsr={k:'sak'};
+  zime();
+}
+/* Kāpēc šim cilvēkam nezvana. null = drīkst zvanīt */
+function iemesls(p,m,virs){
+  const garums=m.lidz-m.no,atp=m.no+24-p.beidza;
+  if(p.atv)return['atv'];
+  if(!p.prot.includes(m.loma))return['prot'];
+  if(p.nezv)return['nezv'];
+  if(p.beidza&&atp<12)return['atp',atp];
+  if(!virs&&p.stundas+garums>40)return['ned',p.stundas+garums];
+  return null;
+}
+const sveic=()=>pulk<600?0:pulk<1080?1:2;
+/* Telefonā aizved skatu tur, kur kaut kas notiek */
+const uz=i=>{if(innerWidth<941)$(i).scrollIntoView({block:i==='sms'?'center':'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+async function slims(id){
+  if(darbs)return;const m=strada.find(x=>x.id===id);if(!m)return;
+  darbs=true;const pt=++partija;
+  pulk=Math.max(0,m.no*60-80);m.tukss=true;m.jauna=false;
+  zv=[{n:m.n,st:'pats',h:sveic(),r:['sl','sa']}];izlaisti=[];
+  virsr={k:'mek',v:m.n,m:{...m}};
+  zime();uz('zvani');
+  await gaidi(1800);if(pt===partija)meklet(m,pt,false);
+}
+async function meklet(m,pt,virs){
+  const saku=m.no*60-80,rinda=brivi.filter(p=>!iemesls(p,m,virs)&&!zv.some(z=>z.n===p.n)).sort((a,b)=>b.dienas-a.dienas);
+  izlaisti=brivi.filter(p=>iemesls(p,m,virs)).map(p=>[p.n,iemesls(p,m,virs)]);
+  let atrasts=null;const aktivi=new Set(),kad={loma:m.loma,no:m.no,lidz:m.lidz};
+  const viens=async()=>{while(rinda.length&&!atrasts){
+    const p=rinda.shift(),z={n:p.n,ru:p.ru,m:kad,h:sveic(),st:'zvana',r:[]};let atlaid;const beigts=new Promise(r=>atlaid=r);z.atlaid=atlaid;aktivi.add(z);zv.unshift(z);zime();
+    await Promise.race([gaidi(1300+p.dienas*40),beigts]);if(pt!==partija)return;
+    let atb=p.atb;
+    if(atrasts){z.st='vel';aktivi.delete(z);zime();return}
+    if(pats){z.st='gaida';z.r=['j'];zime();atb=await Promise.race([new Promise(r=>z.atbildi=r),beigts]);if(pt!==partija)return;z.atbildi=null}
+    else if(atb!=='klus'){z.st='runa';z.r=['j'];zime();await Promise.race([gaidi(3000),beigts]);if(pt!==partija)return}
+    else{await Promise.race([gaidi(2200),beigts]);if(pt!==partija)return}
+    aktivi.delete(z);
+    if(atrasts){z.st='vel';if(z.r.length)z.r.push('vel');zime();return}
+    if(atb==='ja'){atrasts=p;z.st='ja';z.r.push('ja',virs?'pv':'pj');aktivi.forEach(a=>a.atlaid('vel'))}
+    else if(atb==='ne'){z.st='ne';z.r.push('ne','pn')}
+    else{z.st='klus';z.r=[]}
+    zime();if(!atrasts)await gaidi(500);if(pt!==partija)return;
+  }};
+  await Promise.all(Array.from({length:reize},viens));if(pt!==partija)return;
+  const min=Math.max(1,Math.round(pulk-saku)),cik=zv.length-1,v=m.n;
+  if(atrasts){
+    brivi=brivi.filter(p=>p!==atrasts);
+    Object.assign(m,{vec:v,n:atrasts.n,tukss:false,jauna:true});
+    virsr={k:'ok',v,j:atrasts.n,min,cik,gul:pulk<420};
+    zinas.unshift({k:'ok',v,j:atrasts.n,m:kad,l:pulk});
+  }else{
+    const vars=!virs&&brivi.some(p=>iemesls(p,m,false)&&!iemesls(p,m,true));
+    virsr={k:'tukss',v};
+    zinas.unshift({k:'ne',v,cik,l:pulk,vars,merkis:m});
+  }
+  darbs=false;zime();
+  await gaidi(2200);if(pt===partija&&!darbs)uz(atrasts?'debess':'sms');
+}
+/* ---------- Zīmēšana ---------- */
+const loma=k=>V.lomas[k][L];
+function runa(z,k){
+  /* Latviešu versijā krievu valodā runājošos rāda oriģinālā, pārējās versijās viss ir skatītāja valodā */
+  const l=L==='lv'&&z.ru&&k!=='sl'&&k!=='sa'?'ru':L,r=T[l].r,h=r.hi[z.h];
+  const t=k==='sl'?r.sl(sieviete(z.n),h):k==='j'?r.j(h,uzruna(z.n,l),V.v[l],V.lomas[z.m.loma][l],z.m):r[k];
+  return `<p class="${/^(sl|ja|ne)$/.test(k)?'v':''}"${l!==L?` lang="${l}"`:''}>${t}</p>`;
+}
+const poga=(v,t,on,a='')=>`<button data-v="${v}" aria-pressed="${on}"${a}>${t}</button>`;
+function pulkstenis(){
+  $('pulkst').textContent=laiks(pulk);
+  const g=Math.min(1,Math.max(0,(pulk-420)/180))*Math.min(1,Math.max(0,(1200-pulk)/180)),a=[10,11,16],b=[66,89,217];
+  $('debess').style.backgroundColor=`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*g))})`;
+  const t=$('tikls').querySelector('.tagad');if(t)t.style.left=Math.max(0,Math.min(100,pl(pulk/60)))+'%';
+}
+function zime(){
+  const t=T[L],x=virsr,l=x.m&&loma(x.m.loma),f=document.activeElement,fk=f?.dataset?.v&&[f.parentElement.id,f.dataset.v];
+  $('valoda').innerHTML=['lv','en','ru'].map(k=>`<button data-v="${k}" lang="${k}" aria-pressed="${k===L}" aria-label="${{lv:'Latviešu',en:'English',ru:'Русский'}[k]}">${k.toUpperCase()}</button>`).join('');
+  $('vietas').innerHTML=Object.entries(VIETAS).map(([k,v])=>poga(k,v.n[L],k===vieta)).join('');
+  $('reize').innerHTML=[1,3,5].map(n=>poga(n,n,n===reize,darbs?' disabled':'')).join('');
+  $('kurs').innerHTML=poga('0',t.par,!pats,darbs?' disabled':'')+poga('1',t.es,pats,darbs?' disabled':'');
+  const [a,b]=x.k==='sak'?t.sak():x.k==='ok'?t.ok(x.v,x.j,x.min,x.cik,x.gul):x.k==='tukss'?t.tukss(x.v):t[x.k](x.v,l,x.m);
+  $('virsr').textContent=a;$('apaks').textContent=x.pats?t.pats:b;
+  $('tikls').innerHTML=Object.keys(V.lomas).map(k=>`<div class="loma"><span>${loma(k)[0]}</span></div>`+strada.filter(p=>p.loma===k).map(p=>{
+    const s=`left:${pl(p.no)}%;width:${pl(p.lidz)-pl(p.no)}%`,h=t.lidz(st(p.no),st(p.lidz));
+    return `<div class="josla">${p.tukss?`<div class="c tukss" style="${s}"><b>${t.vieta(p.n)}</b><small>${t.tuksa}</small></div>`
+      :`<button class="c${p.jauna?' jauna':''}" style="${s}" data-id="${p.id}"${darbs?' disabled':''} aria-label="${kas(p.n)}, ${h}. ${t.atz}"><b>${kas(p.n)}</b><small>${p.jauna?t.vieta2(p.vec):h}</small></button>`}</div>`}).join('')).join('')+'<div class="tagad"></div>';
+  $('saraksts').innerHTML=(zv.length?`<p class="kluss2">${t.val}</p>`+zv.map((z,i)=>`<article class="z ${z.st==='ja'?'ja':/zvana|runa|gaida/.test(z.st)?'zvana':''}"><header><b>${kas(z.n)}</b><em>${z.st==='pats'?t.pz(sieviete(z.n)):t.st[z.st]}</em></header>${z.r.map(k=>runa(z,k)).join('')}${z.st==='gaida'&&z.atbildi!==null?`<div class="atb">${['ja','ne','klus'].map((k,j)=>`<button${j?'':' class="j"'} data-a="${k}" data-i="${i}">${t.poga[j]}</button>`).join('')}</div>`:''}</article>`).join('')
+    :`<p class="tukssaraksts">${t.tuks}</p>`)
+    +(izlaisti.length?`<details${$('saraksts').querySelector('details[open]')?' open':''}><summary>${t.nezv(izlaisti.length)}</summary><ul>${izlaisti.map(([n,i])=>`<li><b>${kas(n)}</b><span>${t.iem[i[0]](sieviete(n),i[1])}</span></li>`).join('')}</ul></details>`:'');
+  $('sms').innerHTML=zinas.length?zinas.map((z,i)=>`<div class="sms">${z.k==='ok'?t.smsOk(z.v,z.j,loma(z.m.loma),z.m):t.smsNe(z.v,z.cik)}<time>${laiks(z.l)}</time>${z.vars&&i===0&&!darbs?`<div class="atb"><button data-l="1">${t.ot[0]}</button><button data-l="0">${t.ot[1]}</button></div>`:''}</div>`).join(''):`<p class="kluss">${t.kluss}</p>`;
+  if(fk&&!document.contains(f))$(fk[0])?.querySelector(`[data-v="${fk[1]}"]`)?.focus({preventScroll:true});
+  pulkstenis();
+}
+function valoda(l,saglabat){
+  L=T[l]?l:'lv';document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);
+  $('noteikumi').innerHTML=T[L].not.map(x=>`<li>${x}</li>`).join('');
+  $('reize').setAttribute('aria-label',T[L].reize);$('kurs').setAttribute('aria-label',T[L].kurs);
+  if(saglabat){try{localStorage.setItem('maina-valoda',L)}catch{}history.replaceState(null,'','#'+L)}
+  if(V)zime();
+}
+$('ass').innerHTML=(innerWidth<600?[6,10,14,18,22]:[6,8,10,12,14,16,18,20,22]).map(h=>`<span style="left:${pl(h)}%">${h}</span>`).join('');
+const klik=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)f(b)});
+klik('valoda',b=>valoda(b.dataset.v,true));
+klik('vietas',b=>{vieta=b.dataset.v;sakt()});
+klik('reize',b=>{reize=+b.dataset.v;zime()});
+klik('kurs',b=>{pats=b.dataset.v==='1';zime()});
+klik('tikls',b=>slims(+b.dataset.id));
+klik('saraksts',b=>{const z=zv[+b.dataset.i];z?.atbildi?.(b.dataset.a)});
+klik('sms',b=>{const z=zinas[0],m=z.merkis;z.vars=false;if(b.dataset.l==='1'){darbs=true;virsr={k:'virs',v:m.n,m:{...m}};zime();meklet(m,++partija,true)}else{virsr.pats=true;zime()}});
+$('jauns').addEventListener('click',sakt);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(T[h])valoda(h,false)});
+setInterval(()=>{if(darbs){pulk+=20*.25/60;pulkstenis()}},250);
+let sakuma=location.hash.slice(1);if(!T[sakuma]){try{sakuma=localStorage.getItem('maina-valoda')}catch{}}
+valoda(sakuma||'lv',false);sakt();
+}
+</script>
+<script>{if(parent!==self){const sutit=()=>parent.postMessage({mainaAugstums:Math.ceil(document.body.getBoundingClientRect().height)},'*');const ro=new ResizeObserver(sutit);ro.observe(document.body);addEventListener('load',sutit)}}</script></body>
+</html>
