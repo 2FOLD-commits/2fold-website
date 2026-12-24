@@ -115,7 +115,7 @@ footer{margin-top:36px;color:var(--p);font-size:15px;display:flex;flex-wrap:wrap
 (()=>{
 const V={lv:{rig:'Rīgā ir',sak:'Būvēju AI rīkus un filmēju visu ceļu.',d:['droši vien guļu','plānoju dienu','zvanu uzņēmumiem','būvēju kaut ko jaunu','būvēju, jo vakaros ir klusāk'],
  ph:'Par mani',b1:'2026. gada septembrī man bija tikai ideja un domēns. Decembrī mans AI jau cēla klausuli īstam uzņēmumam un runāja ar tā klientiem.',
- b2:'Tas ir <a href="https://2folddigital.com/">2FOLD</a>. Kamēr santehniķim rokas ir zem izlietnes, viņš telefonu nepacels, un klients zvanīs nākamajam. Tāpēc atbild AI, un santehniķis saņem īsziņu: kas zvanīja un ko vajag. Pēc tam uztaisīju <a href="https://2folddigital.com/FirstYes/?lang=lv">FirstYes</a>. Ja kāds no rīta netiek uz darbu, tas apzvana kolēģus, līdz viens pasaka „jā”.',
+ b2:'Tas ir <a href="https://2folddigital.com/">2FOLD</a>. Kamēr santehniķim rokas ir zem izlietnes, viņš telefonu nepacels, un klients zvanīs nākamajam. Tāpēc atbild AI, un santehniķis saņem īsziņu: kas zvanīja un ko vajag. Pēc tam uztaisīju <a href="https://2folddigital.com/FirstYes/lv/">FirstYes</a>. Ja kāds no rīta netiek uz darbu, tas apzvana kolēģus, līdz viens pasaka „jā”.',
  b3:'Komandas man nav. Uzņēmumiem zvanu pats, lapas un 3D filmiņas taisu pats kopā ar AI, un, kad kaut kas salūst, vainīgais nav ilgi jāmeklē. Visu ceļu filmēju TikTok. Ja tev arī ir ideja, bet nezini, ar ko sākt, uzraksti man tepat zemāk.',
  g1:'Īsi',g2:'Garāk',g3:'Viss',
  prh:'Ko būvēju',k1:'AI, kas paceļ klausuli, kad tu nevari, un atsūta īsziņu, kas zvanīja.',k2:'AI, kas atrod cilvēku maiņai, kad kāds no rīta neatnāk.',ej:'Apskatīt',
@@ -125,7 +125,7 @@ const V={lv:{rig:'Rīgā ir',sak:'Būvēju AI rīkus un filmēju visu ceļu.',d:
  kh:'Sazināties',kop:'kopēt',da:'Nosūtīt šo lapu draugam',nok:'E-pasts nokopēts',lnk:'Saite nokopēta',lamp:'Nakts režīms',ava:'Ņikita ar muguru, fonā Fudži kalns',erv:'OMERA izveidoja'},
 en:{rig:'In Riga it’s',sak:'Building AI tools and filming the journey.',d:['probably asleep','planning the day','calling businesses','building something new','building, because evenings are quieter'],
  ph:'About me',b1:'In September 2026 all I had was an idea and a domain name. By December my AI was picking up the phone for a real business and talking to its customers.',
- b2:'That’s <a href="https://2folddigital.com/?lang=en">2FOLD</a>. A plumber with both hands under a sink won’t pick up, and the customer calls the next one. So AI answers, and the plumber gets a text: who called and what they need. Then I made <a href="https://2folddigital.com/FirstYes/">FirstYes</a>. When someone can’t make it to work in the morning, it calls their colleagues until one says “yes”.',
+ b2:'That’s <a href="https://2folddigital.com/en/">2FOLD</a>. A plumber with both hands under a sink won’t pick up, and the customer calls the next one. So AI answers, and the plumber gets a text: who called and what they need. Then I made <a href="https://2folddigital.com/FirstYes/">FirstYes</a>. When someone can’t make it to work in the morning, it calls their colleagues until one says “yes”.',
  b3:'I don’t have a team. I call the businesses myself, I make the websites and 3D films myself with AI, and when something breaks, it doesn’t take long to find out whose fault it was. I film the whole journey on TikTok. If you have an idea too and don’t know where to start, write to me right below.',
  g1:'Short',g2:'Longer',g3:'All of it',
  prh:'What I build',k1:'AI that picks up when you can’t and texts you who called.',k2:'AI that finds someone for the shift when a worker can’t come in.',ej:'Take a look',
@@ -140,7 +140,7 @@ const laiks=()=>{const p=new Intl.DateTimeFormat('lv-LV',{timeZone:'Europe/Riga'
 function rakst(){const v=V[l];H.lang=l;A('[data-t]').forEach(e=>e.textContent=v[e.dataset.t==='er'?'erv':e.dataset.t]);A('[data-h]').forEach(e=>e.innerHTML=v[e.dataset.h]);
  $('q').placeholder=v.q;$('q').setAttribute('aria-label',v.jh);$('lamp').setAttribute('aria-label',v.lamp);$('ava').setAttribute('aria-label',v.ava);ideja(0);
  $('tem').innerHTML=v.tem.map((t,i)=>`<button type="button" data-i="${i}">${t[0]}</button>`).join('');A('.val button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- $('k1').href='https://2folddigital.com/'+(l==='en'?'?lang=en':'');$('k2').href='https://2folddigital.com/FirstYes/'+(l==='lv'?'?lang=lv':'');laiks()}
+ $('k1').href='https://2folddigital.com/'+(l==='en'?'en/':'');$('k2').href='https://2folddigital.com/FirstYes/'+(l==='lv'?'lv/':'');laiks()}
 document.querySelector('.val').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l=b.dataset.l;rakst();try{localStorage.setItem('n1k-valoda',l);history.replaceState(null,'',location.pathname+(l==='lv'?'?lang=lv':''))}catch{}});
 // nakts
 const nakts=n=>{H.classList.toggle('nakts',n);$('lamp').setAttribute('aria-pressed',H.classList.contains('nakts'));document.querySelector('meta[name=theme-color]').content=H.classList.contains('nakts')?'#0E1220':'#ffffff';try{localStorage.setItem('n1k-nakts',H.classList.contains('nakts')?'1':'0')}catch{}};
