@@ -1,246 +1,144 @@
 <!DOCTYPE html>
 <html lang="lv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- "Sākt darbu" form: 2folddigital.com/sakt/ (optionally ?k=<lead code> from
-     the personal offer page, which fills in the business name). It posts to
-     the missed-call server (automations/missed-call/signup.mjs), which adds
-     a card to the HQ pipeline and texts the owner. Keep the server address
-     below in step with the CSP. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Pieteikuma forma 2folddigital.com/sakt/ (?k=<kods> no personīgā piedāvājuma ieraksta uzņēmuma nosaukumu).
+     Sūta uz automations/missed-call/signup.mjs. Servera adresei jābūt arī CSP rindā. Avots: drafts/google-lapas-24-dec/src/sakt.html -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://missed-call-production-1689.up.railway.app http://localhost:3000; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Sākt bezmaksas nedēļu – 2FOLD</title>
+<link rel="preload" href="/assets/fonts/Archivo-w-ext-5717f370.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Onest-ext-14e7d307.woff2" as="font" type="font/woff2" crossorigin><title>Sākt bezmaksas nedēļu | 2FOLD</title>
 <meta name="description" content="Aizpildiet 2 minūtēs, un 2FOLD uzstādīs zvanu atbildētāju jūsu uzņēmumam. Pirmā nedēļa bez maksas.">
-<meta name="theme-color" content="#0A0B10">
+<meta name="theme-color" content="#F7B21B">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="preload" href="/assets/fonts/Archivo-w-latin-e3a28ead.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{
-    --ink:#0A0B10; --ink-2:#12141C; --ink-3:#1A1D29; --line:rgba(243,241,234,.12); --line-2:rgba(243,241,234,.2);
-    --paper:#F3F1EA; --dim:#A3A8BB; --faint:#7C8196;
-    --blue:#6E88FF; --blue-2:#4259D9; --frost:#BFD8FF; --ok:#3ECF8E; --bad:#FF8A80;
-    --ease:cubic-bezier(.16,1,.3,1);
-  }
-  *{box-sizing:border-box}
-  body{margin:0; background:var(--ink); color:var(--paper); font:400 17px/1.6 'Archivo', system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden}
-  body::before{content:""; position:fixed; inset:0 0 auto; height:560px; pointer-events:none; z-index:0;
-    background:radial-gradient(40% 50% at 80% 10%, rgba(110,136,255,.14), transparent 70%), radial-gradient(30% 40% at 10% 0%, rgba(192,133,82,.08), transparent 70%)}
-  a{color:inherit}
-  .wrap{position:relative; z-index:1; width:min(760px, 100% - 32px); margin:0 auto}
-  h1,h2,h3{letter-spacing:-.02em; margin:0}
-
-  .top{position:sticky; top:0; z-index:20; background:rgba(10,11,16,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
-  .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; height:64px; width:min(1120px, 100% - 32px)}
-  .logo svg{height:26px; width:auto; display:block}
-  .top .call{font-size:.88rem; color:var(--dim); text-decoration:none; white-space:nowrap}
-  .top .call b{color:var(--paper)}
-
-  .intro{padding:52px 0 8px}
-  .tag{display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 10px; border-radius:999px; border:1px solid var(--line-2); background:rgba(243,241,234,.04); font-size:.85rem; color:var(--dim)}
-  .tag i{width:8px; height:8px; border-radius:50%; background:var(--ok)}
-  .intro h1{font-size:clamp(2rem, 5vw, 3.1rem); line-height:1.05; font-weight:800; margin:20px 0 14px}
-  .intro h1 span{color:var(--blue)}
-  .intro p{color:var(--dim); font-size:1.08rem; margin:0; max-width:36em}
-  .steps{display:flex; flex-wrap:wrap; gap:8px 10px; list-style:none; padding:0; margin:22px 0 0}
-  .steps li{font-size:.86rem; padding:7px 13px; border-radius:999px; border:1px solid var(--line); color:var(--dim)}
-  .steps b{color:var(--paper)}
-
-  form{margin:34px 0 0}
-  fieldset{border:1px solid var(--line); border-radius:24px; background:var(--ink-2); padding:26px; margin:0 0 16px; min-width:0}
-  legend{padding:0 8px; margin-left:-8px; font-weight:700; font-size:1.05rem}
-  legend small{font-weight:400; color:var(--faint); font-size:.85rem; margin-left:6px}
-  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-  .full{grid-column:1 / -1}
-  label.f{display:block; font-weight:600; font-size:.93rem}
-  label.f em{font-style:normal; color:var(--faint); font-weight:400}
-  .hint{display:block; color:var(--faint); font-weight:400; font-size:.82rem; margin-top:2px}
-  input[type=text], input[type=tel], input[type=email], textarea{display:block; width:100%; margin-top:8px; padding:13px 15px; border-radius:14px; border:1px solid var(--line-2); background:rgba(10,11,16,.6); color:var(--paper); font:400 1rem 'Archivo', system-ui, sans-serif; transition:border-color .2s, box-shadow .2s}
-  textarea{min-height:110px; resize:vertical; line-height:1.5}
-  input::placeholder, textarea::placeholder{color:#5E6378}
-  input:focus, textarea:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(110,136,255,.2)}
-  .bad input, .bad textarea{border-color:var(--bad)}
-  .err{display:none; color:var(--bad); font-size:.82rem; font-weight:500; margin-top:6px}
-  .bad .err{display:block}
-  .same{display:flex; align-items:center; gap:10px; margin-top:10px; font-size:.9rem; color:var(--dim); cursor:pointer}
-  .same input{width:18px; height:18px; accent-color:var(--blue)}
-
-  .plans{display:grid; gap:10px}
-  .opt{position:relative; display:flex; gap:14px; align-items:flex-start; padding:16px 18px; border-radius:18px; border:1px solid var(--line); background:rgba(10,11,16,.45); cursor:pointer; transition:border-color .2s, background .2s}
-  .opt:hover{border-color:var(--line-2)}
-  .opt input{margin:4px 0 0; width:19px; height:19px; accent-color:var(--blue); flex:none}
-  .opt b{display:block; font-size:1rem}
-  .opt span{display:block; color:var(--dim); font-size:.88rem; line-height:1.45}
-  .opt .pr{margin-left:auto; text-align:right; white-space:nowrap; font-weight:700; font-size:1.05rem}
-  .opt .pr s{display:block; color:var(--faint); font-weight:400; font-size:.8rem}
-  .opt .pr small{display:block; color:var(--dim); font-weight:400; font-size:.75rem}
-  .opt:has(input:checked){border-color:rgba(110,136,255,.65); background:rgba(110,136,255,.08)}
-  .badge{display:inline-block; font-style:normal; margin-left:6px; padding:2px 8px; border-radius:99px; background:var(--blue); color:#06070B; font-size:.7rem; font-weight:700; vertical-align:2px}
-  .sub-h{font-weight:600; font-size:.93rem; margin:20px 0 10px}
-
-  .total{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 16px; padding:18px 22px; border-radius:20px; border:1px solid rgba(191,216,255,.25); background:linear-gradient(160deg, rgba(110,136,255,.12), var(--ink-2) 70%); margin:0 0 18px}
-  .total b{font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums}
-  .total span{color:var(--dim); font-size:.9rem}
-  .trap{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
-
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; border-radius:999px; padding:17px 26px; font:700 1.05rem 'Archivo', sans-serif; cursor:pointer; border:0; background:var(--blue); color:#06070B; box-shadow:0 10px 30px rgba(110,136,255,.28); transition:transform .25s var(--ease), background .2s}
-  .btn:hover{background:#8297FF; transform:translateY(-2px)}
-  .btn:active{transform:scale(.98)}
-  .btn[disabled]{opacity:.6; cursor:wait; transform:none}
-  .btn svg{width:18px; height:18px}
-  .fine{color:var(--faint); font-size:.84rem; text-align:center; margin:14px 0 0}
-  .fine a{color:var(--dim)}
-  .formerr{display:none; margin:14px 0 0; padding:14px 16px; border-radius:14px; background:rgba(255,138,128,.08); border:1px solid rgba(255,138,128,.35); color:#FFC4BE; font-size:.92rem}
-  .formerr.on{display:block}
-
-  .thanks{display:none; margin:34px 0 0; padding:34px 28px; border-radius:28px; text-align:center; background:rgba(62,207,142,.07); border:1px solid rgba(62,207,142,.35)}
-  .thanks.on{display:block; animation:pop .6s var(--ease)}
-  @keyframes pop{from{opacity:0; transform:scale(.96)}to{opacity:1; transform:none}}
-  .thanks .ok{width:62px; height:62px; margin:0 auto 18px; border-radius:50%; background:var(--ok); display:grid; place-items:center}
-  .thanks .ok svg{width:30px; height:30px; color:#06070B}
-  .thanks h2{font-size:1.7rem; margin-bottom:10px}
-  .thanks p{color:var(--dim); margin:0 auto; max-width:30em}
-  .thanks ol{text-align:left; max-width:26em; margin:22px auto 0; padding-left:22px; color:var(--dim)}
-  .thanks ol li{margin:6px 0}
-  .thanks ol b{color:var(--paper)}
-
-  .me{display:flex; gap:14px; align-items:center; margin:30px 0 0; padding:18px 20px; border-radius:20px; border:1px solid var(--line); background:var(--ink-2)}
-  .me .ph{width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg, var(--blue), var(--blue-2)); display:grid; place-items:center; font-weight:800; font-size:1.2rem; flex:none}
-  .me p{margin:0; font-size:.93rem; color:var(--dim)}
-  .me p b{color:var(--paper)}
-  footer{margin-top:56px; padding:30px 0 50px; border-top:1px solid var(--line); color:var(--faint); font-size:.85rem}
-  footer a{color:var(--dim)}
-
-  @media (max-width:640px){
-    .intro{padding:34px 0 4px}
-    .grid{grid-template-columns:1fr}
-    fieldset{padding:20px 16px; border-radius:20px}
-    .opt{padding:14px}
-    .top .call span{display:none}
-  }
-  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
+@font-face{font-family:Archivo;font-weight:500 800;font-stretch:62% 125%;font-display:swap;src:url(/assets/fonts/Archivo-w-ext-5717f370.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Archivo;font-weight:500 800;font-stretch:62% 125%;font-display:swap;src:url(/assets/fonts/Archivo-w-latin-e3a28ead.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Onest-cyr-68e5e01d.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Onest-ext-14e7d307.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Onest-latin-052df745.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--ink:#17130A;--z:#F7B21B;--pel:#5B5546;--lin:#DDD9CE;--h:Archivo,Onest,system-ui,sans-serif;--t:Onest,Archivo,system-ui,sans-serif;--l:cubic-bezier(.2,.8,.2,1)}
+*,::before,::after{box-sizing:border-box}*{margin:0;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}body{background:var(--z);color:var(--ink);font:400 17px/1.5 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}input,textarea,button{font:inherit;color:inherit}svg{display:block}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:12px;z-index:9;padding-inline:max(16px,3.4vw);margin-top:12px}header div{max-width:1180px;margin:auto;height:60px;padding:0 24px;border-radius:99px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 10px 30px -18px rgba(60,40,0,.7)}
+.logo{display:flex;align-items:center;gap:3px;text-decoration:none;font:800 22px/1 Archivo,sans-serif;letter-spacing:-.02em}.logo svg{width:16px;height:23px}.zv{text-decoration:none;font-weight:600;white-space:nowrap;padding:10px 0}.zv span{font-weight:400}
+main{max-width:1180px;margin:auto;padding:clamp(34px,4.4vw,64px) max(16px,3.4vw) 70px}
+.sak{display:grid;grid-template-columns:7fr 5fr;gap:14px 5vw;align-items:end;margin-bottom:44px}h1{font:750 clamp(42px,6vw,84px)/.95 var(--h);letter-spacing:-.045em;overflow-wrap:break-word}.sak p{font-size:18.5px;max-width:44ch}
+form{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 14px;align-items:start}
+.lapa{grid-column:1;background:#fff;padding:34px clamp(18px,3.2vw,44px) 38px;border-bottom:2px dashed var(--z)}.lapa.pirma{border-radius:14px 14px 0 0;position:relative;padding-top:52px}.pirma::before{content:"";position:absolute;left:50%;top:-16px;width:132px;height:36px;margin-left:-66px;border-radius:7px;background:linear-gradient(#59606A,#23272D);box-shadow:0 5px 9px -3px rgba(60,40,0,.6)}.lapa.beig{border:0;border-radius:0 0 14px 14px}
+h2{font:700 25px/1.15 var(--h);letter-spacing:-.025em;margin-bottom:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}.full{grid-column:1/-1}
+label.f{display:block;font-weight:600;font-size:16px}label.f em{font-style:normal;font-weight:400;color:var(--pel)}.hint{display:block;font-weight:400;color:var(--pel);font-size:15px}
+input:is([type=text],[type=tel],[type=email]),textarea{display:block;width:100%;margin-top:7px;min-height:54px;padding:13px 15px;border-radius:10px;border:2px solid transparent;background:#F1EFE9;font-size:17px;line-height:1.45;transition:border-color .2s,background-color .2s}textarea{min-height:126px;resize:vertical}::placeholder{color:#756F61;opacity:1}
+input:focus,textarea:focus{outline:0;border-color:var(--ink);background:#fff}.bad input{border-color:#B3261E}.err{display:none;color:#A32414;font-size:15px;font-weight:500;margin-top:6px}.bad .err{display:block}
+.same{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.same input{width:21px;height:21px;accent-color:var(--ink)}
+.plans{display:grid;gap:8px}.opt{display:grid;grid-template-columns:22px 1fr auto;gap:4px 14px;padding:17px 18px;border-radius:12px;background:#F1EFE9;cursor:pointer;transition:background-color .25s,color .25s,scale .2s}.opt:active{scale:.99}.opt input{width:21px;height:21px;margin:3px 0 0;accent-color:var(--z)}.opt b{display:block;font:700 19px/1.25 var(--h);letter-spacing:-.015em}.opt span{display:block;color:var(--pel);font-size:16px;line-height:1.42;margin-top:3px;transition:color .25s}.opt .pr{text-align:right;font:750 27px/1.1 var(--h);letter-spacing:-.03em;white-space:nowrap}.opt .pr small{display:block;font:400 14.5px/1.35 var(--t);letter-spacing:0;color:var(--pel)}.opt:has(input:checked){background:var(--ink);color:#fff}.opt:has(input:checked) :is(span,small){color:#D9D2C0}.opt:focus-within:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.total strong{display:block;font:750 clamp(38px,4.4vw,56px)/1 var(--h);letter-spacing:-.045em;margin:4px 0 12px;font-variant-numeric:tabular-nums}.total p{color:var(--pel);max-width:54ch}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin-top:22px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:18.5px;cursor:pointer;transition:transform .25s var(--l),background-color .2s}.btn:hover{transform:translateY(-2px);background:#3A3220}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.6;cursor:wait}.fine{color:var(--pel);font-size:15px;margin-top:14px}.formerr{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;background:#FBE4E0;color:#8C1D11;font-weight:500}.formerr.on{display:block}
+.trap{position:absolute;left:-9999px}
+/* asistents mācās, kamēr aizpildi */
+aside{grid-column:2;grid-row:1/span 4;position:sticky;top:92px;background:var(--ink);color:#fff;border-radius:14px;padding:26px clamp(18px,2.2vw,30px) 28px}aside h2{margin-bottom:6px}aside>p{color:#D9D2C0;font-size:16px;margin-bottom:20px}.ru{display:flex;flex-direction:column;gap:8px}.ru p{max-width:90%;padding:11px 15px;border-radius:16px 16px 16px 4px;background:#fff;color:var(--ink);align-self:flex-start;line-height:1.42;overflow-wrap:anywhere;white-space:pre-line}.ru p.z{align-self:flex-end;background:#3C3524;color:#fff;border-radius:16px 16px 4px 16px}.ru mark{background:#FFDF8E;color:inherit;border-radius:4px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ru .jauns{animation:nak .5s var(--l)}@keyframes nak{from{opacity:0;translate:0 12px}}
+.thanks{display:none;background:#fff;border-radius:14px;padding:clamp(28px,5vw,64px);max-width:760px}.thanks.on{display:block;animation:nak .6s var(--l)}.thanks h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;margin-bottom:12px}.thanks p{font-size:19px}.thanks ul{list-style:none;padding:0;margin-top:22px}.thanks li{padding:14px 0;border-top:1px solid var(--lin)}
+.me{margin-top:34px;font-size:17px;max-width:62ch}footer{border-top:2px solid rgba(23,19,10,.2);margin-top:40px;padding-top:20px;font-size:15.5px;display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:6px 0}
+@media(max-width:900px){.sak{grid-template-columns:1fr;margin-bottom:38px}form{grid-template-columns:minmax(0,1fr)}aside{grid-column:1;grid-row:auto;position:static;border-radius:0}}
+@media(max-width:560px){header{padding-inline:8px;top:8px;margin-top:8px}header div{height:56px;padding:0 18px}.zv span{display:none}.grid{grid-template-columns:1fr}.opt{padding:15px 14px;gap:4px 11px}.opt .pr{font-size:23px}.lapa{padding-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="https://2folddigital.com/" aria-label="2FOLD">
-      <svg viewBox="0 -4 490 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#6E88FF" d="M0 0 L68.33 0 L47.5 20.83 L0 20.83 Z"/><path fill="#4259D9" d="M68.33 0 L68.33 60.42 L47.5 39.58 L47.5 20.83 Z"/><path fill="#6E88FF" d="M47.5 39.58 L68.33 60.42 L20.83 60.42 L0 39.58 Z"/><path fill="#4259D9" d="M0 39.58 L20.83 60.42 L20.83 79.17 L0 100 Z"/><path fill="#6E88FF" d="M20.83 79.17 L68.33 79.17 L68.33 100 L0 100 Z"/><path fill="#F3F1EA" d="M112.39 100L86.33 100L86.33-0.00L163.04-0.00L163.04 20.38L112.39 20.38L112.39 41.920L156.93 41.92L156.93 61.86L112.39 61.86L112.39 100ZM230.58 101.75L230.58 101.75Q214.14 101.75 202.42 96.00Q190.70 90.25 184.44 78.75Q178.18 67.25 178.18 49.93L178.18 49.93Q178.18 32.61 184.44 21.18Q190.70 9.75 202.42 4.00Q214.14-1.750 230.58-1.75L230.58-1.75Q247.03-1.75 258.75 4.00Q270.47 9.75 276.73 21.18Q282.99 32.61 282.99 49.93L282.99 49.930Q282.99 67.25 276.73 78.75Q270.47 90.25 258.75 96.00Q247.03 101.75 230.58 101.75ZM230.58 81.37L230.58 81.37Q236.84 81.37 241.65 79.48Q246.45 77.58 249.72 73.94Q253 70.31 254.60 65.07Q256.20 59.83 256.20 53.28L256.20 53.28L256.20 46.87Q256.20 40.17 254.60 34.93Q253 29.69 249.72 26.06Q246.45 22.42 241.65 20.52Q236.84 18.63 230.58 18.63L230.58 18.63Q224.18 18.63 219.38 20.52Q214.57 22.42 211.37 26.06Q208.17 29.69 206.57 34.93Q204.97 40.17 204.97 46.87L204.97 46.87L204.97 53.28Q204.97 59.83 206.57 65.07Q208.17 70.31 211.37 73.94Q214.57 77.58 219.38 79.48Q224.18 81.37 230.58 81.37ZM380.22 100L303.36 100L303.36-0.00L329.42-0.00L329.42 78.60L380.22 78.60L380.22 100ZM438.74 100L396.96 100L396.96-0.00L438.74-0.00Q455.04-0.00 466.32 5.39Q477.60 10.77 483.49 21.76Q489.39 32.75 489.39 49.93L489.39 49.93Q489.39 66.96 483.49 78.09Q477.60 89.23 466.32 94.61Q455.04 100 438.74 100L438.74 100ZM423.01 20.38L423.01 79.62L438.44 79.62Q444.56 79.62 449.07 77.87Q453.58 76.13 456.64 72.78Q459.70 69.43 461.150 64.48Q462.61 59.53 462.61 53.13L462.61 53.13L462.61 47.02Q462.61 40.47 461.15 35.52Q459.70 30.57 456.64 27.22Q453.58 23.87 449.07 22.13Q444.56 20.38 438.44 20.38L438.44 20.38L423.01 20.38Z"/></svg>
-    </a>
-    <a class="call" href="tel:+37120921114"><span>Jautājumi? </span><b>+371 2092 1114</b></a>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="intro">
-    <div class="tag"><i></i><span id="forTag">Pirmā nedēļa bez maksas un bez saistībām</span></div>
-    <h1>Sāksim darbu<span id="bizH">.</span></h1>
-    <p>Aizpildiet 2 minūtēs. No šīm atbildēm mēs uzstādām atbildētāju jūsu uzņēmumam, tāpēc vēlāk nekas nav jāskaidro no jauna.</p>
-    <ul class="steps"><li><b>1.</b> Aizpildāt formu</li><li><b>2.</b> Ņikita piezvana un visu apstiprina</li><li><b>3.</b> Bezmaksas nedēļa sākas</li></ul>
-  </section>
-
+<header><div><a class="logo" href="/" aria-label="2FOLD"><svg viewBox="29 20 42 60" aria-hidden="true"><path d="M30.87 22L69.13 22L57.47 33.67L30.87 33.67Z" fill="currentColor"/><path d="M69.13 22L69.13 55.83L57.47 44.17L57.47 33.67Z" fill="currentColor" opacity=".62"/><path d="M57.47 44.17L69.13 55.83L42.53 55.83L30.87 44.17Z" fill="currentColor"/><path d="M30.87 44.17L42.53 55.83L42.53 66.33L30.87 78Z" fill="currentColor" opacity=".62"/><path d="M42.53 66.33L69.13 66.33L69.13 78L30.87 78Z" fill="currentColor"/></svg>FOLD</a><a class="zv" href="tel:+37120921114"><span>Jautājumi? </span>+371 2092 1114</a></div></header>
+<main>
+  <section class="sak"><h1>Sāksim darbu<span id="bizH">.</span></h1><p><span id="forTag">Pirmā nedēļa bez maksas un bez saistībām.</span> Aizpildiet 2 minūtēs, un no šīm atbildēm uzstādīsim jūsu asistentu.</p></section>
   <form id="f" novalidate>
-    <fieldset>
-      <legend>Par jums</legend>
+    <section class="lapa pirma" aria-labelledby="h-a"><h2 id="h-a">Par jums</h2>
       <div class="grid">
         <div class="full" data-req="business"><label class="f" for="business">Uzņēmuma nosaukums</label><input type="text" id="business" name="business" maxlength="120" autocomplete="organization" required><div class="err">Ierakstiet uzņēmuma nosaukumu.</div></div>
         <div data-req="person"><label class="f" for="person">Jūsu vārds</label><input type="text" id="person" name="person" maxlength="80" autocomplete="name" required><div class="err">Ierakstiet savu vārdu.</div></div>
         <div data-req="phone"><label class="f" for="phone">Tālrunis saziņai</label><input type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="2x xxx xxx" required><div class="err">Ierakstiet tālruni, piemēram, 20 123 456.</div></div>
         <div class="full" data-req="email"><label class="f" for="email">E-pasts <em>(nav obligāts)</em></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"><div class="err">Šī e-pasta adrese izskatās nepareiza.</div></div>
       </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Ko teikt zvanītājiem <small>var aizpildīt aptuveni</small></legend>
+    </section>
+    <section class="lapa" aria-labelledby="h-b"><h2 id="h-b">Ko teikt zvanītājiem</h2>
       <div class="grid">
-        <div class="full"><label class="f" for="answerPhone">Uz kuru numuru jāatbild?</label>
-          <label class="same"><input type="checkbox" id="sameNo" checked> Tas pats, kas saziņai</label>
-          <input type="tel" id="answerPhone" name="answerPhone" maxlength="30" inputmode="tel" placeholder="Uzņēmuma numurs" hidden></div>
-        <div><label class="f" for="hours">Darba laiks</label><input type="text" id="hours" name="hours" maxlength="300" placeholder="P–Pk 9–18, S 10–14"></div>
+        <div class="full"><label class="f" for="answerPhone">Uz kuru numuru jāatbild?</label><label class="same"><input type="checkbox" id="sameNo" checked> Tas pats, kas saziņai</label><input type="tel" id="answerPhone" name="answerPhone" maxlength="30" inputmode="tel" placeholder="Uzņēmuma numurs" hidden></div>
+        <div><label class="f" for="hours">Darba laiks</label><input type="text" id="hours" name="hours" maxlength="300" placeholder="P. līdz Pk. 9 līdz 18"></div>
         <div><label class="f" for="address">Adrese</label><input type="text" id="address" name="address" maxlength="200" autocomplete="street-address" placeholder="Iela, pilsēta"></div>
-        <div class="full"><label class="f" for="services">Galvenie pakalpojumi un cenas<span class="hint">Tas, ko klienti jautā visbiežāk. Pietiek ar 3–5 rindām.</span></label><textarea id="services" name="services" maxlength="1500" placeholder="Piemēram:&#10;Riepu maiņa – no 30 €&#10;Eļļas maiņa – no 45 €&#10;Diagnostika – 25 €"></textarea></div>
-        <div class="full"><label class="f" for="notes">Kas vēl zvanītājam jāzina? <em>(nav obligāts)</em></label><textarea id="notes" name="notes" maxlength="1000" placeholder="Piemēram: pieraksts tikai pa tālruni, stāvvieta pagalmā, runājam arī krieviski." style="min-height:80px"></textarea></div>
+        <div class="full"><label class="f" for="services">Galvenie pakalpojumi un cenas<span class="hint">Tas, ko klienti jautā visbiežāk. Pietiek ar 3 līdz 5 rindām.</span></label><textarea id="services" name="services" maxlength="1500" placeholder="Riepu maiņa no 30 €&#10;Eļļas maiņa no 45 €&#10;Diagnostika 25 €"></textarea></div>
+        <div class="full"><label class="f" for="notes">Kas vēl zvanītājam jāzina? <em>(nav obligāts)</em></label><textarea id="notes" name="notes" maxlength="1000" placeholder="Pieraksts tikai pa tālruni, stāvvieta pagalmā, runājam arī krieviski." style="min-height:92px"></textarea></div>
       </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Ko gribat izmēģināt?</legend>
-      <div class="plans">
-        <label class="opt"><input type="radio" name="plan" value="ai" checked><div><b>MI atbildētājs <i class="badge">ZIEMAS CENA</i></b><span>Atbild jūsu vārdā, kad nevarat pacelt: darba laiks, cenas, adrese, pieņem ziņu. Jūs saņemat īsziņu.</span></div><div class="pr">99 €<s>150 €</s><small>mēnesī</small></div></label>
-        <label class="opt"><input type="radio" name="plan" value="sms"><div><b>Īsziņa par neatbildētu zvanu</b><span>Zvanītājs uzreiz saņem īsziņu, ka atzvanīsiet, un jūs redzat, kurš zvanīja.</span></div><div class="pr">39 €<small>mēnesī</small></div></label>
-        <label class="opt"><input type="radio" name="plan" value="help"><div><b>Vēl nezinu</b><span>Ņikita ieteiks, kas jums der labāk.</span></div><div class="pr">–</div></label>
+    </section>
+    <aside aria-labelledby="h-p"><h2 id="h-p">Tā tas skanēs</h2><p id="pa">Rakstiet formā, un asistents uzreiz to iemācās.</p><div class="ru" id="ru"></div></aside>
+    <section class="lapa" aria-labelledby="h-c"><h2 id="h-c">Ko gribat izmēģināt?</h2>
+      <div class="plans" role="radiogroup" aria-labelledby="h-c">
+        <label class="opt"><input type="radio" name="plan" value="ai" checked><div><b>AI zvanu atbildētājs</b><span>Atbild jūsu vārdā, kad nevarat pacelt, un atsūta jums īsziņu.</span></div><div class="pr">99 €<small>mēnesī<br>parasti <s>150 €</s></small></div></label>
+        <label class="opt"><input type="radio" name="plan" value="sms"><div><b>Īsziņa pēc neatbildēta zvana</b><span>Zvanītājs uzreiz saņem īsziņu, ka atzvanīsiet.</span></div><div class="pr">39 €<small>mēnesī<br>parasti <s>60 €</s></small></div></label>
+        <label class="opt"><input type="radio" name="plan" value="help"><div><b>Vēl nezinu</b><span>Ņikita piezvanīs un ieteiks, kas jums der.</span></div><div class="pr"></div></label>
       </div>
-      <div class="sub-h">Papildus <em style="font-style:normal;color:var(--faint);font-weight:400">(nav obligāti)</em></div>
-      <div class="plans">
-        <label class="opt"><input type="checkbox" name="extras" value="reminders"><div><b>Atgādinājumi klientiem</b><span>Īsziņa dienu pirms pieraksta, lai klienti neaizmirst.</span></div><div class="pr">40 €<small>mēnesī</small></div></label>
-        <label class="opt"><input type="checkbox" name="extras" value="chat"><div><b>Tērzētava mājaslapai</b><span>Atbild uz jautājumiem jūsu mājaslapā dienu un nakti.</span></div><div class="pr">40 €<small>mēnesī</small></div></label>
-        <label class="opt"><input type="checkbox" name="extras" value="summary"><div><b>Dienas pārskats</b><span>Vakarā viena īsziņa: cik zvanu, kas zvanīja, kas jāatzvana.</span></div><div class="pr">20 €<small>mēnesī</small></div></label>
-      </div>
-    </fieldset>
-
-    <div class="total" aria-live="polite"><span>Pēc bezmaksas nedēļas:</span><b id="total">99 € / mēnesī</b><span>Uzstādām bez maksas līdz nākamajai dienai. Ja pirmajā mēnesī nenoķeram nevienu zvanu, naudu atdodam. Var atteikties jebkurā brīdī.</span></div>
-
-    <div class="trap" aria-hidden="true"><label>Mājaslapa <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn" type="submit" id="go"><span>Sākt bezmaksas nedēļu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <div class="formerr" id="formErr" role="alert"></div>
-    <p class="fine">Pirmajā nedēļā nekas nav jāmaksā. Datus izmantojam tikai jūsu pakalpojuma uzstādīšanai, sk. <a href="https://2folddigital.com/#privacy">privātuma politiku</a>.</p>
+    </section>
+    <section class="lapa beig total"><span>Pēc bezmaksas nedēļas</span><strong id="total" aria-live="polite">99 € mēnesī</strong><p id="tp">Cena pirmajiem 5 uzņēmumiem, līdz 28. februārim. Tā ir gala cena, PVN netiek piemērots. Ja pirmajā mēnesī nenoķeram nevienu zvanu, naudu atdodam.</p>
+      <div class="trap" aria-hidden="true"><label>Mājaslapa <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="go"><span>Sākt bezmaksas nedēļu</span></button>
+      <div class="formerr" id="formErr" role="alert"></div>
+      <p class="fine">Tagad nekas nav jāmaksā. Datus izmantojam tikai jūsu pakalpojuma uzstādīšanai, skatiet <a href="/privatums/">privātuma politiku</a>.</p>
+    </section>
   </form>
-
-  <div class="thanks" id="thanks" role="status" tabindex="-1">
-    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h2>Paldies, saņemts!</h2>
-    <p>Ņikita piezvanīs šodien vai rīt uz <b id="thPhone">jūsu numuru</b>, lai visu apstiprinātu.</p>
-    <ol><li><b>Zvans</b>: pārrunājam detaļas, apmēram 10 minūtes.</li><li><b>Uzstādīšana</b>: visu izdarām mēs, numurs paliek tas pats.</li><li><b>Bezmaksas nedēļa</b>: redzat, cik zvanu vairs nepazūd.</li></ol>
-  </div>
-
-  <div class="me"><div class="ph">Ņ</div><p><b>Ņikita, 2FOLD dibinātājs.</b> Visu uzstādu un uzturu pats. Ja ērtāk, zvaniet: <a href="tel:+37120921114">+371 2092 1114</a> vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p></div>
+  <div class="thanks" id="thanks" role="status" tabindex="-1"><h2>Paldies, saņemts!</h2><p>Ņikita piezvanīs šodien vai rīt uz <b id="thPhone">jūsu numuru</b>, lai visu apstiprinātu.</p><ul><li><b>Zvans.</b> Pārrunājam detaļas, apmēram 10 minūtes.</li><li><b>Uzstādīšana.</b> Visu izdarām mēs, numurs paliek tas pats.</li><li><b>Bezmaksas nedēļa.</b> Redzat, cik zvanu vairs nepazūd.</li></ul></div>
+  <p class="me"><b>Ņikita, 2FOLD dibinātājs.</b> Visu uzstādu un uzturu pats. Ja ērtāk, zvaniet <a href="tel:+37120921114">+371 2092 1114</a> vai rakstiet <a href="mailto:info@2folddigital.com">info@2folddigital.com</a>.</p>
+  <footer><span>2FOLD, Rīga</span><a href="/">Sākumlapa</a><a href="/privatums/">Privātums</a><a href="/noteikumi/">Noteikumi</a></footer>
 </main>
-
-<footer><div class="wrap">2FOLD · Rīga · <a href="https://2folddigital.com/">2folddigital.com</a> · <a href="mailto:info@2folddigital.com">info@2folddigital.com</a></div></footer>
-
 <script>
 (function () {
   "use strict";
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:3000" : "https://missed-call-production-1689.up.railway.app";
   var $ = function (s) { return document.querySelector(s); };
-  var f = $("#f"), code = "";
+  var f = $("#f"), code = "", redz = {};
   try { code = (new URLSearchParams(location.search).get("k") || "").toLowerCase(); } catch (e) {}
   if (!/^[a-z0-9]{4,12}$/.test(code)) code = "";
+  function plans() { return (f.querySelector("input[name=plan]:checked") || {}).value || "help"; }
 
-  // With a code from the offer page: fill in the business name.
+  // Paraugs blakus formai: lietotāja teksts tiek likts tikai kā teksts, nevis HTML.
+  function paraugs() {
+    var u = f.business.value.trim(), h = f.hours.value.trim(), a = f.address.value.trim(), s = f.services.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 3).join("\n"), n = f.notes.value.trim(), r = [];
+    if (plans() === "sms") {
+      r = [["s", "", "Sveiki! Nevarējām atbildēt uz jūsu zvanu. ", u || "Jūsu uzņēmums", " atzvanīs pēc iespējas ātrāk."]];
+      $("#pa").textContent = "Šādu īsziņu zvanītājs saņem dažu sekunžu laikā.";
+    } else {
+      r.push(["u", "", "Labdien, ", u || "jūsu uzņēmums", ". Runā virtuālais asistents. Kā varu palīdzēt?"]);
+      if (h) r.push(["hq", "z", "Cikos jūs strādājat?"], ["h", "", "Darba laiks: ", h, ""]);
+      if (a) r.push(["aq", "z", "Kur jūs atrodaties?"], ["a", "", "Mūsu adrese: ", a, ""]);
+      if (s) r.push(["sq", "z", "Cik tas maksā?"], ["c", "", "", s, ""]);
+      if (n) r.push(["nq", "z", "Vai vēl kas jāzina?"], ["n", "", "", n, ""]);
+      r.push(["b", "", "Pierakstīšu jūsu vārdu un numuru, un meistars atzvanīs."]);
+      $("#pa").textContent = "Rakstiet formā, un asistents uzreiz to iemācās.";
+    }
+    var jaunie = {}, ru = $("#ru"); ru.textContent = "";
+    r.forEach(function (x) {
+      var p = document.createElement("p"); if (x[1]) p.className = x[1]; p.append(x[2]);
+      if (x[3]) { var m = document.createElement("mark"); m.textContent = x[3]; p.append(m, x[4] || ""); }
+      jaunie[x[0]] = 1; if (!redz[x[0]]) p.classList.add("jauns"); ru.append(p);
+    });
+    redz = jaunie;
+  }
+
   if (code && window.fetch) {
     fetch(API + "/p/lead?k=" + encodeURIComponent(code)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || !d.ok || !d.name) return;
-      if (!$("#business").value) $("#business").value = d.name;
-      $("#bizH").textContent = ", " + d.name + ".";
-      $("#forTag").textContent = "Personīgi: " + d.name + " · pirmā nedēļa bez maksas";
+      if (!f.business.value) f.business.value = d.name;
+      $("#bizH").textContent = ", " + d.name + "."; paraugs();
     }).catch(function () {});
   }
+  $("#sameNo").addEventListener("change", function () { var a = $("#answerPhone"); a.hidden = this.checked; if (!this.checked) a.focus(); else a.value = ""; });
 
-  // "Same number" switch.
-  $("#sameNo").addEventListener("change", function () {
-    var a = $("#answerPhone"); a.hidden = this.checked; if (!this.checked) a.focus(); else a.value = "";
-  });
-
-  // Monthly total.
-  var PRICE = { ai: 99, sms: 39, help: 0, reminders: 40, chat: 40, summary: 20 };
-  function total() {
-    var p = (f.querySelector("input[name=plan]:checked") || {}).value || "help";
-    var sum = PRICE[p] || 0;
-    f.querySelectorAll("input[name=extras]:checked").forEach(function (x) { sum += PRICE[x.value] || 0; });
-    $("#total").textContent = p === "help" ? "Ņikita ieteiks" : sum + " € / mēnesī";
-  }
+  var PRICE = { ai: 99, sms: 39 };
+  function total() { var p = plans(); $("#total").textContent = PRICE[p] ? PRICE[p] + " € mēnesī" : "Ņikita ieteiks"; paraugs(); }
   f.addEventListener("change", total); total();
 
-  // Checks, shown under each field.
   function check() {
     var ok = true, first = null;
-    function mark(name, bad) {
-      var box = f.querySelector('[data-req="' + name + '"]'); box.classList.toggle("bad", bad);
-      if (bad) { ok = false; if (!first) first = box.querySelector("input"); }
-    }
+    function mark(name, bad) { var box = f.querySelector('[data-req="' + name + '"]'), i = box.querySelector("input"); box.classList.toggle("bad", bad); i.setAttribute("aria-invalid", bad); if (bad) { ok = false; if (!first) first = i; } }
     mark("business", f.business.value.trim().length < 2);
     mark("person", f.person.value.trim().length < 2);
     var d = f.phone.value.replace(/\D/g, ""); mark("phone", d.length < 8 || d.length > 15);
@@ -248,7 +146,7 @@
     if (first) first.focus();
     return ok;
   }
-  f.addEventListener("input", function (e) { var box = e.target.closest("[data-req]"); if (box) box.classList.remove("bad"); });
+  f.addEventListener("input", function (e) { var box = e.target.closest("[data-req]"); if (box) box.classList.remove("bad"); paraugs(); });
 
   f.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -257,25 +155,23 @@
     var body = {
       k: code, business: f.business.value, person: f.person.value, phone: f.phone.value, email: f.email.value,
       answerPhone: $("#sameNo").checked ? "" : f.answerPhone.value, hours: f.hours.value, address: f.address.value,
-      services: f.services.value, notes: f.notes.value, website: f.website.value,
-      plan: (f.querySelector("input[name=plan]:checked") || {}).value || "help",
-      extras: Array.prototype.map.call(f.querySelectorAll("input[name=extras]:checked"), function (x) { return x.value; })
+      services: f.services.value, notes: f.notes.value, website: f.website.value, plan: plans(), extras: []
     };
     var btn = $("#go"); btn.disabled = true; btn.firstChild.textContent = "Sūta…";
     fetch(API + "/p/start", { method: "POST", mode: "cors", headers: { "content-type": "text/plain" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { d.status = r.status; return d; }); })
       .then(function (d) {
         if (!d.ok) throw d;
-        f.hidden = true;
-        $("#thPhone").textContent = f.phone.value.trim();
+        f.hidden = true; $("#thPhone").textContent = f.phone.value.trim();
         var t = $("#thanks"); t.classList.add("on"); t.focus(); window.scrollTo({ top: 0, behavior: "smooth" });
       })
       .catch(function (d) {
         btn.disabled = false; btn.firstChild.textContent = "Sākt bezmaksas nedēļu";
-        var msg = d && d.status === 429 ? "Šodien jau saņēmām vairākas formas no šī numura. Ņikita sazināsies ar jums." :
+        var box = $("#formErr");
+        box.textContent = d && d.status === 429 ? "Šodien jau saņēmām vairākas formas no šī numura. Ņikita sazināsies ar jums." :
           d && d.error === "phone" ? "Pārbaudiet tālruņa numuru." :
           "Neizdevās nosūtīt. Lūdzu, zvaniet +371 2092 1114 vai rakstiet info@2folddigital.com, un mēs visu sakārtosim.";
-        var box = $("#formErr"); box.textContent = msg; box.classList.add("on");
+        box.classList.add("on");
       });
   });
 })();
