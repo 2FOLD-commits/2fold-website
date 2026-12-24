@@ -9,7 +9,6 @@
 @font-face{font-family:Archivo;src:url(/assets/fonts/Archivo-w-ext-5717f370.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Onest;src:url(/assets/fonts/Onest-latin-052df745.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC}
 @font-face{font-family:Onest;src:url(/assets/fonts/Onest-ext-14e7d307.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@property --mm{syntax:"<percentage>";inherits:false;initial-value:98%}@property --mb{syntax:"<percentage>";inherits:false;initial-value:99%}
 @property --f{syntax:"<color>";inherits:true;initial-value:#fff}@property --t{syntax:"<color>";inherits:true;initial-value:#14151A}@property --p{syntax:"<color>";inherits:true;initial-value:#585B66}@property --v{syntax:"<color>";inherits:true;initial-value:#F1F2F5}
 *{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
 :root{--f:#fff;--t:#14151A;--p:#585B66;--v:#F1F2F5;--lat:#FFD155;--deb:#DDE5EA;--tum:#14151A;--g:20px;--r:28px;--l:cubic-bezier(.2,.8,.2,1);--at:cubic-bezier(.3,1.5,.5,1);transition:--f .7s,--t .7s,--p .7s,--v .7s}
@@ -24,7 +23,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;font-weight:700;letter-spacing:-.035em;w
 /* profils */
 .prof{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-top:6px}
 .ava{position:relative;width:104px;height:104px;border-radius:50%;grid-row:1/3}.ava i{position:absolute;inset:0;border-radius:50%;background:url(iela.jpg) center/102.6%}.ava::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2.5px solid var(--lat)}
-.nakts .ava i,.nakts .ph i{filter:brightness(.62) saturate(1.1)}
+.nakts .ava i{filter:brightness(.62) saturate(1.1)}
 h1{font-size:46px;align-self:end;letter-spacing:-.05em}.laiks{align-self:start;margin-top:10px;color:var(--p);font-size:16px;line-height:1.35}.laiks b{font-weight:600;color:var(--t);font-variant-numeric:tabular-nums}
 .sak{font:700 clamp(34px,9.6vw,44px)/1.03 Archivo,sans-serif;letter-spacing:-.04em;word-spacing:.05em;margin-top:28px;text-wrap:balance}
 /* sociālie tīkli */
@@ -61,14 +60,20 @@ section{margin-top:46px}h2{font-size:31px;margin-bottom:14px}
 .kon{display:grid;gap:0}.kon button,.kon a{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 4px;border-top:1.5px solid var(--v);font-weight:600;font-size:17px;overflow-wrap:anywhere}.kon svg{flex:none;width:22px;color:var(--p)}.kon span{margin-left:auto;font-weight:500;font-size:15px;color:var(--p);text-align:right;white-space:nowrap}
 footer{margin-top:36px;color:var(--p);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px}footer a{padding:4px 0;text-decoration:underline;text-underline-offset:4px}
 .zin{position:fixed;z-index:30;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 90px;opacity:0;background:#14151A;color:#fff;border-radius:99px;padding:13px 22px;font-weight:600;font-size:16px;white-space:nowrap;transition:translate .45s var(--at),opacity .3s;pointer-events:none}.zin.ir{translate:-50% 0;opacity:1}.nakts .zin{background:#F5F1E4;color:#14151A}
-/* ievads: bilde pa visu ekrānu, debesis un asfalts to turpina */
-.sk1{--D:102vw;position:fixed;inset:0;z-index:20;visibility:hidden;color:#241C27}@media(min-width:700px){.sk1{--D:min(94vh,1000px)}}
-.sk1.va{visibility:visible}.fons{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:linear-gradient(180deg,#B9C3CB calc(50% - var(--D)*.5),#C6CBCB calc(50% - var(--D)*.4),#DCDCCC calc(50% - var(--D)*.22),#EFE8CB calc(50% - var(--D)*.1),#EFE8CB calc(50% + var(--D)*.24),#66676B calc(50% + var(--D)*.246),#66676B)}
-.sk1.at .fons{opacity:1}
-.ph{position:absolute;left:50%;top:50%;width:var(--D);height:var(--D);margin:calc(var(--D)*-.5) 0 0 calc(var(--D)*-.5);transform-origin:0 0}
-.ph i{position:absolute;inset:0;background:url(iela.jpg) center/100%;-webkit-mask:radial-gradient(circle closest-side,#000 var(--mm),transparent var(--mb));mask:radial-gradient(circle closest-side,#000 var(--mm),transparent var(--mb));transition:--mm .6s .1s,--mb .6s .1s,filter .8s}.sk1.at .ph i{--mm:80%;--mb:97.5%}
-.sk1 .ph i{filter:none!important}
-.sv{position:absolute;left:var(--g);right:var(--g);top:max(64px,9vh);opacity:0;translate:0 20px;transition:opacity .35s,translate .6s var(--l);text-align:center}.sv strong{display:block;font:700 clamp(58px,17vw,128px)/.95 Archivo,sans-serif;letter-spacing:-.055em}.sv span{display:block;font-weight:600;font-size:18px;margin-top:12px}.sk1.at .sv{opacity:1;translate:0 0;transition-delay:.15s}.nakts .sv{color:#F5F1E4}
+/* kontaktu logs */
+.kt{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:none;border:0;border-radius:30px 30px 0 0;padding:26px 22px calc(14px + env(safe-area-inset-bottom));background:var(--f);color:var(--t)}.kt[open]{animation:ktn .5s cubic-bezier(.2,1.1,.3,1)}.kt::backdrop{background:rgba(10,12,20,.55)}@keyframes ktn{from{translate:0 100%}}
+@media(min-width:700px){.kt{inset:0;margin:auto;height:fit-content;border-radius:30px;padding-bottom:18px}@keyframes ktn{from{translate:0 40px;opacity:0}}}
+.kti{display:flex;align-items:center;gap:16px;margin-bottom:20px}.kti i{width:68px;height:68px;border-radius:50%;background:url(iela.jpg) center/102.6%;box-shadow:0 0 0 3px var(--f),0 0 0 5.5px var(--lat);margin:5px}.kti h2{font-size:30px;margin:0}.kti p{color:var(--p);font-size:16px;margin-top:6px}
+.ktz{display:grid;place-items:center;min-height:56px;border-radius:18px;font-weight:600;background:var(--lat);color:#14151A;margin-top:10px}.ktb{background:var(--t);color:var(--f)}
+.ktr{display:flex;align-items:center;width:100%;min-height:58px;font-weight:600;font-size:17px;border-bottom:1.5px solid var(--v)}.ktz+.ktr,.ktz[hidden]+.ktr{margin-top:12px}.ktr span{margin-left:auto;font-weight:500;font-size:15px;color:var(--p)}
+.ktp{font-size:15px;line-height:1.42;color:var(--p);margin-top:14px}.ktc{display:block;width:100%;min-height:50px;margin-top:8px;text-align:center;font-weight:600;color:var(--p)}
+/* ievads: n1k pārvēršas par Ņikitu, dzeltenais laukums saraujas par gredzenu ap bildi */
+.sk{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;color:#14151A}.sk.va{display:grid}
+.dz0{position:absolute;left:50%;top:50%;width:var(--D);height:var(--D);margin:calc(var(--D)*-.5) 0 0 calc(var(--D)*-.5);border-radius:50%;background:var(--lat);will-change:transform}
+.vr{position:relative;display:inline-flex;font:700 100px/1 Archivo,sans-serif;letter-spacing:-.05em;white-space:pre;font-kerning:none;will-change:transform}
+.vr>span{display:inline-grid;justify-items:start}.vr>span>b{grid-area:1/1;font-weight:700}.vr .ru{clip-path:inset(0 -.02em .06em -.05em)}
+.vr .ko{position:absolute;left:0;top:0;clip-path:inset(.862em -.1em -.4em -.1em)}
+.ava.jauna{background:var(--lat);box-shadow:0 0 0 6px var(--lat)}
 @media(prefers-reduced-motion:no-preference){.js .par{opacity:0;translate:0 26px}.js .par.ir{opacity:1;translate:0 0;transition:opacity .6s,translate .8s var(--l)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:359px){.vie a{grid-template-columns:minmax(0,1fr) 96px}.ol{width:116px;height:116px;margin:-10px}.vie .wz{width:80px;height:42px}h1{font-size:38px}.ava{width:84px;height:84px}.soc{gap:7px}.soc a{font-size:13.5px}.k{grid-template-columns:1fr 38%}.k h3{font-size:28px}.k p{font-size:15px}}
@@ -112,7 +117,13 @@ footer{margin-top:36px;color:var(--p);font-size:15px;display:flex;flex-wrap:wrap
   <footer><a href="https://www.instagram.com/2folddigital/">2FOLD Instagram</a><a href="https://www.facebook.com/2folddigital">2FOLD Facebook</a><span><span data-t="er"></span> <a href="https://www.tiktok.com/@erv1nss">@erv1nss</a></span></footer>
  </main>
 </div>
-<div class="sk1" id="sk"><div class="fons"></div><div class="ph" id="ph"><i></i></div><div class="sv"><strong id="svt"></strong><span id="svs"></span></div></div>
+<div class="sk" id="sk" aria-hidden="true"><div class="dz0" id="dz0"></div><div class="vr" id="vr"><span class="ru"><b>n</b><b>N</b></span><span class="ru"><b>1</b><b>i</b></span><span class="ru"><b>k</b></span><span class="ru"><b>i</b></span><span class="ru"><b>t</b></span><span class="ru"><b>a</b></span><b class="ko">Ņ</b></div></div>
+<dialog class="kt" id="kt" aria-labelledby="kth"><div class="kti"><i></i><div><h2 id="kth">Ņikita</h2><p>2FOLD, <span data-t="vieta"></span></p></div></div>
+<a class="ktz" href="tel:+37120921114" data-t="zva"></a>
+<a class="ktz ktb" id="vcs" href="Nikita-2FOLD.vcf" data-t="vcs"></a>
+<button type="button" class="ktr" data-kop="+37120921114">+371 2092 1114<span data-t="kop"></span></button>
+<button type="button" class="ktr" data-kop="info@2folddigital.com">info@2folddigital.com<span data-t="kop"></span></button>
+<p class="ktp" id="ktp" data-t="ktp"></p><button type="button" class="ktc" data-ciet data-t="aiz"></button></dialog>
 <div class="zin" id="zin" role="status"></div>
 <script>
 (()=>{
@@ -125,7 +136,7 @@ const V={lv:{rig:'Rīgā ir',sak:'Būvēju AI rīkus un filmēju visu ceļu.',d:
  bh:'Nezini, ko būvēt?',vel:'Vēl viena',nem:'Paņemt sev',pan:'Ideja nokopēta, tagad tā ir tava',id:['AI, kas pēc ledusskapja bildes pasaka, kas jāapēd šovakar.','Lapa komandai, kur ar vienu pogu pasaki, vai būsi uz treniņu.','Bots, kas mājas čatā atrod kaimiņu, kuram ir kāpnes.','Rīks, kas no čeku bildēm saliek mēneša tabulu.','AI, kas pasaka, vai lietota velosipēda cena ir normāla.','Lapa, kur kafejnīca vakarā ieliek, kas palicis pāri.','Bots, kas katru vakaru pajautā, ko tu šodien izdarīji.','AI, kas uzraksta frizieres klientiem, kuri sen nav bijuši.','Īsziņa omei no rīta: ko šodien vilkt mugurā.','AI, kas garu lekciju pārvērš desmit jautājumos.'],
  jh:'Pajautā man',q:'Raksti šeit. Muļķīgu jautājumu nav.',tem:[['Bizness','Kā tu atradi pirmos klientus?'],['AI','Ar kuru AI rīku man sākt?'],['Skola','Kā apvienot skolu ar savu ideju?'],['No nulles','Ko tu darītu, ja sāktu šodien no nulles?']],ig:'Instagram',ep:'E-pasts',pie:'Atbildu pats. Labākie jautājumi var nonākt manā TikTok.',tuk:'Vispirms uzraksti jautājumu.',ok:'Nokopēts. Ielīmē to Instagram ziņā.',tema:'Jautājums Ņikitam',
  om:'Discord vieta jaunajiem uzņēmējiem: idejas, kontents, kopīgi projekti.',wh:'Komplekti',wp:'Gatavas automatizācijas tiem, kas grib uzbūvēt paši. Whop.',
- kh:'Sazināties',kop:'kopēt',vc:'Saglabāt mani kontaktos',da:'Nosūtīt šo lapu draugam',nok:'E-pasts nokopēts',lnk:'Saite nokopēta',cau:'Čau!',es:'Es esmu Ņikita',lamp:'Nakts režīms',ava:'Ņikita ar muguru, fonā Fudži kalns',erv:'OMERA izveidoja'},
+ kh:'Sazināties',kop:'kopēt',vc:'Saglabāt mani kontaktos',vieta:'Rīga',zva:'Piezvanīt',vcs:'Saglabāt kontaktos',kpt:'nokopēts',aiz:'Aizvērt',ktp:'Šis pārlūks kontaktus saglabāt neprot. Nokopē numuru vai uzspied ••• augšā un atver lapu savā pārlūkā, tur būs saglabāšanas poga.',da:'Nosūtīt šo lapu draugam',nok:'E-pasts nokopēts',lnk:'Saite nokopēta',lamp:'Nakts režīms',ava:'Ņikita ar muguru, fonā Fudži kalns',erv:'OMERA izveidoja'},
 en:{rig:'In Riga it’s',sak:'Building AI tools and filming the journey.',d:['probably asleep','planning the day','calling businesses','building something new','building, because evenings are quieter'],
  ph:'About me',b1:'In September 2026 all I had was an idea and a domain name. By December my AI was picking up the phone for a real business and talking to its customers.',
  b2:'That’s <a href="https://2folddigital.com/?lang=en">2FOLD</a>. A plumber with both hands under a sink won’t pick up, and the customer calls the next one. So AI answers, and the plumber gets a text: who called and what they need. Then I made <a href="https://2folddigital.com/FirstYes/">FirstYes</a>. When someone can’t make it to work in the morning, it calls their colleagues until one says “yes”.',
@@ -135,7 +146,7 @@ en:{rig:'In Riga it’s',sak:'Building AI tools and filming the journey.',d:['pr
  bh:'Don’t know what to build?',vel:'Another one',nem:'Take it',pan:'Idea copied, it’s yours now',id:['AI that looks into your fridge and says what to eat tonight.','A team page where one tap says if you’re coming to practice.','A bot that finds the neighbour who owns a ladder.','A tool that turns receipt photos into a monthly table.','AI that says if the price of a used bike is fair.','A page where a café posts what’s left in the evening.','A bot that asks every night what you got done today.','AI that writes to a hairdresser’s clients who haven’t been in for a while.','A morning text for grandma: what to wear today.','AI that turns a long lecture into ten questions.'],
  jh:'Ask me',q:'Write here. There are no silly questions.',tem:[['Business','How did you find your first customers?'],['AI','Which AI tool should I start with?'],['School','How do I fit school and my own idea together?'],['From zero','What would you do if you started from zero today?']],ig:'Instagram',ep:'Email',pie:'I answer myself. The best questions may end up on my TikTok.',tuk:'Write a question first.',ok:'Copied. Paste it into the Instagram message.',tema:'A question for Ņikita',
  om:'A Discord for young founders: ideas, content, shared projects.',wh:'Kits',wp:'Ready automations for people who want to build their own. On Whop.',
- kh:'Get in touch',kop:'copy',vc:'Save me to your contacts',da:'Send this page to a friend',nok:'Email copied',lnk:'Link copied',cau:'Hi!',es:'I’m Ņikita',lamp:'Night mode',ava:'Ņikita from behind, Mount Fuji in the background',erv:'OMERA was made by'}};
+ kh:'Get in touch',kop:'copy',vc:'Save me to your contacts',vieta:'Riga',zva:'Call me',vcs:'Save to contacts',kpt:'copied',aiz:'Close',ktp:'This browser can’t save contacts. Copy the number, or tap ••• at the top and open the page in your own browser. The save button is there.',da:'Send this page to a friend',nok:'Email copied',lnk:'Link copied',lamp:'Night mode',ava:'Ņikita from behind, Mount Fuji in the background',erv:'OMERA was made by'}};
 const $=x=>document.getElementById(x),A=(s,r=document)=>[...r.querySelectorAll(s)],H=document.documentElement,MIERS=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let l='en',tm;try{const u=new URLSearchParams(location.search).get('lang');l=V[u]?u:localStorage.getItem('n1k-valoda')||'en';if(!V[l])l='en'}catch{}
 const zin=t=>{$('zin').textContent=t;$('zin').classList.add('ir');clearTimeout(tm);tm=setTimeout(()=>$('zin').classList.remove('ir'),2400)};
@@ -148,12 +159,40 @@ document.querySelector('.val').addEventListener('click',e=>{const b=e.target.clo
 // nakts
 const nakts=n=>{H.classList.toggle('nakts',n);$('lamp').setAttribute('aria-pressed',H.classList.contains('nakts'));document.querySelector('meta[name=theme-color]').content=H.classList.contains('nakts')?'#0E1220':'#ffffff';try{localStorage.setItem('n1k-nakts',H.classList.contains('nakts')?'1':'0')}catch{}};
 $('lamp').addEventListener('click',()=>nakts());
-// ievads: bilde no pilna ekrāna ielido aplī
-const sk=$('sk'),ph=$('ph');let iet=false;const beidz=(an,ms)=>Promise.race([an.finished,new Promise(r=>setTimeout(r,ms+250))]);
-const maza=()=>{const a=$('ava').getBoundingClientRect(),D=ph.offsetWidth,x=(innerWidth-D)/2,y=(innerHeight-D)/2;return `translate(${a.left-x}px,${a.top-y}px) scale(${a.width/D})`};
-function vala(){const v=V[l];$('svt').textContent=v.cau;$('svs').textContent=v.es;sk.classList.add('va','at');document.body.classList.add('ciet');$('lapa').inert=true}
-function ciet(){if(iet||!sk.classList.contains('va'))return Promise.resolve();iet=true;$('ava').style.visibility='hidden';sk.classList.remove('at');const an=ph.animate([{transform:'none'},{transform:maza()}],{duration:MIERS?1:800,easing:'cubic-bezier(.5,0,.15,1)',fill:'forwards'});
- return beidz(an,800).then(()=>{$('ava').style.visibility='';sk.classList.remove('va');an.cancel();document.body.classList.remove('ciet');$('lapa').inert=false;iet=false})}
+// ievads: n1k ieripo, 1 kļūst par i, tā deguns nokrīt zem N par komatu, vārds aizlido savā vietā
+const sk=$('sk');let beigt=()=>{};
+async function ievads(){
+ const vr=$('vr'),dz=$('dz0'),h=document.querySelector('h1'),ava=$('ava'),ko=vr.querySelector('.ko'),S=[...vr.querySelectorAll('.ru')],visi=[];let lec=false;
+ const an=(e,k,o)=>{const a=e.animate(k,{fill:'both',easing:'cubic-bezier(.2,.8,.2,1)',...o});visi.push(a);if(lec)a.finish();return a},gaidi=ms=>new Promise(r=>{if(lec)return r();const x=setTimeout(r,ms);sleds.push(()=>{clearTimeout(x);r()})}),sleds=[];
+ beigt=()=>{lec=true;visi.forEach(a=>{try{a.finish()}catch{}});sleds.forEach(f=>f())};
+ sk.classList.add('va');document.body.classList.add('ciet');$('lapa').inert=true;h.style.visibility='hidden';ava.style.visibility='hidden';
+ dz.style.setProperty('--D',Math.ceil(Math.hypot(innerWidth,innerHeight))+4+'px');
+ // izmēri: vārds aizņem 84 % platuma, n1k sākumā ir lielāks
+ const B=S.map(s=>[...s.children].map(b=>b.getBoundingClientRect().width)),wN=B[0][1]+B[1][1]+B[2][0]+B[3][0]+B[4][0]+B[5][0],w1=B[0][0]+B[1][0]+B[2][0],plat=Math.min(innerWidth*.84,1000),fs=100*Math.min(plat/wN,innerHeight*.5/100),q=fs/100;
+ vr.style.fontSize=fs+'px';const lie=Math.min(1.7,innerWidth*.8/(w1*q)),W=(i,j)=>B[i][j]*q+'px';
+ [3,4,5].forEach(i=>S[i].style.width='0px');S[0].style.width=W(0,0);S[1].style.width=W(1,0);ko.style.visibility='hidden';
+ [[0,1],[1,1],[3,0],[4,0],[5,0]].forEach(([i,j])=>S[i].children[j].style.translate='0 110%');
+ vr.style.transform=`scale(${lie})`;
+ [0,1,2].forEach(i=>an(S[i].children[0],[{translate:'0 110%'},{translate:'0 0'}],{duration:560,delay:80+i*80}));
+ await gaidi(1020);
+ const at='cubic-bezier(.3,1.25,.4,1)',D=620;
+ an(vr,[{transform:`scale(${lie})`},{transform:'scale(1)'}],{duration:D,easing:'cubic-bezier(.4,0,.1,1)'});
+ [0,1].forEach(i=>{an(S[i],[{width:W(i,0)},{width:W(i,1)}],{duration:D});an(S[i].children[0],[{translate:'0 0'},{translate:'0 -110%'}],{duration:380,delay:i*70,easing:'ease-in'});an(S[i].children[1],[{translate:'0 110%'},{translate:'0 0'}],{duration:520,delay:150+i*70,easing:at})});
+ [3,4,5].forEach((i,n)=>{an(S[i],[{width:'0px'},{width:W(i,0)}],{duration:D,easing:'cubic-bezier(.4,0,.1,1)'});an(S[i].children[0],[{translate:'0 110%'},{translate:'0 0'}],{duration:540,delay:170+n*70,easing:at})});
+ // komats
+ const nx=B[0][1]*q*.78;ko.style.visibility='';an(ko,[{transform:`translate(${nx}px,${-fs*.98}px) rotate(70deg)`,opacity:0,offset:0},{transform:`translate(${nx*.92}px,${-fs*1.06}px) rotate(50deg)`,opacity:1,offset:.2,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translate(0,.07em) rotate(0deg)',opacity:1,offset:.72,easing:'ease-out'},{transform:'translate(0,-.04em)',offset:.86,easing:'ease-in'},{transform:'none',opacity:1,offset:1}],{duration:760,delay:300,easing:'linear'});
+ an(S[0],[{translate:'0 0'},{translate:'0 -.05em'},{translate:'0 0'}],{duration:260,delay:850,easing:'ease-out',fill:'none'});
+ await gaidi(1300);
+ // vārds uz virsraksta vietu, laukums par gredzenu
+ const r=h.getBoundingClientRect(),k=parseFloat(getComputedStyle(h).fontSize)/fs,a=ava.getBoundingClientRect(),w=vr.offsetWidth,H1=vr.offsetHeight,T=740,E='cubic-bezier(.6,0,.12,1)',z=getComputedStyle(ava,'::after'),gr=a.width-2*parseFloat(z.left);
+ an(vr,[{transform:'none',color:'#14151A'},{transform:`translate(${r.left+k*w/2-innerWidth/2}px,${r.top+k*H1/2-innerHeight/2}px) scale(${k})`,color:getComputedStyle(document.body).color}],{duration:T,easing:E});
+ an(dz,[{transform:'none'},{transform:`translate(${a.left+a.width/2-innerWidth/2}px,${a.top+a.height/2-innerHeight/2}px) scale(${gr/dz.offsetWidth})`}],{duration:T,easing:E});
+ [document.querySelector('.laiks'),document.querySelector('.sak'),...A('.soc li')].forEach((e,n)=>{const x=e.animate([{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:620,delay:T*.62+n*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});if(lec)x.finish()});
+ await gaidi(T);
+ h.style.visibility=ava.style.visibility='';ava.classList.add('jauna');sk.classList.remove('va');document.body.classList.remove('ciet');$('lapa').inert=false;visi.forEach(x=>x.cancel());
+ const f=ava.querySelector('i').animate([{scale:0},{scale:1}],{duration:lec?1:560,easing:'cubic-bezier(.3,1.3,.45,1)'});setTimeout(()=>ava.classList.remove('jauna'),620);
+}
+sk.addEventListener('pointerdown',()=>beigt());addEventListener('keydown',()=>beigt());
 // teksta garums
 A('.gar button').forEach((b,i)=>b.addEventListener('click',()=>{b.parentNode.style.setProperty('--n',i);A('.gar button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));A('.pap').forEach((p,j)=>p.classList.toggle('va',j<i))}));
 // idejas
@@ -170,12 +209,16 @@ $('ig').addEventListener('click',()=>{const x=teksts();if(!x)return;kop(x);$('pi
 $('ep').addEventListener('click',()=>{const x=teksts();if(x)location.href='mailto:info@2folddigital.com?subject='+encodeURIComponent(V[l].tema)+'&body='+encodeURIComponent(x)});
 // kontakti
 $('kop').addEventListener('click',()=>kop('info@2folddigital.com',V[l].nok));
-$('vcf').addEventListener('click',()=>{const c=['BEGIN:VCARD','VERSION:3.0','N:;Ņikita;;;','FN:Ņikita (2FOLD)','ORG:2FOLD','TEL;TYPE=CELL:+37120921114','EMAIL:info@2folddigital.com','URL:https://2folddigital.com/n1k/','END:VCARD'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/vcard;charset=utf-8'}));a.download='Nikita-2FOLD.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+// TikTok, Instagram u.c. iebūvētie pārlūki kontaktu failu neprot: tur rādām numuru un padomu, īstā pārlūkā ir arī saglabāšana
+const ieb=/TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Discord|Telegram|; wv\)/i.test(navigator.userAgent)||/iPhone|iPad/.test(navigator.userAgent)&&!/Safari\//.test(navigator.userAgent),kt=$('kt');
+$('vcs').hidden=ieb;$('ktp').hidden=!ieb;
+$('vcf').addEventListener('click',()=>kt.showModal());kt.addEventListener('click',e=>{if(e.target===kt||e.target.closest('[data-ciet]'))kt.close()});
+A('[data-kop]').forEach(b=>b.addEventListener('click',()=>{const x=b.querySelector('span');kop(b.dataset.kop).then(()=>{x.textContent=V[l].kpt;setTimeout(()=>x.textContent=V[l].kop,1800)})}));
 $('dal').addEventListener('click',()=>{const u='https://2folddigital.com/n1k/'+(l==='lv'?'?lang=lv':'');navigator.share?navigator.share({title:'Ņikita, @n1k.co',url:u}).catch(()=>{}):kop(u,V[l].lnk)});
 rakst();nakts(H.classList.contains('nakts'));setInterval(laiks,5000);
 const io=new IntersectionObserver(a=>{let n=0;a.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('ir'))setTimeout(()=>e.target.classList.add('ir'),n++*90)})},{rootMargin:'0px 0px -6% 0px'});
 const io2=new IntersectionObserver(a=>a.forEach(e=>e.target.classList.toggle('red',e.isIntersecting)));A('.k').forEach(e=>io2.observe(e));
-const sakt=()=>A('.par').forEach(e=>io.observe(e));let bija=true;try{bija=sessionStorage.getItem('n1k-cau')||location.hash;sessionStorage.setItem('n1k-cau','1')}catch{}
-if(!bija&&!MIERS&&scrollY<10){vala();let gat=false;const lauka=()=>{if(!gat){gat=true;ciet().then(sakt)}};const im=new Image;im.onload=im.onerror=()=>setTimeout(lauka,1500);im.src='iela.jpg';setTimeout(lauka,3500)}else sakt();
+const sakt=()=>A('.par').forEach(e=>io.observe(e));let bija=true;try{bija=sessionStorage.getItem('n1k-ievads')||location.hash;sessionStorage.setItem('n1k-ievads','1')}catch{}
+if(!bija&&!MIERS&&scrollY<10&&document.visibilityState==='visible'){sk.classList.add('va');$('vr').style.opacity=0;Promise.race([Promise.all([document.fonts.load('700 100px Archivo','n1kita'),document.fonts.load('700 100px Archivo','Ņ')]),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{$('vr').style.opacity='';return ievads()}).catch(()=>{sk.classList.remove('va');document.body.classList.remove('ciet');$('lapa').inert=false;$('ava').style.visibility=document.querySelector('h1').style.visibility=''}).then(sakt)}else sakt();
 })();
 </script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acdce23e51ee4ea4b9a3389a97a343be"}'></script></body></html>
