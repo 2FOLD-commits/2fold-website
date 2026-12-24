@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://2folddigital.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ru/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ru/"/>
@@ -18,15 +18,39 @@
   </url>
   <url>
     <loc>https://2folddigital.com/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/"/>
   </url>
   <url>
+    <loc>https://2folddigital.com/maziem/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/maziem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/maziem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/maziem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/maziem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/maziem/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/maziem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/maziem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/maziem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/maziem/"/>
+  </url>
+  <url>
+    <loc>https://2folddigital.com/maziem/ru/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/maziem/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/maziem/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/maziem/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://2folddigital.com/maziem/"/>
+  </url>
+  <url>
     <loc>https://2folddigital.com/ai-zvanu-atbildetajs/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/ai-zvanu-atbildetajs/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ai-zvanu-atbildetajs/ru/"/>
@@ -34,7 +58,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/ai-zvanu-atbildetajs/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/ai-zvanu-atbildetajs/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ai-zvanu-atbildetajs/ru/"/>
@@ -42,7 +66,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/ai-zvanu-atbildetajs/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/ai-zvanu-atbildetajs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/ai-zvanu-atbildetajs/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/ai-zvanu-atbildetajs/ru/"/>
@@ -50,7 +74,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/neatbildets-zvans/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/neatbildets-zvans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/neatbildets-zvans/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/neatbildets-zvans/ru/"/>
@@ -58,7 +82,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/neatbildets-zvans/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/neatbildets-zvans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/neatbildets-zvans/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/neatbildets-zvans/ru/"/>
@@ -66,7 +90,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/neatbildets-zvans/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/neatbildets-zvans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/neatbildets-zvans/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/neatbildets-zvans/ru/"/>
@@ -74,7 +98,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/evakuatoriem/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/evakuatoriem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/evakuatoriem/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/evakuatoriem/ru/"/>
@@ -82,7 +106,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/evakuatoriem/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/evakuatoriem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/evakuatoriem/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/evakuatoriem/ru/"/>
@@ -90,7 +114,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/evakuatoriem/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/evakuatoriem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/evakuatoriem/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/evakuatoriem/ru/"/>
@@ -98,7 +122,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/autoservisiem/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/autoservisiem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/autoservisiem/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/autoservisiem/ru/"/>
@@ -106,7 +130,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/autoservisiem/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/autoservisiem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/autoservisiem/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/autoservisiem/ru/"/>
@@ -114,7 +138,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/autoservisiem/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/autoservisiem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/autoservisiem/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/autoservisiem/ru/"/>
@@ -122,7 +146,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/partneri/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/partneri/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/partneri/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/partneri/ru/"/>
@@ -130,7 +154,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/partneri/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/partneri/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/partneri/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/partneri/ru/"/>
@@ -138,7 +162,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/partneri/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/partneri/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/partneri/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/partneri/ru/"/>
@@ -146,7 +170,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/FirstYes/lv/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/FirstYes/lv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/FirstYes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/FirstYes/ru/"/>
@@ -154,7 +178,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/FirstYes/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/FirstYes/lv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/FirstYes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/FirstYes/ru/"/>
@@ -162,7 +186,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/FirstYes/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/FirstYes/lv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/FirstYes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/FirstYes/ru/"/>
@@ -170,7 +194,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/privatums/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/privatums/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/privatums/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/privatums/ru/"/>
@@ -178,7 +202,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/privatums/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/privatums/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/privatums/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/privatums/ru/"/>
@@ -186,7 +210,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/privatums/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/privatums/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/privatums/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/privatums/ru/"/>
@@ -194,7 +218,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/noteikumi/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/noteikumi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/noteikumi/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/noteikumi/ru/"/>
@@ -202,7 +226,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/noteikumi/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/noteikumi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/noteikumi/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/noteikumi/ru/"/>
@@ -210,7 +234,7 @@
   </url>
   <url>
     <loc>https://2folddigital.com/noteikumi/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://2folddigital.com/noteikumi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://2folddigital.com/noteikumi/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://2folddigital.com/noteikumi/ru/"/>
@@ -218,6 +242,6 @@
   </url>
   <url>
     <loc>https://2folddigital.com/n1k/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
