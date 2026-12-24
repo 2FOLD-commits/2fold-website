@@ -2,14 +2,14 @@
 <html lang="lv">
 <head>
 <meta charset="utf-8">
-<title>FirstYes demo</title>
+<link rel="preload" href="/assets/fonts/Archivo-w-ext-5717f370.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/Onest-ext-14e7d307.woff2" as="font" type="font/woff2" crossorigin><title>FirstYes demo</title>
 <meta name="claude:search" content="Interaktīvs paraugs latviešu, angļu un krievu valodā: darba maiņu grafiks, kurā nospiež uz cilvēka, kas nevar nākt, un MI pa telefonu atrod aizvietotāju. Redzami zvani, noteikumi, kam drīkst zvanīt, un īsziņa vadītājam. Shift replacement demo, sick call cover, staff schedule board.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <style>
-@font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(/assets/fonts/Archivo-normal-ext-7301cde3.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
-@font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(/assets/fonts/Archivo-normal-latin-65449f16.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{color-scheme:light;--ink:#0A0B10;--ink2:#171A25;--paper:#F3F1EA;--balts:#FFFDF7;--blue:#6E88FF;--blue2:#4259D9;--bars:#D6DDFB;--green:#3DDC97;--sark:#C93A22;--lin:#D9D5C8;--pel:#5C6072;--g:max(20px,4vw)}
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(/assets/fonts/Archivo-w-ext-5717f370.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(/assets/fonts/Archivo-w-latin-e3a28ead.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light;--ink:#16191C;--ink2:#20262A;--paper:#E9EDEE;--balts:#FFFFFF;--blue:#3C454C;--blue2:#16191C;--bars:#262C31;--green:#FF5B1F;--sark:#4D545A;--lin:#CBD2D5;--pel:#4D545A;--g:max(20px,4vw)}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 .galva{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;padding-block:clamp(10px,2vw,26px) clamp(26px,3.4vw,46px)}
 .pulkst{font-weight:700;font-size:clamp(72px,14vw,190px);line-height:.8;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
 h1{font-size:clamp(27px,3.5vw,48px);line-height:1.06;letter-spacing:-.035em;font-weight:700;text-wrap:balance;word-spacing:.07em}
-.galva p{font-size:17px;margin-top:12px;max-width:56ch;color:rgba(243,241,234,.86)}
+.galva p{font-size:17px;margin-top:12px;max-width:56ch;color:#D5DBDE}
 
 main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);max-width:1320px;margin:0 auto}
 .dela{padding:30px var(--g) 44px}
@@ -42,12 +42,12 @@ h2{word-spacing:.05em;font-size:22px;line-height:1.15;letter-spacing:-.02em;font
 .loma{font-weight:700;font-size:15px;padding:16px 0 5px}
 .loma span{background:var(--paper);padding-right:10px;position:relative;z-index:1}
 .josla{position:relative;height:52px;margin-bottom:5px}
-.c{position:absolute;inset-block:0;border-radius:9px;padding:5px 12px;background:var(--bars);display:flex;flex-direction:column;justify-content:center;line-height:1.2;overflow:hidden;transition:background-color .2s}
-.c b{font-size:16px;font-weight:700}.c small{font-size:13px;color:#33384C}
-button.c:hover{background:var(--blue)}button.c:hover small{color:var(--ink)}
+.c{position:absolute;inset-block:0;border-radius:7px;padding:5px 12px;background:var(--bars);display:flex;flex-direction:column;justify-content:center;line-height:1.2;overflow:hidden;transition:background-color .2s}
+.c{color:#fff}.c.jauna,button.c.jauna:disabled{color:#16191C}.c b{font-size:16px;font-weight:700}.c small{font-size:13px;color:#C3CBD0}
+button.c:hover{background:var(--blue)}button.c:hover small{color:#fff}
 button.c:disabled{cursor:default;background:var(--bars)}
 .c.tukss{background:var(--balts);border:2px dashed var(--sark);color:var(--sark)}.c.tukss small{color:var(--sark)}
-.c.jauna,button.c.jauna:disabled{background:var(--green)}.c.jauna small{color:#0B3A27}
+.c.jauna,button.c.jauna:disabled{background:var(--green)}.c.jauna small{color:#3B1405}
 .noteik{border-top:1px solid var(--lin);margin-top:28px;padding-top:22px}
 .noteik ul{list-style:none;padding:0;margin-top:12px;columns:2;column-gap:36px}
 .noteik li{break-inside:avoid;padding:7px 0;font-size:15.5px}
@@ -60,11 +60,11 @@ button.c:disabled{cursor:default;background:var(--bars)}
 .z{padding:14px 0;border-top:1px solid rgba(243,241,234,.16)}
 .z header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .z b{font-size:17px}.z em{font-style:normal;font-size:14.5px;color:#B9BED0;text-align:right}
-.z.ja em{color:var(--green);font-weight:700}.z.zvana em{color:#AEBBFF;font-weight:600}
+.z.ja em{color:var(--green);font-weight:700}.z.zvana em{color:#FFB496;font-weight:600}
 .z p{font-size:15px;margin-top:7px;padding-left:14px;color:#D5D8E4}.z p.v{color:var(--paper);font-weight:600;padding-left:34px}
 .atb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .atb button{min-height:44px;padding:0 15px;border-radius:10px;font-weight:600;font-size:15px;background:rgba(243,241,234,.14)}
-.atb button:hover{background:rgba(243,241,234,.26)}.atb .j{background:var(--green);color:var(--ink)}.atb .j:hover{background:#6BE8B3}
+.atb button:hover{background:rgba(243,241,234,.26)}.atb .j{background:var(--green);color:var(--ink)}.atb .j:hover{background:#FF7A47}
 details{border-top:1px solid rgba(243,241,234,.16);padding-top:4px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
 summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400}details[open] summary::after{content:"\2212"}
@@ -79,8 +79,9 @@ details ul{padding:0 0 10px}details li b{color:var(--paper);font-weight:600}deta
 footer{background:var(--ink);color:#B9BED0;font-size:14.5px;padding-block:22px}
 html[lang=ru] body{font-family:system-ui,"Segoe UI",Roboto,sans-serif}html[lang=ru] .pulkst{font-family:Archivo,system-ui,sans-serif}html[lang=ru] h1{letter-spacing:-.025em;word-spacing:0}#valoda button{padding:0 13px;min-width:44px}.kluss2{color:#B9BED0;font-size:14.5px;padding-bottom:12px}
 @media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}.zvani{margin:0;padding:28px var(--g) 36px}}
-@media(max-width:600px){.galva{grid-template-columns:minmax(0,1fr);gap:20px}.noteik ul{columns:1}#vietas{width:100%}#vietas button{flex:1;text-align:center;padding:0 4px}.c{padding:4px 8px}.c small{white-space:nowrap}.c b{font-size:15px}}
+@media(max-width:600px){.galva{grid-template-columns:minmax(0,1fr);gap:20px}.noteik ul{columns:1}#vietas{width:100%}#vietas button{flex:1;text-align:center;padding:0 4px}.c{padding:4px 8px}.c small{white-space:nowrap}.c{color:#fff}.c.jauna,button.c.jauna:disabled{color:#16191C}.c b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,.pulkst,.vards{font-weight:800!important;font-stretch:78%}.pulkst{letter-spacing:-.03em!important}h1{letter-spacing:-.02em!important;font-size:clamp(30px,4vw,56px)}.c.tukss{background:#C9D0D3;border:0;box-shadow:inset 0 4px 7px -3px rgba(22,25,28,.45);color:#16191C}.c.tukss small{color:#3F464C}.vards span{margin-left:4px}
 </style>
 </head>
 <body>
