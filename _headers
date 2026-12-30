@@ -34,3 +34,16 @@
 # gets a new name; they can be cached for a year without going stale.
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Private preview page (30 Dec 2026): the page is encrypted and hidden from
+# search. Only here: 3D and file-reading libraries from two CDNs, the AI address
+# and the microphone. The "!" lines drop the site-wide value first.
+/city/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/ https://cdn.jsdelivr.net/npm/three@0.128.0/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), usb=(), payment=()
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
