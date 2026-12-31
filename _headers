@@ -35,6 +35,10 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Gudrex pictures, fonts and sound; the style and script have ?v= in their address
+/assets/gx/*
+  Cache-Control: public, max-age=604800
+
 # Private preview page (30 Dec 2026): the page is encrypted and hidden from
 # search. Only here: 3D and file-reading libraries from two CDNs, the AI address
 # and the microphone. The "!" lines drop the site-wide value first.

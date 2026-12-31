@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://2folddigital.com/sitemap.xml
+Sitemap: https://gudrex.com/sitemap.xml
