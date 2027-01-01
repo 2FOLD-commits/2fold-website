@@ -449,6 +449,19 @@ tbody th,tbody td{border-top:0;position:relative}.base tbody tr>*:before{content
 @media(forced-colors:active){h1,h2,strong,.inv .pr{-webkit-text-fill-color:currentColor!important;background:none!important}details,form input,form textarea,.b{border:1px solid}}
 @media(prefers-contrast:more){:root{--i2:#000}.nt{--i2:#fff}.sc h1,.num strong{background:#fff;-webkit-background-clip:text;background-clip:text}form input,form textarea{border-color:#000}}
 
+/* ---------- the calculator's rolling number */
+.ca{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.res{container-type:inline-size;min-width:0}
+.res strong.odo-mt{display:flex;height:1.1em;line-height:1.1;padding:0;background:none;-webkit-text-fill-color:currentColor;color:var(--i1);letter-spacing:0;user-select:none;font-size:clamp(56px,23cqw,184px)}
+#calcb .res strong.odo-mt,#calc[data-mode=b] .res strong.odo-mt{font-size:clamp(50px,19.6cqw,168px)}
+.odo-mt i{font-style:normal;display:block;flex:none}.odo-mt b{display:block;height:1.1em;font-weight:inherit}
+.odo-mc,.odo-mt .odo-ma{-webkit-mask:linear-gradient(#0000,#000 13%,#000 42%,#000000d0 86%,#0000);mask:linear-gradient(#0000,#000 13%,#000 42%,#000000d0 86%,#0000)}
+.odo-mt .odo-ma:last-child{margin-left:-.05em}
+.odo-mc{width:0;opacity:0;height:100%;overflow:clip;transition:width .34s cubic-bezier(.3,1.1,.4,1),opacity .24s}
+.odo-mc.odo-on{width:calc(var(--cw,.62em) - .05em);opacity:1;padding-inline:.06em;box-sizing:content-box;margin-inline:-.06em}
+.odo-mw{width:max-content;margin-left:-.025em}
+.odo-mp{width:0;opacity:0;overflow:clip;transition:width .34s cubic-bezier(.3,1.1,.4,1),opacity .24s}.odo-mp.odo-on{width:.2em;opacity:1}
+@media (max-width:759px){.ca{grid-template-columns:minmax(0,1fr)}}
+
 /* ================= 1 Jan 2027, the owner's boards: obsidian, white, silver and one electric colour. --ac is the only place the colour lives. */
 :root{--ac:#719BFF;--act:#3763dd;--l1:#eaf0ff;--lamp:#c6d6ff;--acd:#3157d6}
 [data-ac=v]{--ac:#8B5CF6;--act:#6d3fe0;--l1:#f1ecff;--lamp:#d8ccff;--acd:#5c31d2}
@@ -548,9 +561,9 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--ac),color-mix(in
 /* switches: the chosen side is a pane of tinted glass */
 .nt .seg{background:#ffffff0d;box-shadow:inset 0 1px 3px #0009,inset 0 0 0 1px #ffffff0f}.nt .seg:before,.dark .see .seg:before{background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 46%,#ffffff2e),color-mix(in srgb,var(--acd) 62%,#ffffff12));box-shadow:var(--rim),0 8px 22px -8px var(--ac)}.nt .seg button[aria-pressed=true],.dark .see .seg button[aria-pressed=true]{color:#fff}
 /* calculator knobs: a glass capsule that opens while it is held */
-input[type=range]::-webkit-slider-thumb{width:42px;height:28px;border-radius:99px;background:radial-gradient(120% 90% at 50% -10%,#fff,#ffffff00 60%),linear-gradient(#f3f4f7b3,#ffffffd9);box-shadow:inset 0 0 0 1px #ffffffb3,inset 0 -2px 4px #0000001f,0 6px 14px -4px #00000061,0 0 0 1px #00000014}
-input[type=range]::-moz-range-thumb{width:42px;height:28px;border-radius:99px;background:linear-gradient(#fff,#ffffffcc);box-shadow:0 6px 14px -4px #00000061,0 0 0 1px #00000014}
-.nt input[type=range]::-webkit-slider-thumb{background:radial-gradient(110% 80% at 50% -14%,#ffffffe6,#ffffff00 62%),linear-gradient(#ffffff6b,#ffffff40);box-shadow:inset 0 0 0 1px #ffffff73,inset 0 -3px 6px #ffffff2e,0 8px 18px -6px #000}.nt input[type=range]::-moz-range-thumb{background:linear-gradient(#ffffffe0,#ffffff6b);box-shadow:inset 0 0 0 1px #ffffff73,0 8px 18px -6px #000}
+input[type=range]::-webkit-slider-thumb{width:42px;height:28px;border-radius:99px;background:linear-gradient(#fff,#e9ebf0);box-shadow:inset 0 0 0 1px #fff,inset 0 -2px 3px #00000012,0 6px 14px -4px #00000061,0 0 0 1px #0000001a}
+input[type=range]::-moz-range-thumb{width:42px;height:28px;border-radius:99px;background:linear-gradient(#fff,#e9ebf0);box-shadow:inset 0 0 0 1px #fff,inset 0 -2px 3px #00000012,0 6px 14px -4px #00000061,0 0 0 1px #0000001a}
+.nt input[type=range]::-webkit-slider-thumb{background:linear-gradient(#fbfbfd,#c6c9d2);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px #0000002b,0 8px 18px -6px #000}.nt input[type=range]::-moz-range-thumb{background:linear-gradient(#fbfbfd,#c6c9d2);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px #0000002b,0 8px 18px -6px #000}
 input[type=range]:active::-webkit-slider-thumb{scale:1.22 1.14}
 
 /* the call */
