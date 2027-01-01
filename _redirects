@@ -43,3 +43,7 @@
 /autoservisiem/ru/ /pakalpojumi/ru/#t7 302
 /sakt /#write 302
 /sakt/ /#write 302
+/pults /pakalpojumi/ 302
+/pults/* /pakalpojumi/ 302
+/p / 302
+/p/* / 302
