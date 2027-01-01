@@ -114,7 +114,7 @@ $$('[data-res]').forEach(r=>{const o=$('strong',r.parentNode),c=$('.cmp',r.paren
   const go=()=>{const b=num(),a=v,k=++me,s=performance.now();c.style.setProperty('--v',Math.min(100,price/Math.max(b,1)*100)+'%');if(still||a===b){v=b;return put(b)}const f=t=>{if(k!==me)return;const d=Math.min(1,Math.max(0,(t-s)/420));v=a+(b-a)*(1-(1-d)**3);put(v);if(d<1)requestAnimationFrame(f)};requestAnimationFrame(f)};go();new MutationObserver(go).observe(r,{childList:true,characterData:true,subtree:true})});
 
 // ---------- arrival: what comes into view arrives one after another, never all at once
-if(!still&&'IntersectionObserver'in window){const LIST='section:not(.shot) h2,.hd .lead,.say,.ab1 .lead,.ab .lead,.ol .lead,.ht>.lead,.ht>.cta,.why h3,.st,.cp,.cl2 .cta,.pick2 a,.facts,.show .pans,.dets,.jl .fi,.nl,.tv,.pgs,.bar,.tb,.pu,.ca label,.res,.steps li,.shift,.morn>div,.rl dl,.deckx,.trio figure,.ol li,.of,.ask details,.wr>p,.wr form,.num>*,.ptb,.ps,.ms';
+if(!still&&'IntersectionObserver'in window){const LIST='section:not(.shot) h2,.hd .lead,.say,.ab1 .lead,.ab .lead,.ol .lead,.ht>.lead,.ht>.cta,.why h3,.st,.cp,.cl2 .cta,.pick2 a,.facts,.show .pans,.dets,.jl .fi,.nl,.tv,.pgs,.bar,.tb,.pu,.ca label,.res,.steps li,.shift,.morn>div,.rl dl,.deckx,.trio figure,.ol li,.of,.anp,.tl4,.d24-o,.d24-s,.jh .lead,.ask details,.wr>p,.wr form,.num>*,.ptb,.ps,.ms';
   let free=0;const H=innerHeight,all=$$(LIST).filter(e=>!e.closest('.doc')&&!e.closest('.dets')||e.matches('.dets')).filter(e=>!e.parentElement.closest(LIST)),soon=new Set(all.filter(e=>{const r=e.getBoundingClientRect();return !r.height||r.top>H*.92}));soon.forEach(e=>e.style.opacity=0);
   const lead=e=>{e.matches('.st')&&stat(e);e.matches('.pu')&&screen($('.mini',e));if(e.matches('.dets')){const a=$('.act',e);if($('.st',a))stat($('.st',a));if($('.mini',a))screen($('.mini',a))}e.matches('.tb')&&ticks($('.inv',e).offsetWidth?$('.inv',e):$('.base .on',e));
     e.matches('.steps li')&&e.animate([{clipPath:'inset(48% 0 48% 0 round 3px)'},{}],{duration:800,easing:EASE,pseudoElement:'::before'});if(e.matches('.facts,.rl dl'))[...e.children].forEach((x,n)=>x.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:600,delay:160+n*85,easing:EASE,fill:'backwards'}));e.matches('.num>strong')&&0};
@@ -208,4 +208,50 @@ document.querySelectorAll('canvas[data-rb]').forEach(cv=>{const gl=cv.getContext
   new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)go()}).observe(cv);new ResizeObserver(()=>{if(seen)draw()}).observe(cv);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen)go()});
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.dataset.off=1;cv.classList.remove('live')});
   if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true})});
+}
+
+{
+// ---------- 1 Jan 2027: clear glass that bends what is behind it, the call you slide to answer, the day you drag through
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,NS='http://www.w3.org/2000/svg';
+// Only Chromium can bend a backdrop (Chrome, Opera, Edge, Android). Others keep the blurred glass from the style sheet.
+const can=(navigator.userAgentData?.brands||[]).some(b=>/Chromium/.test(b.brand))&&!matchMedia('(prefers-reduced-transparency:reduce)').matches;let box,n=0;
+function lens(el,o){if(!can||!el)return;if(!box){box=document.createElementNS(NS,'svg');box.setAttribute('width',0);box.setAttribute('height',0);box.setAttribute('aria-hidden','true');box.style.cssText='position:absolute;pointer-events:none';document.body.append(box)}
+  const f=document.createElementNS(NS,'filter'),id='lens'+n++;f.id=id;box.append(f);let was='';
+  const draw=()=>{const w=el.offsetWidth,h=el.offsetHeight,k=w+'x'+h;if(!w||!h||k===was)return;was=k;const R=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,h/2,w/2),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h),a=d.data;
+    for(let j=0,q=0;j<h;j++)for(let i=0;i<w;i++,q+=4){const px=i+.5-w/2,py=j+.5-h/2,ax=Math.abs(px)-w/2+R,ay=Math.abs(py)-h/2+R,ox=Math.max(ax,0),oy=Math.max(ay,0),l=Math.hypot(ox,oy),s=Math.max(0,1+(l+Math.min(Math.max(ax,ay),0)-R)/o.edge),v=s*s*s*(3-2*s);let nx=0,ny=0;if(l){nx=ox/l*Math.sign(px);ny=oy/l*Math.sign(py)}else if(ax>ay)nx=Math.sign(px);else ny=Math.sign(py);const z=o.zoom||0;a[q]=128-(nx*v+z*px/w*2)*127;a[q+1]=128-(ny*v+z*py/h*2)*127;a[q+2]=128;a[q+3]=255}
+    x.putImageData(d,0,0);for(const[p,v]of Object.entries({x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'}))f.setAttribute(p,v);
+    f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="${o.blur}" result="s"/><feDisplacementMap in="s" in2="m" scale="${o.pull*2}" xChannelSelector="R" yChannelSelector="G"/>`;el.style.setProperty('--lens',`url(#${id})`);el.classList.add('bends')};
+  let t;draw();new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,120)}).observe(el)}
+lens($('.top'),{edge:26,pull:26,blur:3});$$('.sc .b.gh').forEach(e=>lens(e,{edge:15,pull:12,blur:2.4}));$$('.jump a').forEach(e=>lens(e,{edge:13,pull:12,blur:1.6}));
+
+// ---------- the call: slide to answer, hear Gudrex, get the text
+const P=$('.anp');if(P){const sl=$('.sl',P),th=$('.sl-k',sl),words=$('.ans-w',P),clock=$('.ans-c',P),steps=$$('.tl4 li'),LEN=14.16,wave=$('.ans-v',P);lens(th,{edge:17,pull:15,blur:.3});
+  for(let i=0;i<56;i++){const k=VOICE.length/56,a=[...VOICE.slice(Math.floor(i*k),Math.floor((i+1)*k))].map(Number),e=document.createElement('i');e.style.setProperty('--h',(.07+.93*Math.min(1,(Math.max(...a)*.6+a.reduce((x,y)=>x+y,0)/a.length*.4)/7)).toFixed(2));wave.append(e)}
+  const text=words.textContent.trim().split(/\s+/);words.textContent='';const ws=text.map((w,i)=>{const s=document.createElement('span');s.textContent=w;words.append(s,i<text.length-1?' ':'');return s}),bars=[...wave.children];
+  let au,raf,x=0,max=1,down=null,me=0;
+  const put=(v,soft)=>{x=Math.max(0,Math.min(max,v));sl.classList.toggle('soft',!!soft);sl.style.setProperty('--x',x+'px');sl.style.setProperty('--k',(x/max).toFixed(3))},room=()=>{max=Math.max(1,sl.clientWidth-th.offsetWidth-12)};
+  const at=k=>{const held=P.contains(document.activeElement);P.dataset.st=k;const q={ring:1,talk:2,text:3,miss:1}[k];steps.forEach((l,i)=>l.classList.toggle('seen',i<q));$$('[data-in]',P).forEach(e=>{e.inert=!e.dataset.in.split(' ').includes(k)});if(held)(k==='ring'?th:$(`.ans-b [data-in~=${k}]`,P)).focus({preventScroll:true})};
+  const quiet=()=>{me++;cancelAnimationFrame(raf);if(au){au.pause();au.currentTime=0}};
+  const done=()=>{quiet();at('text');const k=me;setTimeout(()=>{if(k===me)steps[3].classList.add('seen')},still?0:1500)};
+  const again=()=>{quiet();room();at('ring');put(0,1)};
+  async function answer(){quiet();const k=me;room();put(max,1);at('talk');au=au||new Audio('/assets/gx/garage.mp3');let mute=0;const s0=performance.now();try{await au.play()}catch{mute=1}if(k!==me){if(!mute)au.pause();return}
+    const f=()=>{if(k!==me)return;const c=mute?(performance.now()-s0)/1000:au.currentTime,p=Math.min(1,c/LEN);ws.forEach((w,i)=>w.classList.toggle('wd',i/ws.length<p*1.03));bars.forEach((b,i)=>b.classList.toggle('p',i/bars.length<p));const t='0:'+String(Math.floor(c)).padStart(2,'0');if(clock.textContent!==t)clock.textContent=t;if(p>=.995||!mute&&au.ended)return done();raf=requestAnimationFrame(f)};f();
+    // a hidden tab stops drawing, the end of the sound still moves the story on
+    au.onended=()=>{if(k===me)done()}}
+  room();at('ring');addEventListener('resize',()=>{room();put(P.dataset.st==='ring'||P.dataset.st==='miss'?0:max)});
+  th.addEventListener('pointerdown',e=>{if(e.button)return;room();down={p:e.clientX-x,t:performance.now(),x0:x};th.setPointerCapture(e.pointerId);sl.classList.add('held');sl.classList.remove('soft','hint')});
+  th.addEventListener('pointermove',e=>{if(!down)return;const v=e.clientX-down.p;down.v=(v-(down.l??v))*.5+(down.v||0)*.5;down.l=v;put(v)});
+  const up=()=>{if(!down)return;const go=x/max>.78||x/max>.45&&down.v>6,tap=x<6;down=null;sl.classList.remove('held');if(go)answer();else{put(0,1);if(tap&&!still){sl.classList.remove('hint');void sl.offsetWidth;sl.classList.add('hint')}}};
+  th.addEventListener('pointerup',up);th.addEventListener('pointercancel',()=>{down=null;sl.classList.remove('held');put(0,1)});
+  // keyboard and screen readers press it like a button
+  th.addEventListener('click',e=>{if(!e.detail)answer()});th.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();answer()}});
+  P.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do;if(d==='miss'){quiet();at('miss')}else if(d==='skip')done();else again()})}
+
+// ---------- the day: a lens over 24 hours of example calls
+const D=$('.d24');if(D){const r=$('input',D),ln=$('.d24-l',D),b=$$('.d24-b i',D),big=$('.d24-t',D),cs=$$('[data-m]',D),tk=$('.d24-s',D);lens(ln,{edge:13,pull:9,blur:0,zoom:.55});let on=-1;
+  const go=()=>{const v=+r.value,p=v/1435,w=tk.clientWidth,lw=ln.offsetWidth;ln.style.transform=`translateX(${(p*(w-lw)).toFixed(1)}px)`;const mid=(p*(w-lw)+lw/2)/w*24;b.forEach((e,i)=>{const d=Math.abs(i+.5-mid);e.style.setProperty('--z',Math.max(0,1-d/2.6).toFixed(2))});const T=String(Math.floor(v/60)).padStart(2,'0')+(document.documentElement.lang==='lv'?'.':':')+String(v%60).padStart(2,'0');big.textContent=T;
+    const k=cs.reduce((a,e,i)=>Math.abs(e.dataset.m-v)<Math.abs(cs[a].dataset.m-v)?i:a,0);r.setAttribute('aria-valuetext',T+', '+cs[k].textContent.replace(/\s+/g,' ').trim());if(k!==on){on=k;cs.forEach((e,i)=>{e.classList.toggle('cur',i===k);e.inert=i!==k})}};
+  r.addEventListener('input',()=>{D.classList.add('used');go()});new ResizeObserver(go).observe(tk);go();
+  // once, when it comes into view, the lens moves from night to the afternoon so it is clear that it moves
+  if(!still&&'IntersectionObserver'in window){const end=+r.value;new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();if(D.classList.contains('used'))return;const s=performance.now(),f=t=>{if(D.classList.contains('used'))return;const q=Math.min(1,Math.max(0,(t-s)/2600)),z=q<.5?4*q**3:1-(-2*q+2)**3/2;r.value=155+(end-155)*z;go();if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe(D)}}
 }
