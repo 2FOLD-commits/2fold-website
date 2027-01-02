@@ -1,133 +1,190 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ņikita, @n1k.co</title>
-<meta name="description" content="Ņikita, @n1k.co. I build AI tools for businesses and film the journey."><link rel="canonical" href="https://gudrex.com/n1k/"><link rel="icon" href="/n1k/avatar.jpg"><link rel="apple-touch-icon" href="/n1k/avatar.jpg"><meta property="og:type" content="profile"><meta property="og:title" content="Ņikita, @n1k.co"><meta property="og:description" content="I build AI tools for businesses and film the journey."><meta property="og:image" content="https://gudrex.com/n1k/og-2027.jpg"><meta property="og:url" content="https://gudrex.com/n1k/"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/assets/fonts/Onest-latin-052df745.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/n1k/plate-13b904e5.webp" as="image"><meta name="theme-color" content="#050507">
+<meta name="description" content="Ņikita, @n1k.co. I build AI tools for businesses and film the journey."><link rel="canonical" href="https://gudrex.com/n1k/"><link rel="icon" href="/n1k/avatar.jpg"><link rel="apple-touch-icon" href="/n1k/avatar.jpg"><meta property="og:type" content="profile"><meta property="og:title" content="Ņikita, @n1k.co"><meta property="og:description" content="I build AI tools for businesses and film the journey."><meta property="og:image" content="https://gudrex.com/n1k/og-photo.jpg"><meta property="og:url" content="https://gudrex.com/n1k/"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="/assets/fonts/Onest-latin-052df745.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/n1k/plate-13b904e5.webp" as="image"><meta name="theme-color" content="#bcc8ce">
 <style>
 @font-face{font-family:Onest;font-weight:100 900;font-display:block;src:url(/assets/fonts/Onest-latin-052df745.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
 @font-face{font-family:Onest;font-weight:100 900;font-display:block;src:url(/assets/fonts/Onest-ext-14e7d307.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF}
-/* same colours as gudrex.com: near black, white, silver, one blue light */
-:root{color-scheme:dark;--bg:#050507;--ac:#719bff;--ink:#fff;--soft:#a9adb9;--line:#ffffff1c;--glass:linear-gradient(165deg,#1a1b21f2,#0b0c0ff5 46%,#050507fa);--rim:inset 0 0 0 1px #ffffff1a,inset 0 1px 0 #ffffff40;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+/* colours come from the photo. Day: evening sky, white beanie, plum roofs, the bus's red. Night: blue hour, lamp light */
+:root{color-scheme:light;--bg:#bcc8ce;--ink:#2b1b23;--soft:#685860;--ac:#982f3c;--glass:#fffdfbe0;--edge:#ffffffb8;--line:#2b1b2320;--tile:#2b1b230d;--tileh:#2b1b231a;--btn:#2b1b23;--bti:#fff;--over:#2b1b23;--drop:0 1px 2px #2b1b2326,0 14px 34px -14px #2b1b2380;--pin:#fffdf8;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root.night{color-scheme:dark;--bg:#171b31;--ink:#fff6e6;--soft:#c9c0cb;--ac:#f2bd72;--glass:#262944e3;--edge:#ffffff2e;--line:#fff6e624;--tile:#fff6e614;--tileh:#fff6e626;--btn:#fff1d6;--bti:#2a2033;--over:#fff6e6;--drop:0 1px 2px #0003,0 16px 38px -14px #0009}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;touch-action:none;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
 body{font:400 16px/1.5 Onest,system-ui,sans-serif;color:var(--ink);position:fixed;inset:0}
 button,a{font:inherit;color:inherit;text-decoration:none}button{background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #000}
-h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--btn)}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}i{font-style:normal}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .way{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
-.way.on{opacity:1}.way path{fill:none;stroke:var(--ac);stroke-width:3.5;filter:drop-shadow(0 0 7px #719bffb0);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1) .5s}.way.on path{stroke-dashoffset:0}
-.way g{opacity:0;transition:opacity .4s}.way.on g{opacity:1}.way text{font:500 15px Onest;fill:#e8edff}.way circle{fill:#fff;stroke:var(--ac);stroke-width:3}
+.way.on{opacity:1}.way path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1) .5s,stroke .8s}.way.on path{stroke-dashoffset:0}
+.way g{opacity:0;transition:opacity .4s}.way.on g{opacity:1}.way text{font:600 15px Onest;fill:#1c2a44}.night .way text{fill:#fff6e6}.way circle{fill:#fff;stroke:var(--ac);stroke-width:3.5}
+
 /* top line */
-.top{position:absolute;inset:calc(10px + var(--sat)) 14px auto;display:flex;justify-content:space-between;align-items:center;gap:10px;opacity:0;transition:opacity .6s;pointer-events:none}.in .top{opacity:1}.top>*{pointer-events:auto}
-.clock{min-height:44px;font-weight:500;font-size:15px;color:#fff;text-align:left;display:flex;align-items:center;gap:8px;transition:color .8s}.clock svg{width:20px;height:22px;flex:none}
-.lang{display:flex}.lang button{min-width:44px;min-height:44px;font-weight:500;font-size:15px;color:#fff;opacity:.55;transition:color .8s,opacity .2s}.lang [aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--ac);text-underline-offset:5px}
-/* tags on things in the photo */
-.tag{position:absolute;left:0;top:0;height:44px;display:flex;align-items:center;padding:0;opacity:0;pointer-events:none;transition:opacity .35s;will-change:transform}
-.in.idle .tag.see{opacity:1;pointer-events:auto}
-.tag span{display:block;background:linear-gradient(175deg,#2b2d35e6,#0d0e12f0);color:#fff;font-weight:500;font-size:15px;line-height:1;padding:10px 14px 11px;border-radius:99px;white-space:nowrap;box-shadow:var(--rim),0 8px 20px -8px #000;transition:background .2s,scale .2s;position:relative}
-.tag span::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:13px;background:linear-gradient(#ffffffb0,#719bff);transition:background .2s}
-.tag:hover span{box-shadow:inset 0 0 0 1px var(--ac),0 0 22px -2px #719bff99}.tag:active span{scale:.95}
-.tag.r span::after{left:auto;top:50%;right:100%;width:13px;height:2px;margin:-1px 0 0}
+.top{position:absolute;inset:calc(10px + var(--sat)) 14px auto;display:flex;justify-content:space-between;align-items:center;gap:10px;opacity:0;transition:opacity .6s;pointer-events:none;color:var(--over)}.in .top{opacity:1}.top>*{pointer-events:auto}
+.lt{display:flex;align-items:center;gap:10px}.clock{font-weight:500;font-size:15px;white-space:nowrap;transition:color .8s}
+.lang{display:flex}.lang button{min-width:44px;min-height:44px;font-weight:500;font-size:15px;opacity:.68;transition:color .8s,opacity .2s}.lang [aria-pressed=true]{opacity:1;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--ac);text-underline-offset:6px}
+/* the switch: the sun goes down behind the mountain and the moon comes up on the other side */
+.sky{height:44px;display:grid;place-items:center;border-radius:99px}
+.trk{position:relative;display:block;width:66px;height:34px;border-radius:99px;overflow:hidden;background:linear-gradient(#8fb0cb,#f3dfb9);box-shadow:0 0 0 2px #fffc,var(--drop);isolation:isolate}
+.trk::before{content:"";position:absolute;inset:0;background:linear-gradient(#171d3c,#4a4a76 92%);opacity:0;transition:opacity .9s .15s}.night .trk::before{opacity:1}.night .trk{box-shadow:0 0 0 2px #fff6e659,var(--drop)}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity .6s .5s;background:radial-gradient(circle,#fff 45%,#0000 60%) 12px 8px/2.5px 2.5px no-repeat,radial-gradient(circle,#fff 45%,#0000 60%) 23px 5px/2px 2px no-repeat,radial-gradient(circle,#fff 45%,#0000 60%) 29px 12px/2px 2px no-repeat,radial-gradient(circle,#fff 45%,#0000 60%) 8px 16px/2px 2px no-repeat}.night .stars{opacity:1}
+.knob{position:absolute;left:6px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 4px #fff3cf66,0 0 12px 3px #ffe2a0;transition:translate .95s cubic-bezier(.5,0,.3,1),background .3s .35s,box-shadow .3s .35s}
+.night .knob{translate:36px 0;background:#5a5a86;box-shadow:inset 6px -2px 0 0 #fff6e0}.knob.arc{animation:arc .95s cubic-bezier(.4,0,.4,1)}@keyframes arc{48%,54%{transform:translateY(25px)}}
+.trk svg{position:absolute;inset:0;width:100%;height:100%}.m1{fill:#5d7797;transition:fill .9s}.night .m1{fill:#2b3157}.m2{fill:#fff;transition:fill .9s}.night .m2{fill:#b9bede}
+
+/* cards in the photo and the thread from each card to its place */
+#pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pin{opacity:0;transition:opacity .25s}.in.idle .pin.see{opacity:1;transition-delay:calc(var(--i)*70ms)}
+.pin path{fill:none;stroke-linecap:round}.pin .u{stroke:#1c111852;stroke-width:5}.pin .l{stroke:var(--pin);stroke-width:2.25}
+.halo{fill:none;stroke:#1c111866;stroke-width:5}.dot{fill:var(--pin)}.ring{fill:#1c111833;stroke:var(--pin);stroke-width:2.25;transition:fill .3s}.dot{transition:r .3s cubic-bezier(.3,1.6,.5,1)}.pin.hot .dot{r:6.5px}
+.tag{position:absolute;left:0;top:0;height:44px;display:flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s;will-change:transform}
+.in.idle .tag.see{opacity:1;pointer-events:auto;transition-delay:calc(var(--i)*70ms)}
+.tc{display:flex;align-items:center;gap:8px;height:38px;padding:0 13px 0 5px;border-radius:13px;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 0 0 1px var(--edge),var(--drop);color:var(--ink);white-space:nowrap;transition:scale .3s cubic-bezier(.3,1.5,.5,1),background .8s,color .8s,box-shadow .8s}
+.tag:hover .tc{scale:1.045;transition-delay:0s}.tag:active .tc{scale:.96;transition-delay:0s}
+.tt{display:grid;text-align:left}.tt b{font-weight:600;font-size:14.5px;line-height:1.15;letter-spacing:-.01em}.tt small{display:none;font-size:13px;line-height:1.2;color:var(--soft);margin-top:2px;transition:color .8s}
+.ic{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:9px;overflow:hidden;background:#2b1b23;color:#fff}.ic svg,.ic img{width:100%;height:100%;display:block;object-fit:cover}
+.i-way{background:linear-gradient(#a9c1d3,#f2e2c2)}.i-bus{background:#111014}.i-bus svg{width:66%;height:66%}.i-kit{background:#982f3c}.i-kit svg{width:70%;height:70%}
 .lampb{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%;opacity:0;pointer-events:none}.in.idle .lampb.see{opacity:1;pointer-events:auto}
-.lampb::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px solid #c6d6ff;opacity:0;animation:ring 3.4s 1s infinite cubic-bezier(.2,.7,.3,1)}
-@keyframes ring{0%{scale:.5;opacity:0}20%{opacity:.9}70%,100%{scale:1.35;opacity:0}}
+
 /* panel */
-.card{position:absolute;left:0;right:0;bottom:0;background:var(--glass);color:var(--ink);box-shadow:var(--rim),0 -30px 70px -30px #000;border-radius:24px 24px 0 0;padding:18px 20px calc(18px + var(--sab));transform:translateY(105%);transition:transform .75s cubic-bezier(.2,.9,.25,1),background .8s,color .8s;max-height:58%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ffffff33 #0000}
-.in .card{transform:none}
+.card{position:absolute;left:18px;right:18px;bottom:calc(16px + var(--sab));color:#fffaf2;opacity:0;transition:opacity .5s}
+.in .card{opacity:1}
+.card.open{left:10px;right:10px;bottom:calc(10px + var(--sab));color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--edge),var(--drop);border-radius:26px;padding:16px;max-height:58%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--line) #0000;animation:up .5s cubic-bezier(.2,.9,.25,1);transition:background .8s,color .8s,box-shadow .8s}@keyframes up{from{opacity:0;transform:translateY(34px) scale(.98)}}
+/* the street gets darker towards the bottom so his line can be read straight on the photo */
+.fade{position:absolute;inset:auto 0 0;height:300px;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(#20141c00,#20141c52 34%,#20141cb8 66%,#20141ce0)}.in.idle .fade{opacity:1}.night .fade{background:linear-gradient(#0d102000,#0d102052 34%,#0d1020b0 66%,#0d1020d9)}
+
 .sw>*{animation:sw .45s both cubic-bezier(.2,.8,.2,1)}.sw>:nth-child(2){animation-delay:.05s}.sw>:nth-child(3){animation-delay:.1s}.sw>:nth-child(4){animation-delay:.15s}@keyframes sw{from{opacity:0;transform:translateY(12px)}}
-h2:focus{outline:0;box-shadow:none}h1,h2{font-weight:500;font-size:29px;line-height:1.12;letter-spacing:-.03em;text-wrap:balance;padding-right:48px}h1.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.card .ld{margin:0;font-weight:500;font-size:22px;line-height:1.24;letter-spacing:-.02em}.card .ld+p{margin-top:5px}
-.card p{margin-top:8px;text-wrap:pretty;max-width:60ch}.card .s{color:var(--soft)}
-.soc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.soc a{display:grid;justify-items:center;gap:6px;padding:11px 2px 9px;border-radius:16px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff14;color:#fff;font-weight:500;font-size:13px;line-height:1.1;transition:background .2s,box-shadow .2s}.soc a:hover{background:#719bff26;box-shadow:inset 0 0 0 1px var(--ac)}.soc svg{height:23px;width:30px}
-.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.b{min-height:46px;padding:11px 20px;border-radius:99px;font-weight:500;line-height:1.3;background:linear-gradient(100deg,#fff 52%,#b9ccff);color:#050507;box-shadow:0 10px 30px -12px #719bffb3;transition:background .2s,scale .15s;display:inline-flex;align-items:center;gap:9px}.b:hover{box-shadow:0 10px 34px -6px #719bff}.b:active{scale:.97}.b.q{background:linear-gradient(175deg,#ffffff1f,#ffffff0a);color:#fff;box-shadow:var(--rim)}.b.q:hover{box-shadow:inset 0 0 0 1px var(--ac)}.b img{width:28px;height:28px;margin:-4px 0 -4px -4px;border-radius:7px}
-.nx{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}.nx button{min-height:44px;font-weight:500;display:flex;gap:8px;align-items:center}.nx svg{width:17px;height:14px;transition:translate .2s}.nx button:hover svg{translate:4px 0}.nx .bk{color:var(--soft)}
-.x{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center}.x svg{width:18px}
-.st{margin-top:12px;display:grid;gap:0}.st li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.st b{font-weight:500;color:#9db8ff;white-space:nowrap}.st li:first-child{border:0}
-.led{margin-top:12px;background:#000;color:#dfe7ff;box-shadow:inset 0 0 0 1px #719bff40;border-radius:14px;padding:14px 15px;min-height:86px;font-weight:500;font-size:18px;line-height:1.35;display:flex;align-items:center}
-.say{position:absolute;left:50%;bottom:calc(50% + 10px);translate:-50% 0;background:#15161b;color:#fff;font-weight:500;box-shadow:var(--rim);padding:11px 18px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:5}.say.on{opacity:1}
-.hi{position:absolute;left:0;right:0;top:calc(50% + 118px);text-align:center;color:#fff;font-weight:500;font-size:21px;transition:opacity .16s;pointer-events:none}.gone .hi{opacity:0}
-.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
+h2:focus{outline:0;box-shadow:none}h1,h2{font-weight:600;font-size:25px;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}h1.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hd{display:flex;align-items:center;gap:12px;padding-right:98px;min-height:44px}.hd .ic{width:44px;height:44px;border-radius:14px}.hd+div{margin-top:4px}
+.card .ld{margin:0;font-weight:600;font-size:22px;line-height:1.22;letter-spacing:-.024em;text-align:center;text-wrap:balance;text-shadow:0 1px 14px #20141c8c}
+.card p{margin-top:8px;text-wrap:pretty;max-width:60ch}
+.soc{display:flex;justify-content:center;gap:10px;margin-top:14px}.soc a{display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 15px;border-radius:16px;background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 0 0 1px var(--edge),var(--drop);font-weight:600;font-size:15.5px;transition:background .25s,color .25s,scale .25s cubic-bezier(.3,1.5,.5,1)}.soc a:hover{background:var(--btn);color:var(--bti);scale:1.04}.soc a:active{scale:.96}.soc svg{height:22px;width:22px}
+.ft{display:flex;gap:8px;margin-top:14px}.ft .b{flex:1;padding:11px 8px;justify-content:center;text-align:center}.b{min-height:46px;padding:11px 17px;border-radius:15px;font-weight:600;font-size:15px;line-height:1.3;background:var(--btn);color:var(--bti);transition:background .25s,scale .15s,color .25s;display:inline-flex;align-items:center;gap:9px}.b svg{width:17px;height:17px;opacity:.8}.b:hover{background:var(--ac)}.b:active{scale:.97}.b.q{background:var(--tile);color:var(--ink)}.b.q:hover{background:var(--tileh)}.night .b:not(.q):hover{color:#2a2033}
+.hb{position:absolute;right:12px;top:16px;display:flex;gap:4px}.hb button{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--tile);transition:background .2s}.hb button:hover{background:var(--tileh)}.hb svg{width:16px}.nx svg{transition:translate .2s}.nx:hover svg{translate:3px 0}
+
+.in:not(.idle) .clock{opacity:0}.lang{border-radius:16px;transition:background .4s}.in:not(.idle) .lang{background:var(--glass);color:var(--ink);box-shadow:var(--drop)}
+.st{margin-top:12px;display:grid}.st li{position:relative;display:grid;grid-template-columns:82px 1fr;gap:10px;padding:0 0 11px 24px}.st li::before{content:"";position:absolute;left:1px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ac)}.st li::after{content:"";position:absolute;left:5.5px;top:21px;bottom:-2px;width:2px;border-radius:2px;background:var(--line)}.st li:last-child{padding-bottom:2px}.st li:last-child::after{display:none}.st li:last-child::before{background:none;box-shadow:inset 0 0 0 2.5px var(--ac)}.st b{font-weight:600;white-space:nowrap}
+.say{position:absolute;left:50%;bottom:calc(50% + 10px);translate:-50% 0;background:var(--btn);color:var(--bti);font-weight:600;padding:11px 18px;border-radius:15px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:5}.say.on{opacity:1}
+.hi{position:absolute;left:0;right:0;top:calc(50% + 118px);text-align:center;color:var(--over);font-weight:600;font-size:21px;transition:opacity .16s;pointer-events:none}.gone .hi{opacity:0}
+.sh{display:none}
 @media(min-width:800px) and (orientation:landscape){
- .card{left:24px;right:auto;bottom:24px;width:384px;border-radius:24px;padding:22px 24px 20px;transform:translate(-120%,0);max-height:calc(100% - 100px)}.in .card{transform:none}.top{inset:16px 24px auto}h2{font-size:32px}.card .ld{font-size:25px}
- .in .sh{opacity:1;background:linear-gradient(90deg,#05050799,#05050700 46%)}.say{left:216px}}
-@media(max-height:640px) and (orientation:portrait){.card{max-height:64%}h1,h2{font-size:25px}}
+ .card{left:28px;right:auto;bottom:28px;width:max-content;max-width:400px}.card .ld{font-size:28px;text-align:left}.soc{justify-content:flex-start;margin-top:16px}
+ .card.open{left:24px;right:auto;bottom:24px;width:384px;border-radius:28px;padding:22px;max-height:calc(100% - 110px)}.top{inset:16px 24px auto}h2{font-size:28px}.hd .ic{width:48px;height:48px;border-radius:15px}.hb{top:24px;right:18px}
+ .fade{height:100%;background:radial-gradient(560px 330px at 190px 100%,#20141ce0,#20141cb0 45%,#20141c00)}.night .fade{background:radial-gradient(560px 330px at 190px 100%,#0d1020d9,#0d1020a6 45%,#0d102000)}
+ .say{left:216px}}
+@media(min-width:1100px) and (orientation:landscape){.tag{height:54px}.tc{height:54px;padding:0 18px 0 8px;gap:11px;border-radius:18px}.tc .ic{width:38px;height:38px;border-radius:12px}.tt b{font-size:15.5px}.tt small{display:block}}
+@media(max-width:799px){.way text{font-size:19px}}
+@media(max-height:640px) and (orientation:portrait){.card.open{max-height:64%}h1,h2{font-size:23px}}
+@media(max-height:600px) and (orientation:portrait){.card .ld{font-size:18px}.soc{margin-top:10px}.soc a{height:44px}.tc{height:32px;padding:0 10px 0 4px;gap:6px;border-radius:11px}.tc .ic{width:24px;height:24px;border-radius:8px}.tt b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dis" viewBox="0 0 59 44"><path fill="currentColor" d="M37.1937 0C36.6265 1.0071 36.1172 2.04893 35.6541 3.11392C31.2553 2.45409 26.7754 2.45409 22.365 3.11392C21.9136 2.04893 21.3926 1.0071 20.8254 0C16.6928 0.70613 12.6644 1.94475 8.84436 3.69271C1.27372 14.9098 -0.775214 25.8374 0.243466 36.6146C4.67704 39.8906 9.6431 42.391 14.9333 43.9884C16.1256 42.391 17.179 40.6893 18.0819 38.9182C16.3687 38.2815 14.7133 37.4828 13.1274 36.5567C13.5442 36.2557 13.9493 35.9432 14.3429 35.6422C23.6384 40.0179 34.4039 40.0179 43.711 35.6422C44.1046 35.9663 44.5097 36.2789 44.9264 36.5567C43.3405 37.4943 41.6852 38.2815 39.9604 38.9298C40.8633 40.7009 41.9167 42.4025 43.109 44C48.3992 42.4025 53.3653 39.9137 57.7988 36.6377C59.0027 24.1358 55.7383 13.3007 49.1748 3.70429C45.3663 1.95633 41.3379 0.717706 37.2053 0.0231518L37.1937 0ZM19.3784 29.9816C16.5192 29.9816 14.1461 27.3886 14.1461 24.1821C14.1461 20.9755 16.4266 18.371 19.3669 18.371C22.3071 18.371 24.6455 20.9871 24.5992 24.1821C24.5529 27.377 22.2956 29.9816 19.3784 29.9816ZM38.6639 29.9816C35.7931 29.9816 33.4431 27.3886 33.4431 24.1821C33.4431 20.9755 35.7236 18.371 38.6639 18.371C41.6042 18.371 43.9309 20.9871 43.8846 24.1821C43.8383 27.377 41.581 29.9816 38.6639 29.9816Z"/></symbol><symbol id="who" viewBox="0 0 39.45 20.33"><path fill="currentColor" d="M6.29654 0.0205078C3.70387 0.0205078 1.92397 1.15863 0.565903 2.45194C0.565903 2.45194 0.0206171 2.96927 0.0309055 2.98996L5.71011 8.70125L11.3893 2.98996C10.309 1.50006 8.28221 0.0205078 6.29654 0.0205078ZM20.3194 0.0205078C17.7267 0.0205078 15.9468 1.16897 14.5888 2.45194C14.5888 2.45194 14.0949 2.95892 14.0641 2.98996L7.04736 10.0463L12.7163 15.7472L25.4019 2.98996C24.3216 1.50006 22.2948 0.0205078 20.3194 0.0205078ZM34.3738 0.0205078C31.7811 0.0205078 30.0012 1.16897 28.6431 2.45194C28.6431 2.45194 28.1287 2.95893 28.1081 2.98997L14.0645 17.1026L15.546 18.5925C17.8403 20.8998 21.6059 20.8998 23.9105 18.5925L39.4357 2.98997C38.3657 1.50006 36.3594 0.0205078 34.3738 0.0205078Z"/></symbol><symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.310-.02 2.610-.01 3.910-.02.08 1.530.63 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.05-2.890-.35-4.200-.97-.57-.26-1.100-.59-1.620-.93-.01 2.920.01 5.840-.02 8.750-.08 1.400-.54 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.08-2.860-.31-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.02-.5-.03-1-.01-1.490.18-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.02 1.480-.04 2.960-.04 4.440-.99-.32-2.150-.23-3.020.37-.63.41-1.110 1.040-1.360 1.750-.21.51-.15 1.070-.14 1.610.24 1.640 1.820 3.020 3.500 2.870 1.120-.01 2.190-.66 2.770-1.610.19-.33.4-.67.41-1.060.1-1.790.06-3.570.07-5.360.01-4.030-.01-8.050.02-12.070z"/></symbol><symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol></svg>
 <canvas id="c" role="img"></canvas>
+<div class="fade"></div>
 <svg class="way" id="way" viewBox="0 0 1000 1000" aria-hidden="true"><path id="wp" pathLength="1" d="M588 424C560 404 528 398 498 384C470 371 470 352 446 345C420 338 408 344 394 326C380 308 372 306 352 300"/>
  <g style="transition-delay:.6s"><circle cx="588" cy="424" r="7"/><text x="602" y="420" id="w0"></text></g><g style="transition-delay:1.5s"><circle cx="446" cy="345" r="7"/><text x="459" y="338" id="w1"></text></g><g style="transition-delay:2.4s"><circle cx="352" cy="300" r="7"/><text x="366" y="292" id="w2"></text></g></svg>
-<div class="sh"></div><div id="tags"></div>
-<div class="top"><button type="button" class="clock" id="clock"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v3M12 21v4M8 25h8M7 8h10l-1.600 11H8.600zM5 8C6 5 9 4 12 4s6 1 7 4z"/></svg><span id="ct"></span></button><div class="lang" role="group" aria-label="Language, valoda"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="lv" lang="lv">LV</button></div></div>
+<div class="sh"></div><svg id="pins" aria-hidden="true"></svg><div id="tags"></div>
+<div class="top"><div class="lt"><button type="button" class="sky" id="sky" role="switch" aria-checked="false"><span class="trk"><i class="stars"></i><i class="knob" id="knob"></i><svg viewBox="0 0 66 34" aria-hidden="true"><path class="m1" d="M0 34V29L12 25 25 17.500q5-3 10 0L48 25l18 5v4z"/><path class="m2" d="m25 17.500q5-3 10 0l5.500 3.200-4.200.9-3-1.300-3.600 1.800-3.400-1.500-4.600.700z"/></svg></span></button><span class="clock" id="ct"></span></div><div class="lang" role="group" aria-label="Language, valoda"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="lv" lang="lv">LV</button></div></div>
 <main class="card" id="card" aria-live="polite"></main>
 <div class="hi" id="hi" aria-hidden="true">@n1k.co</div><div class="say" id="say" role="status"></div>
 <script>{
-const IMG={plate:'/n1k/plate-13b904e5.webp',him:'/n1k/him-511a60f6.webp',mask:'/n1k/mask-b8d61f29.png',sky:'/n1k/sky-c00040de.png',bus:'/n1k/bus-8443656f.webp'},OMERA='/n1k/omera-36dc6f1b.png';
+const IMG={plate:'/n1k/plate-13b904e5.webp',him:'/n1k/him-511a60f6.webp',mask:'/n1k/mask-b8d61f29.png',sky:'/n1k/sky-c00040de.png',bus:'/n1k/bus-8443656f.webp'},OMERA='/n1k/omera-36dc6f1b.png',ME='/n1k/me-99da3975.webp';
 const ARR='<svg viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13M9 2l5 5-5 5"/></svg>',X='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg>';
 const LINK={tt:'https://www.tiktok.com/@n1k.co',ig:'https://www.instagram.com/n.kuzminskis/',dc:'https://discord.gg/Aj9Z5qfhNv',wh:'https://whop.com/2fold/'},MAIL='info@gudrex.com';
-// what can be tapped: place in the photo (0..1000), where the camera looks, tag place
+// what can be opened: cam = where the camera looks, p = the thing its circle sits on (m = on phones), w / n = where the card would like to be from there (px, wide / phone). place() moves it off him, off the other cards and into the screen
 const SPOT=[
- {id:'way',cam:[410,345,1.5],tag:[392,398]},
- {id:'bus',cam:[330,680,1.3],tag:[775,584]},
- {id:'me',cam:[610,690,1.2],tag:[600,486]},
- {id:'ide',cam:[345,610,1.65],tag:[345,570],alt:[345,545]},
- {id:'kit',cam:[350,690,1.7],tag:[345,752],alt:[345,775]},
- {id:'ome',cam:[150,670,1.6],tag:[78,614],alt:[290,657]}];
+ {id:'way',cam:[410,345,1.5],mc:[502,345,1.3],p:[500,388],m:[440,343],w:[205,-88],n:[122,-34]},
+ {id:'bus',cam:[330,680,1.3],p:[850,640],m:[744,640],w:[-6,-112],n:[-38,-106]},
+ {id:'me',cam:[610,690,1.2],p:[566,578],w:[-122,-82],n:[-96,-66]},
+ {id:'ome',cam:[150,670,1.6],p:[279,641],w:[-46,92],n:[12,-74]},
+ {id:'kit',cam:[350,690,1.7],p:[381,682],w:[0,118],n:[-30,54]}];
+const ICON={way:'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#4b6690" d="M1 27 12.500 9.500q2.500-3 5 0L31 27z"/><path fill="#fff" d="m12.500 9.500q2.500-3 5 0l4.300 5.600-3 1.700-2.300-1.800-2.400 2.600-2-2.300-2.900 1z"/></svg>',
+ bus:'<svg viewBox="-110 -110 220 220" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M57 -32A65 65 0 1 1 -73 -32A65 65 0 1 1 57 -32ZM-17 -32A29 29 0 0 1 41 -32Z"/><path fill="#fff" d="M84 -104C74 -58 78 -36 74 4C68 62 38 100 -10 100C-52 100 -76 80 -84 46C-62 64 -36 72 -10 70C32 68 60 36 66 -12C70 -46 70 -76 84 -104Z"/></svg>',
+ me:`<img src="${ME}" alt="">`,ome:`<img src="${OMERA}" alt="">`,kit:'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#who"/></svg>'};
+const ic=id=>`<i class="ic i-${id}">${ICON[id]}</i>`;
 const T={
-en:{h:'Ņikita',s:'I build AI tools for businesses and film the journey.',tip:'Select a point in the photo to learn more.',riga:'Riga',lamp:'Turn the street lamps on or off',pic:'Ņikita from behind at a bus stop at night, looking at Mount Fuji',nx:'Next',bk:'Back to the photo',x:'Close',ok:'Email address copied',idea:'Idea copied',
- tag:{way:'Journey',bus:'Gudrex',me:'About me',ide:'Project ideas',kit:'Automation kits',ome:'OMERA'},w:['Sep 2026','Dec 2026','Jan 2027'],
- way:{h:'The journey so far',l:[['Sep 2026','The first domain and the first services.'],['Dec 2026','The AI assistant answers real customer calls for its first business.'],['Jan 2027','Everything comes together under one name, Gudrex.'],['Next','Companies across Latvia that never miss a call.']],a:[['Follow on TikTok',LINK.tt]]},
- bus:{h:'Gudrex',p:['Gudrex is an AI phone assistant for companies. It answers when the team can’t, finds out what the customer needs and sends a summary by text message.','For larger companies it also covers missed shifts by calling employees until a replacement is found.'],a:[['For small companies','https://gudrex.com/pakalpojumi/en/#small'],['For large companies','https://gudrex.com/pakalpojumi/en/#big',1]]},
- me:{h:'About me',p:['I work in Riga and run Gudrex myself, from the first conversation with a company to the finished system. AI is part of every step, so one person can do work that usually takes a team.','I’m open to projects and partnerships. Messages come directly to me, and I reply personally.'],a:[['Message on Instagram',LINK.ig],[MAIL,'copy',1]]},
- ide:{h:'Project ideas',i:'Free to use for anyone looking for something to build.',more:'Next idea',take:'Copy idea',l:['A tool that turns photos of receipts into a monthly expense report.','An assistant that checks whether a used car is priced fairly.','A page where cafés list unsold food before closing time.','A system that invites past salon clients to book again.','A one-tap attendance page for sports teams.','A tool that turns a long lecture into a set of test questions.','A weekly report that collects a company’s online reviews in one place.','A quote builder for tradespeople: photo in, estimate out.','A tool that compares supplier invoices and flags price increases.','An assistant that plans meals from what is already in the fridge.']},
+en:{h:'Ņikita',s:'I build AI tools for businesses and film the journey.',riga:'Riga',lamp:'Night',pic:'Ņikita from behind at a bus stop, looking at Mount Fuji',sub:{way:'How it started',bus:'My AI agency',me:'The one in the beanie',kit:'On Whop',ome:'Discord community'},nx:'Next',x:'Close',ok:'Email address copied',
+ tag:{way:'Journey',bus:'Gudrex',me:'About me',kit:'Automation kits',ome:'OMERA'},w:['Sep 2026','Dec 2026','Jan 2027'],
+ way:{h:'My journey',l:[['Sep 2026','The first domain and the first services.'],['Dec 2026','The AI assistant answers real customer calls for its first business.'],['Jan 2027','Everything comes together under one name, Gudrex.'],['Next','Companies across Latvia that never miss a call.']]},
+ bus:{h:'Gudrex',p:['Gudrex is an AI phone assistant for companies. It answers when the team can’t, finds out what the customer needs and sends a summary by text message.','For larger companies it also covers missed shifts by calling employees until a replacement is found.'],a:[['Small company','https://gudrex.com/pakalpojumi/en/#small'],['Large company','https://gudrex.com/pakalpojumi/en/#big',1]]},
+ me:{h:'About me',p:['I work in Riga and run Gudrex myself, from the first conversation with a company to the finished system. AI is part of every step, so one person can do work that usually takes a team.','I’m open to projects and partnerships. Messages come directly to me, and I reply personally.'],a:[[MAIL,'copy']]},
  kit:{h:'Automation kits',p:['Ready-made automations with step-by-step instructions, for those who prefer to set everything up themselves.'],a:[['View on Whop',LINK.wh]]},
- ome:{h:'OMERA',p:['A Discord community for young founders: ideas, content and joint projects.'],a:[['Join the community',LINK.dc,0,OMERA]]}},
-lv:{h:'Ņikita',s:'Būvēju AI rīkus uzņēmumiem un filmēju šo ceļu.',tip:'Izvēlies punktu bildē, lai uzzinātu vairāk.',riga:'Rīga',lamp:'Ieslēgt vai izslēgt ielas lampas',pic:'Ņikita ar muguru autobusa pieturā naktī, skatās uz Fudži kalnu',nx:'Tālāk',bk:'Atpakaļ uz bildi',x:'Aizvērt',ok:'E-pasta adrese nokopēta',idea:'Ideja nokopēta',
- tag:{way:'Mans ceļš',bus:'Gudrex',me:'Par mani',ide:'Projektu idejas',kit:'Komplekti',ome:'OMERA'},w:['2026. sept.','2026. dec.','2027. janv.'],
- way:{h:'Mans ceļš līdz šim',l:[['2026. sept.','Pirmais domēns un pirmie pakalpojumi.'],['2026. dec.','AI asistents pirmajā uzņēmumā atbild uz īstu klientu zvaniem.'],['2027. janv.','Viss apvienots ar vienu nosaukumu: Gudrex.'],['Tālāk','Uzņēmumi visā Latvijā, kas nepalaiž garām nevienu zvanu.']],a:[['Sekot TikTok',LINK.tt]]},
- bus:{h:'Gudrex',p:['Gudrex ir AI telefona asistents uzņēmumiem. Tas atbild, kad komanda nevar pacelt klausuli, noskaidro, kas klientam vajadzīgs, un nosūta kopsavilkumu īsziņā.','Lielākiem uzņēmumiem tas arī atrod aizvietotāju, ja kāds netiek uz maiņu: apzvana darbiniekus, līdz kāds piekrīt.'],a:[['Maziem uzņēmumiem','https://gudrex.com/pakalpojumi/#small'],['Lieliem uzņēmumiem','https://gudrex.com/pakalpojumi/#big',1]]},
- me:{h:'Par mani',p:['Strādāju Rīgā un Gudrex vadu pats, no pirmās sarunas ar uzņēmumu līdz gatavai sistēmai. AI izmantoju katrā solī, tāpēc viens cilvēks var paveikt darbu, kam parasti vajag komandu.','Esmu atvērts projektiem un sadarbībai. Ziņas nonāk tieši pie manis, un atbildu personīgi.'],a:[['Rakstīt Instagram',LINK.ig],[MAIL,'copy',1]]},
- ide:{h:'Projektu idejas',i:'Brīvi izmantojamas ikvienam, kas meklē, ko būvēt.',more:'Nākamā ideja',take:'Kopēt ideju',l:['Rīks, kas čeku bildes pārvērš mēneša izdevumu pārskatā.','Asistents, kas pārbauda, vai lietotas automašīnas cena ir pamatota.','Lapa, kurā kafejnīcas pirms slēgšanas piedāvā nepārdoto ēdienu.','Sistēma, kas aicina bijušos salona klientus pierakstīties vēlreiz.','Apmeklējuma lapa sporta komandām ar vienu pogu.','Rīks, kas garu lekciju pārvērš pārbaudes jautājumos.','Iknedēļas pārskats, kas uzņēmuma atsauksmes savāc vienuviet.','Tāmju rīks amatniekiem: iesūti bildi, saņem aptuvenu cenu.','Rīks, kas salīdzina piegādātāju rēķinus un parāda cenu kāpumu.','Asistents, kas plāno maltītes no tā, kas jau ir ledusskapī.']},
+ ome:{h:'OMERA',p:['A Discord community for young founders: ideas, content and joint projects.'],a:[['Join the community',LINK.dc]]}},
+lv:{h:'Ņikita',s:'Būvēju AI rīkus uzņēmumiem un filmēju šo ceļu.',riga:'Rīga',lamp:'Nakts',pic:'Ņikita ar muguru autobusa pieturā, skatās uz Fudži kalnu',sub:{way:'Kā viss sākās',bus:'Mana AI aģentūra',me:'Tas ar cepuri',kit:'Whop platformā',ome:'Discord kopiena'},nx:'Tālāk',x:'Aizvērt',ok:'E-pasta adrese nokopēta',
+ tag:{way:'Mans ceļš',bus:'Gudrex',me:'Par mani',kit:'Komplekti',ome:'OMERA'},w:['2026. sept.','2026. dec.','2027. janv.'],
+ way:{h:'Mans ceļš',l:[['2026. sept.','Pirmais domēns un pirmie pakalpojumi.'],['2026. dec.','AI asistents pirmajā uzņēmumā atbild uz īstu klientu zvaniem.'],['2027. janv.','Viss apvienots ar vienu nosaukumu: Gudrex.'],['Tālāk','Uzņēmumi visā Latvijā, kas nepalaiž garām nevienu zvanu.']]},
+ bus:{h:'Gudrex',p:['Gudrex ir AI telefona asistents uzņēmumiem. Tas atbild, kad komanda nevar pacelt klausuli, noskaidro, kas klientam vajadzīgs, un nosūta kopsavilkumu īsziņā.','Lielākiem uzņēmumiem tas arī atrod aizvietotāju, ja kāds netiek uz maiņu: apzvana darbiniekus, līdz kāds piekrīt.'],a:[['Mazs uzņēmums','https://gudrex.com/pakalpojumi/#small'],['Liels uzņēmums','https://gudrex.com/pakalpojumi/#big',1]]},
+ me:{h:'Par mani',p:['Strādāju Rīgā un Gudrex vadu pats, no pirmās sarunas ar uzņēmumu līdz gatavai sistēmai. AI izmantoju katrā solī, tāpēc viens cilvēks var paveikt darbu, kam parasti vajag komandu.','Esmu atvērts projektiem un sadarbībai. Ziņas nonāk tieši pie manis, un atbildu personīgi.'],a:[[MAIL,'copy']]},
  kit:{h:'Automatizāciju komplekti',p:['Gatavas automatizācijas ar instrukcijām soli pa solim tiem, kas visu vēlas uzstādīt paši.'],a:[['Skatīt Whop',LINK.wh]]},
- ome:{h:'OMERA',p:['Discord kopiena jaunajiem uzņēmējiem: idejas, saturs un kopīgi projekti.'],a:[['Pievienoties kopienai',LINK.dc,0,OMERA]]}}};
+ ome:{h:'OMERA',p:['Discord kopiena jaunajiem uzņēmējiem: idejas, saturs un kopīgi projekti.'],a:[['Pievienoties kopienai',LINK.dc]]}}};
 const $=i=>document.getElementById(i),R=document.documentElement,B=document.body,CALM=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('c');
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
-let L=new URLSearchParams(location.search).get('lang')||mem('n1k-l')||'en';if(!T[L])L='en';
-let cur=null,ideaN=0,W=1,H=1,wide=false,dpr=1,sayT;
+// always opens in English; LV is one tap away (a link with ?lang=lv opens Latvian)
+let L=new URLSearchParams(location.search).get('lang')||'en';if(!T[L])L='en';
+let cur=null,W=1,H=1,wide=false,dpr=1,sayT;
 
-// ---------- light: always night, the street lamps can be switched
-let night=0,lamps=true,lit=1;const setLamps=v=>{lamps=v};
+// ---------- light: the photo's own colours by day; the switch or a street lamp brings the night
+let dark=mem('n1k-sky')==='night',night=dark?1:0;
+function setDark(v,keep){dark=v;R.classList.toggle('night',v);$('sky').setAttribute('aria-checked',v);document.querySelector('meta[name=theme-color]').content=v?'#171b31':'#bcc8ce';if(keep){mem('n1k-sky',v?'night':'day');const k=$('knob');k.classList.remove('arc');void k.offsetWidth;k.classList.add('arc')}}
 function clock(){$('ct').textContent=T[L].riga+' '+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Riga',hour:'2-digit',minute:'2-digit'}).format(new Date())}
 
 // ---------- words
-const acts=(a)=>`<div class="act">${a.map(([t,u,q,i])=>u==='copy'?`<button type="button" class="b q" data-copy="${t}">${t}</button>`:`<a class="b${q?' q':''}" href="${u}" target="_blank" rel="noopener">${i?`<img src="${i}" alt="">`:''}${t}</a>`).join('')}</div>`;
-function draw(){const t=T[L],c=$('card');c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');
- if(!cur)c.innerHTML=`<h1 class="vh">${t.h}</h1><p class="ld">${t.s}</p><p class="s">${t.tip}</p><div class="soc">${[['TikTok',LINK.tt,'tt'],['Instagram',LINK.ig,'ig'],['Discord',LINK.dc,'dis'],['Whop',LINK.wh,'who']].map(([n,u,i])=>`<a href="${u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#${i}"/></svg>${n}</a>`).join('')}</div>`;
- else{const d=t[cur];c.innerHTML=`<h2 tabindex="-1">${d.h}</h2>`+(cur==='way'?`<ol class="st">${d.l.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`:cur==='ide'?`<p class="s">${d.i}</p><div class="led" id="led"></div><div class="act"><button type="button" class="b" id="more">${d.more}</button><button type="button" class="b q" id="take">${d.take}</button></div>`:`<div>${d.p.map(p=>`<p>${p}</p>`).join('')}</div>`)+(d.a?acts(d.a):'')+`<div class="nx"><button type="button" class="bk" data-go="">${t.bk}</button><button type="button" data-go="next">${t.nx} ${ARR}</button></div><button type="button" class="x" data-go="" aria-label="${t.x}">${X}</button>`;if(cur==='ide')flap(d.l[ideaN%d.l.length])}
+const COPY='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><rect x="6.500" y="6.500" width="9.500" height="9.500" rx="2.600"/><path d="M11.500 3.800A2.300 2.300 0 0 0 9.300 2H4.500A2.500 2.500 0 0 0 2 4.500v4.800a2.300 2.300 0 0 0 1.800 2.200" stroke-linecap="round"/></svg>';
+const acts=a=>a.map(([t,u,q])=>u==='copy'?`<button type="button" class="b" data-copy="${t}">${t}${COPY}</button>`:`<a class="b${q?' q':''}" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('');
+function draw(){const t=T[L],c=$('card');c.classList.remove('sw');void c.offsetWidth;c.classList.add('sw');c.classList.toggle('open',!!cur);
+ if(!cur)c.innerHTML=`<h1 class="vh">${t.h}</h1><p class="ld">${t.s}</p><div class="soc">${[['TikTok',LINK.tt,'tt'],['Instagram',LINK.ig,'ig']].map(([n,u,i])=>`<a href="${u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#${i}"/></svg>${n}</a>`).join('')}</div>`;
+ else{const d=t[cur];c.innerHTML=`<div class="hd">${ic(cur)}<h2 tabindex="-1">${d.h}</h2></div>`+(cur==='way'?`<ol class="st">${d.l.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`:`<div>${d.p.map(p=>`<p>${p}</p>`).join('')}</div>`)+(d.a?`<div class="ft">${acts(d.a)}</div>`:'')+`<div class="hb"><button type="button" class="nx" data-go="next" aria-label="${t.nx}: ${t.tag[SPOT[(SPOT.findIndex(s=>s.id===cur)+1)%SPOT.length].id]}">${ARR}</button><button type="button" class="x" data-go="" aria-label="${t.x}">${X}</button></div>`}
  c.scrollTop=0}
-function words(){const t=T[L];R.lang=L;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('clock').setAttribute('aria-label',t.lamp);cv.setAttribute('aria-label',t.pic);[0,1,2].forEach(i=>$('w'+i).textContent=t.w[i]);
- $('tags').innerHTML=SPOT.map(s=>`<button type="button" class="tag" id="t-${s.id}" data-go="${s.id}"><span>${t.tag[s.id]}</span></button>`).join('')+LAMP.map((l,i)=>`<button type="button" class="lampb" id="l${i}" aria-label="${t.lamp}"></button>`).join('');SPOT.forEach(s=>{s.el=$('t-'+s.id);s.w=s.el.offsetWidth});LAMP.forEach((l,i)=>{l.el=$('l'+i);l.el.onclick=()=>setLamps(!lamps)});clock();draw();size()}
+function words(){const t=T[L];R.lang=L;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('sky').setAttribute('aria-label',t.lamp);cv.setAttribute('aria-label',t.pic);[0,1,2].forEach(i=>$('w'+i).textContent=t.w[i]);
+ $('tags').innerHTML=SPOT.map((s,i)=>`<button type="button" class="tag" id="t-${s.id}" data-go="${s.id}" style="--i:${i}"><span class="tc">${ic(s.id)}<span class="tt"><b>${t.tag[s.id]}</b><small>${t.sub[s.id]}</small></span></span></button>`).join('')+LAMP.map((l,i)=>`<button type="button" class="lampb" id="l${i}" aria-label="${t.lamp}" tabindex="-1"></button>`).join('');SPOT.forEach(s=>{s.el=$('t-'+s.id);s.pin=$('p-'+s.id);s.cw=s.el.offsetWidth;s.h=s.el.offsetHeight;s.ch=s.el.querySelector('.tc').offsetHeight;s.grow=0;s.el.onpointerenter=s.el.onfocus=()=>s.pin.classList.add('hot');s.el.onpointerleave=s.el.onblur=()=>s.pin.classList.remove('hot')});LAMP.forEach((l,i)=>{l.el=$('l'+i);l.el.onclick=()=>setDark(!dark,1)});clock();draw();size()}
 const LAMP=[{p:[125,463]},{p:[903,482]}];
-// letters change like on a station board
-let fl;function flap(s){const e=$('led');if(!e)return;clearInterval(fl);e.setAttribute('aria-label',s);if(CALM){e.textContent=s;return}let n=0;const A='abcdefghiklmnoprstuvz';fl=setInterval(()=>{n+=3;if(!e.isConnected)return clearInterval(fl);e.textContent=[...s].map((c,i)=>i<n-9||c===' '?c:i<n?A[Math.random()*A.length|0]:' ').join('');if(n>s.length+9)clearInterval(fl)},32)}
 const say=t=>{$('say').textContent=t;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),1900)};
 const copy=(t,m)=>navigator.clipboard?.writeText(t).then(()=>say(m),()=>say(t));
 
 // ---------- going from thing to thing
 function go(id){if(opening)opened();if(id==='next')id=SPOT[(SPOT.findIndex(s=>s.id===cur)+1)%SPOT.length].id;const old=cur;cur=id||null;B.classList.toggle('idle',!cur);$('way').classList.toggle('on',cur==='way');draw();layout();if(cur==='bus')busTo('stop');else if(old==='bus')busTo('away');if(cur)$('card').querySelector('h2').focus({preventScroll:true});else if(old)$('t-'+old)?.focus({preventScroll:true})}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('go' in b.dataset)go(b.dataset.go);else if(b.dataset.copy)copy(b.dataset.copy,T[L].ok);else if(b.id==='clock')setLamps(!lamps);else if(b.dataset.l){L=b.dataset.l;mem('n1k-l',L);words()}else if(b.id==='more'){const l=T[L].ide.l;ideaN=(ideaN+1)%l.length;flap(l[ideaN])}else if(b.id==='take')copy(T[L].ide.l[ideaN],T[L].idea)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('go' in b.dataset)go(b.dataset.go);else if(b.dataset.copy)copy(b.dataset.copy,T[L].ok);else if(b.id==='sky')setDark(!dark,1);else if(b.dataset.l){L=b.dataset.l;words()}});
+cv.addEventListener('click',()=>{if(cur)go('')});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)go('');if(cur&&e.key==='ArrowRight')go('next')});
 
 // ---------- camera: (x,y) of the photo that sits at the focus point of the screen, k = screen px per photo px
 const cam={x:500,y:500,k:.3,fx:0,fy:0},aim={...cam};let base={},S=1;const qx=0,qy=0;
 function size(){W=innerWidth;H=innerHeight;wide=W>=800&&W>H;dpr=Math.min(devicePixelRatio||1,W<700?2:1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);layout()}
-function layout(){const ch=$('card').offsetHeight,left=wide?408:0,area=wide?H:H-ch+14,s=cur&&SPOT.find(a=>a.id===cur);
- if(wide){S=Math.max(H/.9,(W-400)/1.2)/1000;base={x:Math.min(1000-(W-left)/2/S,560),y:Math.min(H/2/S-4+Math.min(50,Math.max(0,850-H/S)*.5),500),k:S}}else{S=Math.max(W,area/.97)/1000;base={x:500,y:950-area/2/S,k:S}}
+function layout(){const ch=$('card').offsetHeight,left=wide?408:0,area=wide?H:cur?H-ch+4:H-ch+22,s=cur&&SPOT.find(a=>a.id===cur);
+ if(wide){S=Math.max(H/.9,(W-400)/1.36)/1000;base={x:Math.min(1000-(W-left)/2/S,560,248+(W-left)/2/S),y:Math.min(H/2/S-4+Math.min(50,Math.max(0,850-H/S)*.5),500),k:S}}else{S=Math.min(Math.max(W,area/.97),Math.max(W,W/.545))/1000;base={x:500,y:950-area/2/S,k:S}}
  aim.fx=left+(W-left)/2;aim.fy=area/2;
- if(s){const z=Math.min(s.cam[2]*S,wide?S*1.5:9);aim.k=z;const hw=(W-left)/2/z,hh=area/2/z;aim.x=Math.min(1000-hw,Math.max(wide?hw-120:hw,s.cam[0]));aim.y=Math.min(wide?985-hh:960-hh,Math.max(hh-60,s.cam[1]))}
- else Object.assign(aim,base);nameFit()}
+ if(s){const C=!wide&&s.mc||s.cam,z=Math.min(C[2]*S,wide?S*1.5:9);aim.k=z;const hw=(W-left)/2/z,hh=area/2/z;aim.x=Math.min(1000-hw,Math.max(wide?hw-120:hw,C[0]));aim.y=Math.min(wide?985-hh:960-hh,Math.max(hh-60,C[1]))}
+ else Object.assign(aim,base);nameFit();if(!cur)place()}
 // nothing to swipe: TikTok's own browser closes the page on a sideways swipe, so the page never reacts to one
 addEventListener('touchmove',e=>{const c=e.target.closest?.('#card');if(!c||c.scrollHeight<=c.clientHeight+1)e.preventDefault()},{passive:false});
+
+// ---------- cards: each stands near its thing but never on him, on another card, on the name or outside the screen
+let him=null; // his outline, one [left,right] for every 10 units down the photo from y = 520
+function outline(img){const c=document.createElement('canvas');c.width=300;c.height=48;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,300,48);const d=g.getImageData(0,0,300,48).data;him=[];for(let y=0;y<48;y++){let a=999,b=-1;for(let x=0;x<300;x++)if(d[(y*300+x)*4+3]>60){a=Math.min(a,x);b=x}him.push(b<0?null:[390+a*2,392+b*2])}}
+const at0=(x,y)=>[base.fx+(x-base.x)*base.k,base.fy+(y-base.y)*base.k];
+let BOX=[0,0]; // right and top edge of his line and buttons
+const point=s=>{let q=at0(...(!wide&&s.m||s.p));if(wide&&(q[0]<24||q[0]>W-20||q[0]<BOX[0]+14&&q[1]>BOX[1]-14))q=at0(...(s.m||s.p));return q};
+// the line: starts square on the card's edge, ends on the circle's edge, aimed at its centre
+function thread(cx,cy,hw,hh,x,y){const side=Math.abs(x-cx)>hw+22&&Math.abs(y-cy)<hh+26,dx=Math.sign(x-cx)||1,dy=Math.sign(y-cy)||1;let a,c1,c2;if(side){a=[cx+dx*hw,cy];const d=Math.abs(x-a[0]);c1=[a[0]+dx*d*.5,cy];c2=Math.abs(y-cy)<4?[x-dx*d*.4,y]:[x-dx*Math.min(d*.35,30),y-(y-cy)*.25]}else{const ax=Math.max(cx-hw+19,Math.min(cx+hw-19,x));a=[ax,cy+dy*hh];const d=Math.abs(y-a[1]);c1=[ax,a[1]+dy*d*.55];c2=[x,y-dy*d*.5]}
+ const l=Math.hypot(x-c2[0],y-c2[1])||1;return[a,c1,c2,[x-(x-c2[0])/l*RING,y-(y-c2[1])/l*RING]]}
+const RING=10,bez=(b,t)=>{const m=1-t;return[0,1].map(i=>m*m*m*b[0][i]+3*m*m*t*b[1][i]+3*m*t*t*b[2][i]+t*t*t*b[3][i])};
+const onHim=(l,t,r,b,g)=>{if(!him)return 0;let n=0;for(let i=0;i<him.length;i++){const h=him[i];if(!h)continue;const[x0,y0]=at0(h[0],520+i*10),[x1]=at0(h[1],0),y1=y0+10*base.k;if(y1>t-g&&y0<b+g&&x1>l-g&&x0<r+g)n+=Math.min(r+g,x1)-Math.max(l-g,x0)}return n};
+let placed='';function place(){if(!base.k||!SPOT[0].cw)return;const key=[W,H,L,$('card').offsetHeight,!!him,SPOT[0].cw].join();if(key===placed)return;placed=key;base.fx=aim.fx;base.fy=aim.fy;const ct=H-(wide?28:16)-$('card').offsetHeight,cr=wide?28+$('card').offsetWidth:W,top=62,q=Math.max(.72,Math.min(1.25,base.k/(wide?.9:.665))),np=at0(wide?430:500,nameY()),nh=nameW*base.k;
+ const name=[np[0]-nh*.5,np[1]-nh*.26,np[0]+nh*.5,np[1]+6],comma=[np[0]-nh*.42,np[1],np[0]-nh*.22,np[1]+nh*.13];BOX=[cr,ct];for(const s of SPOT){s.q=point(s);s.at=null}
+ const hit=(a,b,g)=>a[0]<b[2]+g&&b[0]<a[2]+g&&a[1]<b[3]+g&&b[1]<a[3]+g;
+ const cost=(s,cx,cy,lim=1e12)=>{const hw=s.cw/2,hh=s.ch/2,r=[cx-hw,cy-hh,cx+hw,cy+hh],[x,y]=s.q,o=wide?s.w:s.n;let n=Math.hypot(cx-x-o[0]*q,(cy-y-o[1]*q)*1.2);
+  if(n>lim)return n;if(hit(r,name,8))n+=3e3;if(hit(r,comma,5))n+=3e3;if(wide?r[0]<cr+12&&r[3]>ct-12:r[3]>ct-9)n+=9e3;
+  for(const m of SPOT){const d=m===s?17:15;if(hit(r,[m.q[0]-d,m.q[1]-d,m.q[0]+d,m.q[1]+d],m===s?7:8))n+=m===s?5e3:900}
+  for(const m of SPOT)if(m!==s&&m.at&&hit(r,m.at,9))n+=6e3;if(n>lim)return n;n+=onHim(...r,7)*60;if(n>lim)return n;
+  const b=thread(cx,cy,hw,hh,x,y);let len=0,pv=b[0];for(let i=1;i<=14;i++){const v=bez(b,i/14);len+=Math.hypot(v[0]-pv[0],v[1]-pv[1]);pv=v;if(s.id!=='me'&&onHim(v[0]-1,v[1]-1,v[0]+1,v[1]+1,3))n+=70;for(const m of SPOT)if(m!==s){if(Math.hypot(v[0]-m.q[0],v[1]-m.q[1])<16)n+=250;if(m.at&&hit([v[0],v[1],v[0],v[1]],m.at,4))n+=400}}
+  n+=len*.45;for(const m of SPOT)if(m!==s&&m.at){const mb=m.b;for(let i=1;i<14;i++){const v=bez(mb,i/14);if(hit([v[0],v[1],v[0],v[1]],r,4))n+=400;}for(let i=1;i<14;i+=2){const v=bez(mb,i/14);for(let j=1;j<14;j+=2){const w=bez(b,j/14);if(Math.hypot(v[0]-w[0],v[1]-w[1])<7)n+=60}}}
+  return n};
+ let top5=1e12,keep;for(const order of[[0,1,2,3,4],[3,4,2,1,0],[4,3,1,2,0]]){for(const s of SPOT)s.at=null;for(let pass=0;pass<3;pass++)for(const s of order.map(i=>SPOT[i])){const hw=s.cw/2,hh=s.ch/2,x0=(wide?24:8)+hw,x1=W-(wide?16:8)-hw,y1=(wide?H-14:ct-9)-hh;let best=1e12,bx=0,by=0;const look=(a,b,c,d,st)=>{for(let cy=a;cy<=b;cy+=st)for(let cx=c;cx<=d;cx+=st){const n=cost(s,cx,cy,best);if(n<best){best=n;bx=cx;by=cy}}};
+   if(pass<2)look(Math.max(top+hh,s.q[1]-190),Math.min(y1,s.q[1]+190),Math.max(x0,s.q[0]-270),Math.min(x1,s.q[0]+270),wide?14:11);else{[bx,by]=s.c;best=cost(s,bx,by);look(Math.max(top+hh,by-9),Math.min(y1,by+9),Math.max(x0,bx-9),Math.min(x1,bx+9),3)}
+   s.c=[bx,by];s.at=[bx-hw,by-hh,bx+hw,by+hh];s.b=thread(bx,by,hw,hh,...s.q);s.cost=Math.round(best)}
+  let sum=0;for(const s of SPOT)sum+=cost(s,...s.c);if(sum<top5){top5=sum;keep=SPOT.map(s=>s.c)}}
+ SPOT.forEach((s,i)=>s.c=keep[i]);for(const s of SPOT){s.o=[s.c[0]-s.q[0],s.c[1]-s.q[1]];s.on=[base.x+(s.q[0]-base.fx)/base.k,base.y+(s.q[1]-base.fy)/base.k]}}
 
 // ---------- bus
 const BW=751,BH=260,bus={x:1300,v:0,mode:'off',t:0,rot:0,nod:0};
@@ -138,7 +195,8 @@ function busStep(dt){const o=bus.x;bus.t+=dt;if(bus.mode==='stop'){const d=bus.x
 // ---------- name that comes up from behind the mountain
 const tc=document.createElement('canvas');tc.width=1400;tc.height=560;const g2=tc.getContext('2d');let word='',nameW=520,rise=1,dirty=false;
 function put(w){if(w===word)return;word=w;g2.clearRect(0,0,1400,560);g2.fillStyle='#fff';g2.textAlign='center';g2.textBaseline='alphabetic';g2.letterSpacing='-12px';let f=480;g2.font=`500 ${f}px Onest`;f=Math.min(430,f*1330/g2.measureText(w).width);g2.font=`500 ${f}px Onest`;g2.fillText(w,700,400);dirty=true}
-function nameFit(){nameW=Math.min(560,(W-(wide?408:0))/base.k*.86,Math.max(200,(aim.fy+(201-base.y)*base.k-54)/base.k/.235))}
+function nameY(){return wide?184:201}
+function nameFit(){nameW=Math.min(560,(W-(wide?408:0))/base.k*.86,Math.max(200,(aim.fy+(nameY()-base.y)*base.k-54)/base.k/.235))}
 
 // ---------- picture
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',FS=`precision highp float;
@@ -146,50 +204,50 @@ uniform sampler2D tP,tH,tM,tS,tB,tN;uniform vec2 uR,uF,uC,uQ;uniform float uK,uT
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return n(p)*.5+n(p*2.1+3.)*.27+n(p*4.3+7.)*.15+n(p*8.7)*.08;}
-vec2 mir(vec2 p){p.x=p.x<0.?max(-p.x,15.):(p.x>1000.?2000.-p.x:p.x);return clamp(p/1000.,.0015,.9985);}
-vec3 dusk(vec3 c,float l){vec3 d=pow(c,vec3(1.1))*vec3(.235,.285,.47);return d+c*c*l*vec3(1.5,1.18,.8);}
+vec2 mir(vec2 p){if(p.x<8.){p.x=16.-p.x;if(p.x>500.)p.x=max(1000.-p.x,10.);}else if(p.x>1000.)p.x=2000.-p.x;return clamp(p/1000.,.0015,.9985);}
+vec3 dusk(vec3 c,float l){vec3 d=pow(c,vec3(1.1))*vec3(.35,.385,.57);return d+c*c*l*vec3(1.5,1.18,.8);}
 void main(){
  vec2 f=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uD;vec2 s=uC+(f-uF)/uK,m=s;vec3 col;
+ // night comes down from the top of the sky, the street is last
+ float N=smoothstep(0.,1.,uN*1.7-.7*clamp(m.y/1000.,0.,1.));
  vec2 um=mir(m);vec4 mk=texture2D(tM,um);vec3 pl=texture2D(tP,um).rgb;
- if(m.x<14.){float rf=m.x>-66.?378.:443.;vec2 q=vec2(482.-m.x*.9,min(m.y,425.)-clamp((-m.x-110.)*.36,0.,70.))/1000.;q.x=min(q.x,.69);float w=smoothstep(14.,-22.,m.x)*(1.-smoothstep(rf-1.,rf+1.,m.y));mk=mix(mk,texture2D(tM,q),w);pl=mix(pl,texture2D(tP,q).rgb,w);}
+ if(m.x<33.){float ys=352.+(33.-m.x)*.36-(33.-m.x)*(33.-m.x)*.00022,rf=m.x>-46.-(m.y-380.)*.07?379.:443.;vec2 q=vec2(33.+(33.-m.x)*.42,0.);q.y=352.-(q.x-33.)*.40+(m.y-ys);float w=1.-smoothstep(rf-1.,rf+1.,m.y),ab=smoothstep(ys+.8,ys-.8,m.y);vec3 mc=texture2D(tP,vec2(q.x,max(q.y,352.-(q.x-33.)*.40+3.))/1000.).rgb;pl=mix(pl,mix(mc,texture2D(tS,vec2(.02,clamp(m.y/1000.,.02,.42))).rgb,ab),w);mk.g=mix(mk.g,ab,w);}
+ if(m.x<62.&&m.y>575.&&m.y<640.)mk.b=max(mk.b,texture2D(tM,vec2(.085,um.y)).b);
  // sky
  vec3 day=m.y<20.?mix(texture2D(tS,vec2(clamp(um.x,.01,.99),.02)).rgb,pl,smoothstep(0.,20.,m.y)):pl;
  day=mix(day,texture2D(tS,vec2(clamp(m.x/1000.,.02,.98),clamp(m.y/1000.,.02,.42))).rgb,smoothstep(150.,40.,m.x));
  float cl=smoothstep(.5,.86,fb(vec2(m.x*.0042-uT*.012,m.y*.013+4.)))*smoothstep(430.,200.,m.y);day=mix(day,vec3(.98,.9,.82),cl*.3);
- float sy=clamp(m.y/430.,-.2,1.);vec3 nt=mix(vec3(.006,.008,.016),vec3(.035,.055,.125),sy*sy);nt+=vec3(.02,.045,.14)*smoothstep(.55,1.05,sy);
- vec2 sg=m/13.;vec2 id=floor(sg);float r=h(id);vec2 o=vec2(h(id+1.7),h(id+5.1))*.6+.2;float st=smoothstep(.17,.0,length(fract(sg)-o))*step(.87,r)*(.75+.35*sin(uT*(.6+r*2.)+r*40.))*1.3;nt+=st*vec3(.9,.92,1.)*(1.-sy*.75);nt=mix(nt,vec3(.05,.06,.1),cl*.4);
- vec3 sk=mix(day,nt,uN);
+ float sy=clamp(m.y/430.,-.2,1.);vec3 nt=mix(vec3(.060,.082,.180),vec3(.190,.225,.390),sy*sy);nt+=vec3(.20,.115,.075)*smoothstep(.5,1.05,sy);
+ vec2 sg=m/13.;vec2 id=floor(sg);float r=h(id);vec2 o=vec2(h(id+1.7),h(id+5.1))*.6+.2;float st=smoothstep(.17,.0,length(fract(sg)-o))*step(.915,r)*(.35+.65*fract(r*57.))*(.8+.3*sin(uT*(.5+r*1.6)+r*40.));nt+=st*vec3(.9,.92,1.)*(1.-sy*.75);nt=mix(nt,vec3(.20,.20,.31),cl*.45);
+ vec3 sk=mix(day,nt,N);
  vec2 np=vec2((m.x-uNx-uQ.x*6.)/uNw+.5,(m.y-uNy-uRise-uQ.y*3.)/(uNw*.4)+.714);
  float na=np.x>0.&&np.x<1.&&np.y>0.&&np.y<1.?texture2D(tN,np).a:0.;
- float ng=smoothstep(.16,.8,np.y);sk=mix(sk,mix(vec3(1.),vec3(.60,.63,.71),ng),na);
+ float ng=smoothstep(.16,.8,np.y);sk=mix(sk,mix(mix(vec3(.165,.235,.365),vec3(.47,.55,.64),ng),mix(vec3(1.,.965,.89),vec3(.83,.74,.73),ng),N),na);
  // street
  float fl=1.;
- vec2 l1=m-vec2(125.,463.),l2=m-vec2(903.,482.);float g1=dot(l1,l1),g2=dot(l2,l2);
+ vec2 l1=m-vec2(125.,463.),l2=m-vec2(903.,482.);vec2 l3=m-vec2(-109.,463.);float g1=min(dot(l1,l1),dot(l3,l3)),g2=dot(l2,l2);
  float gl=(exp(-g1/7000.)+exp(-g2/7000.))*uL;float pool=uL*exp(-(pow((m.x-150.)/170.,2.)+pow((m.y-775.)/46.,2.)))+uL*.8*exp(-(pow((m.x-890.)/150.,2.)+pow((m.y-790.)/50.,2.)))+.9*exp(-(pow((m.x-300.)/190.,2.)+pow((m.y-735.)/42.,2.)));
- vec3 wn=vec3(1.,.8,.58);vec3 b=dusk(pl,mk.b*1.15);b+=pl*wn*(gl*1.0*fl+pool*.62);
- float mt=smoothstep(452.,425.,m.y)*(1.-mk.g);b=mix(b,pl*vec3(.34,.42,.68),mt*.8);
- b=mix(pl,b,uN);
+ vec3 wn=vec3(1.,.75,.43);vec3 b=dusk(pl,mk.b*1.15);b+=pl*wn*(gl*1.0*fl+pool*.62);
+ float mt=smoothstep(452.,425.,m.y)*(1.-mk.g);b=mix(b,pl*vec3(.43,.49,.74),mt*.8);
+ b=mix(pl,b,N);
  float stm=smoothstep(.45,.9,fb(vec2(m.x*.012-uT*.05,m.y*.03+uT*.004)))*exp(-pow((m.x-330.-20.)/95.,2.)-pow((m.y-252.)/20.,2.));
- col=mix(b,sk,mk.g);col=mix(col,mix(vec3(.96,.93,.92),vec3(.2,.22,.3),uN),stm*.6);
- col+=wn*(exp(-g1/900.)+exp(-g2/900.))*mix(.06,.5*uL,uN)*fl+wn*(exp(-g1/12000.)+exp(-g2/12000.))*.08*uN*uL*fl;
- // business look: near black, silver, one blue light along the ridge
- {float lu=dot(col,vec3(.3,.56,.14));vec3 gd=mix(vec3(lu)*vec3(.93,.97,1.08),col,.34);gd=pow(max(gd,0.),vec3(1.12))*1.06;float nm=mk.g*na;col=mix(col,mix(gd,col,nm),uN);
- float up=texture2D(tM,mir(m-vec2(0.,3.5))).g,far=(texture2D(tM,mir(m-vec2(0.,6.))).g+texture2D(tM,mir(m-vec2(0.,9.))).g+texture2D(tM,mir(m-vec2(0.,13.))).g+texture2D(tM,mir(m-vec2(0.,18.))).g+texture2D(tM,mir(m-vec2(0.,24.))).g+texture2D(tM,mir(m-vec2(0.,31.))).g)/6.;far*=far;float rd=smoothstep(452.,432.,m.y)*(1.-mk.g)*uN;vec3 ac=vec3(.443,.608,1.);float sw=.55+.45*exp(-pow((m.x-318.)/210.,2.));col+=ac*(up*.95+far*.2)*rd*sw*smoothstep(40.,150.,m.x)*(1.-smoothstep(640.,700.,m.x));float ab=exp(-pow((m.x-330.)/330.,2.)-pow((m.y-300.)/120.,2.));col+=ac*ab*mk.g*(1.-na)*.10*uN;}
+ col=mix(b,sk,mk.g);col=mix(col,mix(vec3(.96,.93,.92),vec3(.42,.43,.55),N),stm*.7);
+ col+=wn*(exp(-g1/900.)+exp(-g2/900.))*mix(.06,.5*uL,N)*fl+wn*(exp(-g1/12000.)+exp(-g2/12000.))*.08*N*uL*fl;
  // bus
  vec2 bp=vec2(s.x-uBx,s.y-(806.-${BH}.*.904));float bu=bp.x/${BW}.,bv=bp.y/${BH}.;
  float sh=smoothstep(.5,.42,abs(bu-.5))*exp(-pow((s.y-808.)/9.,2.));col*=1.-sh*.72;
- if(uN>.01){vec2 hd=s-vec2(uBx+47.,764.);float cone=step(hd.x,0.)*exp(-pow((hd.y-(-hd.x)*.10)/(14.-hd.x*.17),2.))*exp(hd.x/210.);col+=vec3(.8,.88,1.)*cone*.5*uN*step(0.,bu+3.)*step(uBx,1100.);}
+ if(N>.01){vec2 hd=s-vec2(uBx+47.,764.);float cone=step(hd.x,0.)*exp(-pow((hd.y-(-hd.x)*.10)/(14.-hd.x*.17),2.))*exp(hd.x/210.);col+=vec3(1.,.92,.76)*cone*.5*N*step(0.,bu+3.)*step(uBx,1100.);}
  bv+=uNod*(bu-.5)*step(bv,.72);
  if(bu>0.&&bu<1.&&bv>0.&&bv<1.){vec2 t=vec2(bu,bv);for(int i=0;i<2;i++){vec2 c=i==0?vec2(.2536,.7833):vec2(.7371,.7833);vec2 d=(vec2(bu,bp.y/${BH}.)-c)*vec2(${BW}.,${BH}.);if(length(d)<22.){float ca=cos(uRot),sa=sin(uRot);d=mat2(ca,-sa,sa,ca)*d;t=c+d/vec2(${BW}.,${BH}.);}}
-  vec4 x=texture2D(tB,vec2(t.x,t.y*.5)),y=texture2D(tB,vec2(t.x,.5+t.y*.5));y.rgb*=mix(1.,(.5+.75*smoothstep(.57,.28,bv))*(.82+.3*n(vec2(bu*26.,2.))),step(.28,bv)*step(bv,.575));vec4 z=mix(x,vec4(mix(vec3(dot(y.rgb,vec3(.33))),y.rgb,.28)*vec3(1.04,1.1,1.2),y.a),uN);col=col*(1.-z.a)+z.rgb;}
- if(uN>.01){vec2 hp=s-vec2(uBx+47.,764.);col+=vec3(.85,.92,1.)*exp(-dot(hp,hp)/260.)*.8*uN;}
+  vec4 x=texture2D(tB,vec2(t.x,t.y*.5)),y=texture2D(tB,vec2(t.x,.5+t.y*.5));y.rgb*=mix(1.,(.5+.75*smoothstep(.57,.28,bv))*(.82+.3*n(vec2(bu*26.,2.))),step(.28,bv)*step(bv,.575));vec4 z=mix(x,vec4(y.rgb*1.15+vec3(.03,.032,.05)*y.a,y.a),N);col=col*(1.-z.a)+z.rgb;}
+ if(N>.01){vec2 hp=s-vec2(uBx+47.,764.);col+=vec3(1.,.95,.84)*exp(-dot(hp,hp)/260.)*.8*N;}
  // him
  vec2 hs=s-uQ*vec2(9.,4.);vec2 hu=(hs*1.5-vec2(585.,780.))/vec2(900.,720.);
- if(hu.x>0.&&hu.x<1.&&hu.y>0.){vec4 q=texture2D(tH,vec2(hu.x,min(hu.y,.998)));vec3 hc=q.a>.003?q.rgb/q.a:vec3(0.);float rim=smoothstep(1.,.3,q.a);vec3 hn=pow(vec3(dot(hc,vec3(.33))),vec3(1.1))*vec3(.33,.352,.41)+vec3(dot(hc,vec3(.33)))*vec3(.98,.95,.93)*uL*(.08+.2*exp(-g1/90000.)+.16*exp(-g2/60000.))+vec3(.44,.6,1.)*rim*.16;col=mix(col,mix(hc,hn,uN),q.a);}
+ if(hu.x>0.&&hu.x<1.&&hu.y>0.){vec4 q=texture2D(tH,vec2(hu.x,min(hu.y,.998)));vec3 hc=q.a>.003?q.rgb/q.a:vec3(0.);float rim=smoothstep(1.,.3,q.a);vec3 hn=dusk(hc,0.)*1.2+hc*wn*(.10+.30*exp(-g1/90000.)+.24*exp(-g2/60000.))+wn*rim*.10;col=mix(col,mix(hc,hn,N),q.a);}
  // film
- col=mix(col,mix(vec3(.24,.21,.23),vec3(.02,.021,.027),uN),smoothstep(930.,1090.,s.y));
+ col=mix(col,mix(vec3(.38,.36,.38),vec3(.10,.095,.135),N),smoothstep(930.,1090.,s.y));
  col+=(h(f+fract(uT))-.5)*.022;
- float e=length(f-uF)-uIris;col=mix(col,vec3(.0196,.0196,.0275),smoothstep(-.8,.8,e));
+ float e=length(f-uF)-uIris;col=mix(col,mix(vec3(.737,.784,.808),vec3(.090,.106,.192),uN),smoothstep(-.8,.8,e));
  gl_FragColor=vec4(col,1.);}`;
 let gl,U={},tex={};
 function start(im){gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return false;const P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));return false}gl.attachShader(P,o)}
@@ -200,25 +258,30 @@ let pics;function paint(t){
  if(!gl){const c=cv.getContext('2d'),k=cam.k*dpr,x=(cam.fx-cam.x*cam.k)*dpr,y=(cam.fy-cam.y*cam.k)*dpr;c.fillStyle='#b9c6cf';c.fillRect(0,0,cv.width,cv.height);c.drawImage(pics.plate,x,y,1000*k,1000*k);c.drawImage(pics.him,x+390*k,y+520*k,600*k,480*k);c.fillStyle=`rgba(8,12,40,${night*.55})`;c.fillRect(0,0,cv.width,cv.height);return}
  if(dirty){gl.activeTexture(gl.TEXTURE5);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);dirty=false}
  gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.uR,cv.width,cv.height);gl.uniform2f(U.uF,cam.fx,cam.fy);gl.uniform2f(U.uC,cam.x,cam.y);gl.uniform2f(U.uQ,qx,qy);
- for(const[u,v]of[['uK',cam.k],['uT',t%900],['uN',night],['uD',dpr],['uBx',bus.x],['uRot',bus.rot%6.2832],['uNod',bus.nod],['uIris',iris],['uL',lit],['uRise',rise*330],['uNw',nameW],['uNx',nameX],['uNy',201]])gl.uniform1f(U[u],v);gl.drawArrays(gl.TRIANGLES,0,3)}
+ for(const[u,v]of[['uK',cam.k],['uT',t%900],['uN',night],['uD',dpr],['uBx',bus.x],['uRot',bus.rot%6.2832],['uNod',bus.nod],['uIris',iris],['uL',1],['uRise',rise*330],['uNw',nameW],['uNx',nameX],['uNy',nameY()]])gl.uniform1f(U[u],v);gl.drawArrays(gl.TRIANGLES,0,3)}
 
 // ---------- opening: the round profile photo opens up into the place where it was taken
 let skip=0,iris=0,nameX=500,t0=0,last=0,opening=true,run=false;const E=u=>{u=Math.max(0,Math.min(1,u));return u*u*u*(u*(u*6-15)+10)},O=u=>1-(1-Math.max(0,Math.min(1,u)))**4,mix=(a,b,u)=>a+(b-a)*u;
-function opened(){if(!opening)return;opening=false;iris=1e4;rise=0;put('Ņikita');B.classList.add('gone','in');B.classList.toggle('idle',!cur);Object.assign(cam,aim);night=1}
-function frame(ms){requestAnimationFrame(frame);if(document.hidden)return;const still=!opening&&bus.mode==='off'&&Math.abs(cam.k/aim.k-1)+Math.abs(cam.x-aim.x)*.01+Math.abs(cam.y-aim.y)*.01+Math.abs(cam.fx-aim.fx)*.01+Math.abs(cam.fy-aim.fy)*.01<.002&&Math.abs(lit-(lamps?1:0))<.01;if(still&&skip++%4)return;const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;if(!t0)t0=t;const u=t-t0;
+function opened(){if(!opening)return;opening=false;iris=1e4;rise=0;put('Ņikita');B.classList.add('gone','in');B.classList.toggle('idle',!cur);Object.assign(cam,aim)}
+function frame(ms){requestAnimationFrame(frame);if(document.hidden)return;const still=!opening&&bus.mode==='off'&&Math.abs(cam.k/aim.k-1)+Math.abs(cam.x-aim.x)*.01+Math.abs(cam.y-aim.y)*.01+Math.abs(cam.fx-aim.fx)*.01+Math.abs(cam.fy-aim.fy)*.01<.002&&night===(dark?1:0)&&(cur||SPOT.every(s=>s.grow>=1));if(still&&skip++%4)return;const t=ms/1000,dt=Math.min(.05,t-last||.016),dn=Math.min(.3,t-last||.016)/1.7;{const g=dark?1:0;night=CALM?g:g>night?Math.min(g,night+dn):Math.max(g,night-dn)}last=t;if(!t0)t0=t;const u=t-t0;
  if(opening){const z=E((u-.75)/1.5),R0=100,k0=R0/482;cam.fx=mix(W/2,aim.fx,z);cam.fy=mix(H/2,aim.fy,z);cam.k=Math.exp(mix(Math.log(k0),Math.log(aim.k),z));const p=cam.k===aim.k?1:(cam.k-k0)/(aim.k-k0);cam.x=mix(500,aim.x,p);cam.y=mix(500,aim.y,p);iris=u<.75?R0*E(u/.4):mix(Math.min(490*cam.k,1e4),Math.hypot(W,H)*1.05,E((u-1.45)/.8));
-  if(u>.6)B.classList.add('gone');put(u<2.75?'n1k':'Ņikita');rise=u<2.2?1-O((u-1.35)/.85):u<2.75?E((u-2.3)/.45):1-O((u-2.75)/.9);if(u>2.3)B.classList.add('in');night=E((u-.7)/1.25);if(u>3.7)opened()}
+  if(u>.6)B.classList.add('gone');put(u<2.75?'n1k':'Ņikita');rise=u<2.2?1-O((u-1.35)/.85):u<2.75?E((u-2.3)/.45):1-O((u-2.75)/.9);if(u>2.3)B.classList.add('in');if(u>3.7)opened()}
  else{const e=1-Math.exp(-dt*(cur?3.6:4.2));
-  for(const q of['fx','fy','x','y'])cam[q]+=(aim[q]-cam[q])*e;cam.k*=Math.pow(aim.k/cam.k,e);lit+=((lamps?1:0)-lit)*(1-Math.exp(-dt*6));rise+=((cur?1:0)-rise)*(1-Math.exp(-dt*(cur?4.5:3)));busStep(dt)}
- nameX=wide?aim.x===base.x?base.x:nameX:500;
+  for(const q of['fx','fy','x','y'])cam[q]+=(aim[q]-cam[q])*e;cam.k*=Math.pow(aim.k/cam.k,e);rise+=((cur?1:0)-rise)*(1-Math.exp(-dt*(cur?4.5:3)));busStep(dt)}
+ nameX=wide?430:500;
  paint(t);const at=(x,y)=>[cam.fx+(x-cam.x)*cam.k,cam.fy+(y-cam.y)*cam.k],o=at(0,0);$('way').style.transform=`translate(${o[0]}px,${o[1]}px) scale(${cam.k})`;
- if(!opening)for(const s of SPOT){const[x,y]=at(...(W<1400&&s.alt||s.tag)),l=x-s.w/2,c=Math.max(wide?416:6,Math.min(W-s.w-6,l));s.el.classList.toggle('see',Math.abs(c-l)<s.w*.8&&y>40);s.el.style.transform=`translate(${c}px,${y-44}px)`}
+ if(!opening){const idle=!cur;for(const[i,s]of SPOT.entries()){if(!s.o)continue;const[x,y]=at(...s.on),cx=x+s.o[0],cy=y+s.o[1];
+  s.el.classList.add('see');s.pin.classList.add('see');s.el.style.transform=`translate(${cx-s.cw/2}px,${cy-s.h/2}px)`;
+  s.grow=idle?Math.min(1,(s.grow||0)+(CALM?1:dn*2.3)):-.35-i*.14;const g=E(s.grow),b=thread(cx,cy,s.cw/2,s.ch/2,x,y),f=v=>v[0].toFixed(1)+' '+v[1].toFixed(1);
+  // the part of the curve that is drawn so far, cut exactly (no dashes)
+  const l=(u,v)=>[u[0]+(v[0]-u[0])*g,u[1]+(v[1]-u[1])*g],p1=l(b[0],b[1]),p2=l(b[1],b[2]),p3=l(b[2],b[3]),p4=l(p1,p2),p5=l(p2,p3),D=g>.01?`M${f(b[0])}C${f(p1)} ${f(p4)} ${f(l(p4,p5))}`:'';
+  if(D!==s.D){s.D=D;s.pin.children[0].setAttribute('d',D);s.pin.children[1].setAttribute('d',D)}const k=f([x,y]);if(k!==s.K){s.K=k;s.pin.children[2].setAttribute('transform',`translate(${k})`)}}}
  if(!opening)for(const s of LAMP){const[x,y]=at(...s.p);s.el.classList.toggle('see',x>(wide?420:20)&&x<W-20);s.el.style.transform=`translate(${x-26}px,${y-26}px)`}}
 addEventListener('resize',size);setInterval(clock,20000);addEventListener('pointerdown',e=>{if(opening&&run)opened()},{capture:true});
 const load=s=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=s});
-words();Promise.all([...Object.entries(IMG).map(async([k,s])=>[k,await load(s)]),document.fonts.load('500 100px Onest','Ņn1k')]).then(r=>{pics=Object.fromEntries(r.slice(0,5));if(!start(pics))gl=null;words();put('n1k');run=true;if(CALM){night=1;opened()}requestAnimationFrame(frame)});
+$('pins').innerHTML=SPOT.map((s,i)=>`<g class="pin" id="p-${s.id}" style="--i:${i}"><path class="u"/><path class="l"/><g><circle class="halo" r="10"/><circle class="ring" r="10"/><circle class="dot" r="4"/></g></g>`).join('');words();setDark(dark);Promise.all([...Object.entries(IMG).map(async([k,s])=>[k,await load(s)]),document.fonts.load('500 100px Onest','Ņn1k')]).then(r=>{pics=Object.fromEntries(r.slice(0,5));if(!start(pics))gl=null;outline(pics.him);words();put('n1k');run=true;if(CALM)opened();requestAnimationFrame(frame)});
 }
 </script>
-<noscript><p style="position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#050507;color:#fff">Ņikita, @n1k.co<br><a href="https://www.tiktok.com/@n1k.co">TikTok</a><a href="https://www.instagram.com/n.kuzminskis/">Instagram</a><a href="https://gudrex.com/">gudrex.com</a></p></noscript>
+<noscript><p style="position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#bcc8ce;color:#2b1b23">Ņikita, @n1k.co<br><a href="https://www.tiktok.com/@n1k.co">TikTok</a><a href="https://www.instagram.com/n.kuzminskis/">Instagram</a><a href="https://gudrex.com/">gudrex.com</a></p></noscript>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "acdce23e51ee4ea4b9a3389a97a343be"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
